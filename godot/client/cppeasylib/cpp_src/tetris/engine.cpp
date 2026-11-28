@@ -1,4 +1,4 @@
-#include "tetris.h"
+#include "engine.h"
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/classes/engine.hpp>
@@ -14,7 +14,6 @@ void Tetris::_bind_methods()
 
     // Methods
     ClassDB::bind_method(D_METHOD("tick"), &Tetris::tick);
-    ClassDB::bind_method(D_METHOD("cast"), &Tetris::cast);
     ClassDB::bind_method(D_METHOD("get_state"), &Tetris::get_state);
     ClassDB::bind_method(D_METHOD("reinit"), &Tetris::reinit);
 
@@ -31,17 +30,10 @@ void Tetris::_bind_methods()
 }
 
 
-
-// Coords Tetris::coordinated(Met &metris)
-// {
-//     for (int y = 0; y < metris.size(); y+=1)
-//     {
-//         for (int x = 0; x < metris.size(); x+=1)
-//         {
-            
-//         }
-//     }
-// }
+bool Tetris::cast_point(Vector2 point)
+{
+    
+}
 
 
 Met Tetris::Mapping(Vector2i coord, Coords _origin, Met state)
@@ -49,14 +41,6 @@ Met Tetris::Mapping(Vector2i coord, Coords _origin, Met state)
 
 
     return Met();
-}
-
-
-
-void Tetris::_enter_tree()
-{
-    if (Engine::get_singleton() -> is_editor_hint())
-        return;
 }
 
 
@@ -129,15 +113,6 @@ Met Tetris::_init_state()
 
     return result;
 }
-
-
-bool Tetris::cast()
-{
-    // CODE
-
-    return false;
-}
-
 
 
 TypedDictionary<String, Variant> Tetris::tick()

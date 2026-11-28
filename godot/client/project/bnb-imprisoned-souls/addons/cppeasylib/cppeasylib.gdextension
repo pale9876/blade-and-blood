@@ -1,0 +1,12 @@
+[configuration]
+
+entry_symbol = "cpp_easylib"
+compatibility_minimum = "4.7"
+reloadable = true
+
+
+[libraries]
+
+windows.debug.x86_64 = "res://../../bin/cppeasylib/cppeasylib.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://../../bin/cppeasylib/cppeasylib.windows.template_release.x86_64.dll"
+windows.editor.x86_64 = "res://../../bin/cppeasylib/cppeasylib.windows.editor.x86_64.dll"

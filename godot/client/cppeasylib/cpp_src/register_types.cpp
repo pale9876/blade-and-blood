@@ -5,9 +5,11 @@
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
 
+
 // #include "test.h"
 #include "tetris/block.h"
-#include "tetris/engine.h";
+#include "tetris/engine.h"
+#include "cast/cast.h"
 
 
 using namespace godot;
@@ -18,6 +20,9 @@ void initialize_module(ModuleInitializationLevel _level)
     if (_level != MODULE_INITIALIZATION_LEVEL_SCENE)
         return;
     
+    // Abstract
+    GDREGISTER_ABSTRACT_CLASS(Cast);
+    
     // GDREGISTER_CLASS(ChaosExample);
     GDREGISTER_CLASS(Tetris)
     GDREGISTER_CLASS(Block);
@@ -26,6 +31,7 @@ void initialize_module(ModuleInitializationLevel _level)
     GDREGISTER_CLASS(Square);
     GDREGISTER_CLASS(ZBlock);
     GDREGISTER_CLASS(ReverseZBlock);
+
 }
 
 

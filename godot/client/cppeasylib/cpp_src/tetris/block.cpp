@@ -18,11 +18,23 @@ void Block::_bind_methods()
     BIND_ENUM_CONSTANT(REVERSE_Z);
     
     // Static
-    ClassDB::bind_static_method(get_class_static(), D_METHOD("create_block", "type"), &Block::create_block);
-    ClassDB::bind_static_method(get_class_static(), D_METHOD("block_pick_random"), &Block::block_pick_random);
+    ClassDB::bind_static_method(
+        get_class_static(),
+        D_METHOD("create_block", "type"),
+        &Block::create_block
+    );
+    
+    ClassDB::bind_static_method(
+        get_class_static(),
+        D_METHOD("block_pick_random"),
+        &Block::block_pick_random
+    );
     
     // Signal
-    ClassDB::add_signal(get_class_static(), MethodInfo("shape_changed"));
+    ClassDB::add_signal(
+        get_class_static(),
+        MethodInfo("shape_changed")
+    );
 }
 
 

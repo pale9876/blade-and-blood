@@ -35,12 +35,12 @@ enum AtkRange {
 }
 
 
-enum Block {
-	PASS,
-	BY_ARMOR,
-	BY_STATE,
-	CRASHED,
-}
+#enum BlockType {
+	#PASS,
+	#BY_ARMOR,
+	#BY_STATE,
+	#CRASHED,
+#}
 
 
 enum Result {
@@ -67,18 +67,18 @@ static func judge(def: DefType, def_state: ArmorState, atk: AtkType, a_range: At
 	return result
 
 
-static func check_range_with_armor(def_state: ArmorState, a_range: AtkRange) -> Block:
-	var result: Block = Block.PASS
-	
-	match a_range:
-		AtkRange.SHORT:
-			if def_state == ArmorState.SHORT:
-				return Block
-		AtkRange.LONG:
-			if def_state == ArmorState.LONG:
-				return Block
-
-	return result
+#static func check_range_with_armor(def_state: ArmorState, a_range: AtkRange) -> Block:
+	#var result: Block = Block.PASS
+	#
+	#match a_range:
+		#AtkRange.SHORT:
+			#if def_state == ArmorState.SHORT:
+				#return Block
+		#AtkRange.LONG:
+			#if def_state == ArmorState.LONG:
+				#return Block
+#
+	#return result
 
 
 static func on_idle(atk: AtkType, def_state: ArmorState, a_range: AtkRange) -> Result:

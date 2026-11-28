@@ -30,10 +30,11 @@ class Tetris : public Node
     Block* cursor = nullptr;
         
     TypedDictionary<String, Variant> tick();
-    bool cast();
-    bool cast_point(Met _rotated_preview);
-
     
+    bool cast_point(Vector2 point);
+    bool cast_points(TypedArray<Vector2> points);
+    
+
     void init_cursor(Block* _block) {
         if (_block == nullptr) return;
 
@@ -64,8 +65,6 @@ class Tetris : public Node
         this->_prev = _block;
         this->call_deferred("add_child", _block);
     }
-
-
 
     Block* get_cursor() { return this->cursor; }
     Block* get_prev() { return this->_prev; }
@@ -139,7 +138,6 @@ class Tetris : public Node
     ~Tetris();
 
     // Methods
-    void _enter_tree() override;
     void reinit();
 
     Met get_state() const;
@@ -152,7 +150,6 @@ class Tetris : public Node
     }
         
     void set_time_scale(const double time_scale);
-    // static Coords coordinated(Met &metris);
     static Met Mapping(Vector2i coord, Coords _origin, Met state);
 
 };

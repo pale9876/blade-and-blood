@@ -1,0 +1,175 @@
+#include "cast.h"
+
+
+#include <godot_cpp/core/class_db.hpp>
+
+
+using namespace godot;
+
+
+Ref<Cast> Cast::create_cast(
+    Node2D from,
+    Vector2 to,
+    int mask = 1,
+    TypedArray<RID> exclude = TypedArray<RID>(),
+    bool collide_with_area = true
+)
+{
+    auto _cast = memnew(Cast);
+
+    return _cast;
+}
+
+
+
+Ref<PhysicsShapeQueryParameters2D> Cast::create_shape_param (
+    CollisionShape2D* from_body_shape,
+    Vector2 to_point,
+    int mask = 1,
+    TypedArray<RID> exclude = TypedArray<RID>(),
+    bool collide_with_area = true
+)
+{
+    if (from_body_shape == nullptr) UtilityFunctions::printerr("body shape is null");
+    
+    Vector2 _from_point = from_body_shape->get_global_position();
+    auto _shape = from_body_shape->get_shape();
+    Vector2 _motion = to_point - _from_point;
+    Transform2D tf = from_body_shape->get_global_transform();
+
+    Ref<PhysicsShapeQueryParameters2D> _param = memnew(PhysicsShapeQueryParameters2D);
+    _param->set_transform(tf);
+    _param->set_shape(_shape);
+    _param->set_exclude(exclude);
+    _param->set_motion(_motion);
+    _param->set_collision_mask(mask);
+    _param->set_collide_with_areas(collide_with_area);
+    _param->set_collide_with_bodies(true);
+
+    return _param;
+}
+
+
+
+Dictionary Cast::cast_shape (
+    CollisionShape2D* from_body_shape,
+    Vector2 to_point,
+    int mask = 1,
+    TypedArray<RID> exclude = TypedArray<RID>(),
+    bool collide_with_area = true
+)
+{
+    if (from_body_shape == nullptr) UtilityFunctions::printerr("body shape is null");
+    
+    Ref<PhysicsShapeQueryParameters2D> _param = create_shape_param(
+        from_body_shape, to_point, mask, exclude, collide_with_area
+    );
+
+    Dictionary rest_info = get_direct_space_state(from_body_shape)->get_rest_info(_param);
+
+    return rest_info;
+}
+
+
+Ref<PhysicsRayQueryParameters2D> Cast::create_ray_param (
+        Vector2 from,
+        Vector2 to,
+        int mask = 1,
+        TypedArray<RID> exclude = TypedArray<RID>(),
+        bool collide_with_area = true
+)
+{
+    auto _param = PhysicsRayQueryParameters2D::create(from, to, mask, exclude);
+    _param->set_collide_with_areas(collide_with_area);
+
+    return _param;
+}
+
+Dictionary Cast::cast_ray (
+    Node2D* from_body,
+    Vector2 to_point,
+    int mask = 1,
+    TypedArray<RID> exclude = TypedArray<RID>(),
+    bool collide_with_area = true
+)
+{
+    Vector2 from_point = from_body->get_global_position();
+    auto _param = Cast::create_ray_param(from_point, to_point, mask, exclude, collide_with_area);
+    
+    return Cast::get_direct_space_state(from_body)->intersect_ray(_param);
+}
+
+
+
+PhysicsDirectSpaceState2D* Cast::get_direct_space_state(Node2D* node)
+{
+    return node->get_world_2d()->get_direct_space_state();
+}
+
+
+
+void Cast::_bind_methods()
+{
+    ClassDB::bind_static_method(
+        get_class_static(),
+        D_METHOD(
+            "cast_shape", // METHOD NAME
+            "from_body_shape",
+            "to_point",
+            "mask",
+            "exclude",
+            "collide_with_area"
+        ),
+        &Cast::cast_shape,
+        DEFVAL(TypedArray<RID>()),
+        DEFVAL(true)
+    );
+    
+    ClassDB::bind_static_method(
+        get_class_static(),
+        D_METHOD(
+            "create_shape_param", // METHOD NAME
+            "from_body_shape",
+            "to_point",
+            "mask",
+            "exclude",
+            "collide_with_area"
+        ),
+        &Cast::create_shape_param,
+        DEFVAL(TypedArray<RID>()),
+        DEFVAL(true)
+    );
+
+    ClassDB::bind_static_method(
+        get_class_static(),
+        D_METHOD(
+            "cast_ray", // METHOD NAME
+            "from_body",
+            "to",
+            "mask",
+            "exclude",
+            "collide_with_area"
+        ),
+        &Cast::cast_ray,
+        DEFVAL(TypedArray<RID>()),
+        DEFVAL(true)
+    );
+
+    ClassDB::bind_static_method(
+        get_class_static(),
+        D_METHOD(
+            "create_cast",
+            "from",
+            "to",
+            "mask",
+            "exclude",
+            "collide_with_area"
+        ),
+        &Cast::create_cast,
+        DEFVAL(1),
+        DEFVAL(TypedArray<RID>()),
+        DEFVAL(true)
+    );
+
+}
+
