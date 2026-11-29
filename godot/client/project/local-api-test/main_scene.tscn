@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c40xf60q2guft" path="res://script/main_scene.gd" id="1_gyfs4"]
 [ext_resource type="PackedScene" uid="uid://ct6cgcrqkrpna" path="res://api_control.tscn" id="2_d5x1h"]
 [ext_resource type="PackedScene" uid="uid://h5ppnm34lhh1" path="res://alert_error.tscn" id="3_gyfs4"]
-[ext_resource type="Script" uid="uid://dfe0dwelu1x1g" path="res://image_importer.gd" id="4_d5x1h"]
+[ext_resource type="Script" uid="uid://dfe0dwelu1x1g" path="res://script/image_importer.gd" id="4_d5x1h"]
 
 [node name="MainScene" type="Node" unique_id=426604877]
 script = ExtResource("1_gyfs4")
@@ -19,7 +19,6 @@ visible = false
 oversampling_override = 1.0
 title = "Open a File"
 position = Vector2i(0, 36)
-visible = true
 file_mode = 0
 access = 2
 filters = PackedStringArray("*.jpg", "*.png", "*.jpeg", "*.webp", "*.svg")

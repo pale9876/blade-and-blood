@@ -11,7 +11,17 @@ class PointLine2D : public RefCounted
 {
     GDCLASS(PointLine2D, RefCounted)
 
+    private:
+    
+
     protected:
-    static void bind_methods();
+    static
+    void _bind_methods();
+
+    public:
+    
+
+    PointLine2D();
+    ~PointLine2D();
 
 };

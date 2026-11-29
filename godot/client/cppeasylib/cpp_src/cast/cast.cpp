@@ -7,8 +7,21 @@
 using namespace godot;
 
 
+Cast::Cast()
+{
+    _result = Dictionary();
+    _action = Callable();
+}
+
+
+Cast::~Cast()
+{
+
+}
+
+
 Ref<Cast> Cast::create_cast(
-    Node2D from,
+    Node2D* from,
     Vector2 to,
     int mask = 1,
     TypedArray<RID> exclude = TypedArray<RID>(),
@@ -62,7 +75,11 @@ Dictionary Cast::cast_shape (
     if (from_body_shape == nullptr) UtilityFunctions::printerr("body shape is null");
     
     Ref<PhysicsShapeQueryParameters2D> _param = create_shape_param(
-        from_body_shape, to_point, mask, exclude, collide_with_area
+        from_body_shape,
+        to_point,
+        mask,
+        exclude,
+        collide_with_area
     );
 
     Dictionary rest_info = get_direct_space_state(from_body_shape)->get_rest_info(_param);
@@ -85,18 +102,30 @@ Ref<PhysicsRayQueryParameters2D> Cast::create_ray_param (
     return _param;
 }
 
+
 Dictionary Cast::cast_ray (
     Node2D* from_body,
     Vector2 to_point,
     int mask = 1,
     TypedArray<RID> exclude = TypedArray<RID>(),
-    bool collide_with_area = true
+    bool collide_with_area = true,
+    Callable act = Callable().bind(Dictionary())
+
 )
 {
+    if (from_body == nullptr)
+        return Dictionary();
+
     Vector2 from_point = from_body->get_global_position();
     auto _param = Cast::create_ray_param(from_point, to_point, mask, exclude, collide_with_area);
+    Dictionary result = Cast::get_direct_space_state(from_body)->intersect_ray(_param);
     
-    return Cast::get_direct_space_state(from_body)->intersect_ray(_param);
+    if (!result.is_empty())
+    {
+        act.call(result);
+    }
+
+    return result;
 }
 
 
@@ -118,7 +147,8 @@ void Cast::_bind_methods()
             "to_point",
             "mask",
             "exclude",
-            "collide_with_area"
+            "collide_with_area",
+            "action"
         ),
         &Cast::cast_shape,
         DEFVAL(TypedArray<RID>()),
@@ -148,11 +178,13 @@ void Cast::_bind_methods()
             "to",
             "mask",
             "exclude",
-            "collide_with_area"
+            "collide_with_area",
+            "_action"
         ),
         &Cast::cast_ray,
         DEFVAL(TypedArray<RID>()),
-        DEFVAL(true)
+        DEFVAL(true),
+        DEFVAL(Callable().bind(Dictionary()))
     );
 
     ClassDB::bind_static_method(

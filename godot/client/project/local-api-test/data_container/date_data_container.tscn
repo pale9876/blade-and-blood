@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://i3elh64nvu8" path="res://script/date_data_container.gd" id="1_nlbkp"]
 
-[node name="BirthDate" type="HBoxContainer" unique_id=1595254600]
+[node name="DateDataContainer" type="HBoxContainer" unique_id=1595254600]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

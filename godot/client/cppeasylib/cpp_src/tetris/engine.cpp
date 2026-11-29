@@ -32,7 +32,7 @@ void Tetris::_bind_methods()
 
 bool Tetris::cast_point(Vector2 point)
 {
-    
+    return false;
 }
 
 

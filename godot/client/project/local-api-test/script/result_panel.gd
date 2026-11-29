@@ -26,7 +26,7 @@ func _ready() -> void:
 
 
 func init_result(result: int, code: int, headers: PackedStringArray, data: String) -> void:
-	if is_empty():
+	if !is_empty():
 		_clear()
 	
 	_result.text = RESULT_TEMP % str(result)
@@ -52,7 +52,7 @@ func is_empty() -> bool:
 	return _result.text.is_empty()\
 	and _code.text.is_empty()\
 	and _json.text.is_empty()\
-	and _headers.get_child_count() > 0
+	and _headers.get_child_count() == 0
 
 
 func _clear() -> void:

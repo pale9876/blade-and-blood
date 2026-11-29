@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5r8ivuvmb8nc"]
 
-[ext_resource type="Script" uid="uid://dx5vv3xlb3gmr" path="res://get_method_tab.gd" id="1_80m0u"]
-[ext_resource type="Script" uid="uid://jnvbdr65xhuk" path="res://push_data_panel.gd" id="2_jtv8h"]
+[ext_resource type="Script" uid="uid://dx5vv3xlb3gmr" path="res://script/get_method_tab.gd" id="1_80m0u"]
+[ext_resource type="Script" uid="uid://jnvbdr65xhuk" path="res://script/push_data_panel.gd" id="2_jtv8h"]
 
 [node name="Get" type="ScrollContainer" unique_id=1476426582]
 anchors_preset = 15

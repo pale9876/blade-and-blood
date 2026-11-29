@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://h5ppnm34lhh1"]
 
-[ext_resource type="Script" uid="uid://cffga4precwfr" path="res://alert_error.gd" id="1_nm3t1"]
+[ext_resource type="Script" uid="uid://cffga4precwfr" path="res://script/alert_error.gd" id="1_nm3t1"]
 
 [node name="AlertError" type="PopupPanel" unique_id=956230273]
 oversampling_override = 1.0
@@ -15,8 +15,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 4.0
 offset_top = 4.0
-offset_right = -4.0
-offset_bottom = -4.0
+offset_right = 246.0
+offset_bottom = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

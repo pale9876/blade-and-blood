@@ -10,13 +10,14 @@ const REGISTRY_API_URL: String = "http://127.0.0.1:3000"
 @onready var scope: LineEdit = %Scope
 
 @onready var api: API = %API
-@onready var send_btn: Button = %Send
 
 @onready var result_panel: ResultPanel = %ResultPanel
 @onready var http_method_container: TabContainer = %HttpMethodContainer
 
 
-@onready var save_log_btn: Button = %SaveLogBtn
+@onready var send_btn: Button = %Send
+@onready var with_save_log_toggle: CheckButton = %WithSaveLog
+@onready var show_option_settings_btn: Button = %OptionSettings
 
 
 func _ready() -> void:
@@ -37,12 +38,15 @@ func _ready() -> void:
 				get_method(),
 				request_data,
 			)
+			
+			if with_save_log_toggle.button_pressed:
+				Global.save_log()
 	)
 	
-	save_log_btn.button_up.connect(
-		func () -> void:
-			Global.save_log()
-	)
+	#save_log_btn.button_up.connect(
+		#func () -> void:
+			#Global.save_log()
+	#)
 
 
 func get_target_address() -> String:

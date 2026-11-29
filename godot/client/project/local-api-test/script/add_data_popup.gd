@@ -2,27 +2,37 @@ extends PopupPanel
 class_name AddDataPopup
 
 
-const BIRTH_DATE_DATA_CONTAINER: PackedScene = preload("uid://bcb8xre65jej5")
-const EMAIL_DATA_CONTAINER: PackedScene = preload("uid://bj5jwhuunj0iu")
-const PASSWORD_DATA_CONTAINER: PackedScene = preload("uid://f0pqlc4swg26")
-const STRING_DATA_CONTAINER: PackedScene = preload("uid://b02qawo8mikdm")
+signal request_add_data(data_name: String, type: String)
 
 
 @onready var push_data: Button = %PushData
-@onready var data_type_option: OptionButton = %DataTypeOption
-@onready var data_attr: VBoxContainer = %DataAttr
+@onready var data_type_option: DataTypeOption = %DataTypeOption
+@onready var data_attr: VBoxContainer = %DataAttrContainer
+@onready var data_name_edit: LineEdit = %DataNameEdit
+
+
+func _init() -> void:
+	visible = false
 
 
 func _ready() -> void:
 	push_data.button_up.connect(
 		func() -> void:
-			var _container: DataContainer
-			match data_type_option.text:
-				"String":
-					_container = STRING_DATA_CONTAINER.instantiate()
-				
+			if data_name_edit.text.is_empty():
+				return
+			
+			request_add_data.emit(
+				data_name_edit.text,
+				data_type_option.get_data_type()
+			)
+			
+			_clear()
 	)
 
+
+func _clear() -> void:
+	data_type_option.selected = 0
+	data_name_edit.text = ""
 
 
 

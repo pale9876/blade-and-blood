@@ -1,4 +1,4 @@
-use std::{env, sync::Mutex};
+use std::{time::Duration};
 
 use actix_web::{
     App, HttpResponse, HttpServer, Responder,
@@ -8,14 +8,12 @@ use actix_web::{
 };
 
 use mongodb::{
-    Collection,
-    Database,
-    bson::{self, doc, oid::ObjectId}
+    Collection, Database,
+    bson::{self, DateTime, doc, oid::ObjectId}
 };
 
 use serde::{Deserialize, Serialize};
 use crate::db::connection::get_db;
-// use dyf::{dformat, FormatString};
 use serde_json::{self, json};
 
 use log::info;
@@ -35,6 +33,23 @@ struct State
 {
     visitor_count: usize,
 }
+
+
+#[derive(Debug, Serialize, Deserialize)]
+struct AccessToken
+{
+    
+}
+
+
+fn add_hour_from_now() -> DateTime
+{
+    let dur = Duration::from_hours(1);
+    let now = get_now();
+    
+    get_now()
+}
+
 
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -125,7 +140,7 @@ async fn registry(
         password_hashed: user_data.password_hashed
     };
 
-    if let Ok(result) = collection.insert_one(user, None).await
+    if let Ok(result) = collection.insert_one(user).await
     {
         let id = result.inserted_id
             .as_object_id()
@@ -164,6 +179,12 @@ struct Args
 }
 
 
+fn get_now() -> bson::DateTime
+{
+    bson::datetime::DateTime::now()
+}
+
+
 #[actix_web::main]
 async fn main() -> std::io::Result<()> {
     // 환경로그
@@ -171,7 +192,6 @@ async fn main() -> std::io::Result<()> {
         .filter_level(log::LevelFilter::Info)
         .init();
     
-    let today = bson::datetime::DateTime::now();
     let run_args = Args::parse();
 
     let mode = run_args.mode;
@@ -186,13 +206,13 @@ async fn main() -> std::io::Result<()> {
 
     // init db
     let db = get_db().await.expect("Failed to connect to MongoDB");
-    let _state = db.create_collection("state", None).await;
+    let _state = db.create_collection("state").await;
     
     // collections
     let state_collection = web::Data::new(db.collection::<State>("state"));
     let user_collection = web::Data::new(db.collection::<UserInfo>("user"));
 
-    if let Ok(list) = db.list_collection_names(doc! {}).await
+    if let Ok(list) = db.list_collection_names().await
     {
         
     }

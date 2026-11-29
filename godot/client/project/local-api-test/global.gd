@@ -3,7 +3,33 @@ extends Node
 
 var err_panel: ErrorPanel
 var image_importer: ImageImporter
-var log: Dictionary = {}
+
+
+var _log: Dictionary = {}
+var _undoredo: UndoRedo
+
+
+func _init() -> void:
+	_undoredo = UndoRedo.new()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_undo"):
+		_undoredo.undo()
+
+	elif event.is_action_pressed("ui_redo"):
+		_undoredo.redo()
+
+
+func set_undoredo(
+	action_name: String,
+	undo: Callable, redo: Callable,
+	reference: Object
+) -> void:
+	_undoredo.create_action(action_name)
+	_undoredo.add_do_method(redo)
+	_undoredo.add_do_reference(reference)
+	_undoredo.add_undo_method(undo)
+	_undoredo.commit_action()
 
 
 func alert_err(err_name: String, err_msg: String) -> void:
@@ -12,15 +38,16 @@ func alert_err(err_name: String, err_msg: String) -> void:
 
 func stamp_log(data: Dictionary) -> void:
 	var time_stamp: String = Time.get_time_string_from_system()
-	log[time_stamp] = data
+	_log[time_stamp] = data
 
 
-func save_log() -> void:
-	var file := FileAccess.open("", FileAccess.WRITE)
-	file.store_string(JSON.stringify(log))
+func save_log() -> bool:
+	var file := FileAccess.open("user://save_logs.save", FileAccess.WRITE)
+	var result := file.store_string(
+		JSON.stringify(_log)
+	)
 	
-	
-	pass
+	return result
 
 
 func update_log() -> void:

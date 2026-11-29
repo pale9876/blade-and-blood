@@ -7,6 +7,7 @@ script = ExtResource("1_3y48j")
 
 [node name="DataName" type="Label" parent="." unique_id=684716455]
 layout_mode = 2
+text = "{Data Name}"
 
 [node name="Value" type="LineEdit" parent="." unique_id=915901834]
 layout_mode = 2

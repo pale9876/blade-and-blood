@@ -13,6 +13,7 @@ config_version=5
 config/name="LocalApiTest"
 run/main_scene="uid://dvo82bfr4kw1c"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+run/max_fps=144
 config/icon="res://icon.svg"
 
 [autoload]

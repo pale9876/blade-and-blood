@@ -25,26 +25,36 @@ class Cast : public RefCounted
     GDCLASS (Cast, RefCounted)
 
     private:
-    Dictionary _result;
+    Dictionary _result = Dictionary();
+    Callable _action;
+
+    void set_result(Dictionary val){ _result = val; }
+    void regist_action();
+
 
     protected:
     static void _bind_methods();
 
+
     public:
-    void set_result(Dictionary val){ _result = val; }
+    Cast();
+    ~Cast();
+
 
     static
     Ref<Cast> create_cast(
-        Node2D from,
+        Node2D* from,
         Vector2 to,
         int mask,
         TypedArray<RID> exclude,
         bool collide_with_area
     );
 
+
     static
     PhysicsDirectSpaceState2D* get_direct_space_state(Node2D* node);
     
+
     static
     Dictionary cast_shape (
         CollisionShape2D* from_body_shape,
@@ -53,6 +63,7 @@ class Cast : public RefCounted
         TypedArray<RID> exclude,
         bool collide_with_area
     );
+
 
     static
     Ref<PhysicsShapeQueryParameters2D> create_shape_param (
@@ -63,14 +74,17 @@ class Cast : public RefCounted
         bool collide_with_area
     );
 
+
     static
     Dictionary cast_ray (
         Node2D* from_body,
         Vector2 to_point,
         int mask,
         TypedArray<RID> exclude,
-        bool collide_with_area
+        bool collide_with_area,
+        Callable act
     );
+
 
     static
     Ref<PhysicsRayQueryParameters2D> create_ray_param (

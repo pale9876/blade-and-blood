@@ -5,7 +5,7 @@ signal image_dropped(path: String)
 
 
 @onready var preview: ImagePreviewRect = %preview
-@onready var file_path: Button = %FilePath
+@onready var file_path_btn: FilePathButton = %FilePathButton
 
 
 func _enter_tree() -> void:
@@ -25,15 +25,14 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	file_path.button_up.connect(
+	file_path_btn.button_up.connect(
 		func() -> void:
 			Global.image_importer.popup_file_dialog()
 	)
 	
-	
 	Global.image_importer.import_success.connect(
 		func (_path: String, _texture: ImageTexture) -> void:
-			file_path.text = _path
+			file_path_btn.path = _path
 			preview.texture = _texture
 	)
 
