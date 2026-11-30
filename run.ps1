@@ -4,6 +4,33 @@ param (
     [string] $lang
 )    
 
+function import_env()
+{
+    param(
+        [string]$Path
+    )
+
+    $_result = @{}
+
+    if (!(Test-Path $Path)) {
+        throw "Env file not found: $Path"
+    }
+
+    Get-Content $Path | ForEach-Object {
+        $line = $_.Trim()
+
+        if ($line -eq "" -or $line.StartsWith("#")) {
+            return
+        }
+
+        $key, $value = $line -split "=", 2
+
+        $_result[$key.Trim()] = $value.Trim()
+    }
+
+    return $_result
+}
+
 
 $PATHES = @{
     "cppeasylib" = "godot/client/cppeasylib"
@@ -16,20 +43,9 @@ if (!(Test-Path $env_path)) {
     exit 1
 }
 
-$env_data = @{}
+$env_data = import_env ".env"
 
 $GDELANGTYPE = @("cpp", "rust")
-
-
-function import_env()
-{
-    param([string]$_Path)
-
-    $result = @{}
-
-    return $result
-
-}
 
 
 Get-Content $env_path | ForEach-Object {

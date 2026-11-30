@@ -29,7 +29,7 @@ pub async fn get_db() -> Result<Database, String> {
     let client = Client::with_options(client_options)
         .map_err(|e| format!("Failed to create MongoDB client: {}", e))?;
 
-    match client.list_database_names(None, None).await {
+    match client.list_database_names().await {
         Ok(_) => {
             info!("Successfully connected to MongoDB!");
             Ok(client.database(&db_name))

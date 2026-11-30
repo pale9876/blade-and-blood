@@ -20,3 +20,4 @@
 godot/client/.sconsign.dblite
 /godot/client/cppeasylib/godot-cpp
 godot/client/cppeasylib/.sconsign.dblite
+/godot/client/rust-module/rusteasylib/target

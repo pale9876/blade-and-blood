@@ -7,17 +7,17 @@
 #include <godot_cpp/variant/rid.hpp>
 #include <godot_cpp/classes/physics_shape_query_parameters2d.hpp>
 #include <godot_cpp/classes/node2d.hpp>
-#include <godot_cpp/classes/shape2d.hpp>
 #include <godot_cpp/classes/collision_shape2d.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters2d.hpp>
-#include <godot_cpp/classes/world2d.hpp>
 #include <godot_cpp/classes/physics_direct_space_state2d.hpp>
-#include <godot_cpp/classes/character_body2d.hpp>
-#include <godot_cpp/classes/area2d.hpp>
 #include <godot_cpp/classes/ref.hpp>
 
 
 using namespace godot;
+
+typedef Ref<PhysicsRayQueryParameters2D> RayQueryParam;
+typedef Ref<PhysicsShapeQueryParameters2D> ShapeQueryParam;
+typedef PhysicsDirectSpaceState2D State;
 
 
 class Cast : public RefCounted
@@ -52,7 +52,7 @@ class Cast : public RefCounted
 
 
     static
-    PhysicsDirectSpaceState2D* get_direct_space_state(Node2D* node);
+    State* get_direct_space_state(Node2D* node);
     
 
     static
@@ -66,7 +66,7 @@ class Cast : public RefCounted
 
 
     static
-    Ref<PhysicsShapeQueryParameters2D> create_shape_param (
+    ShapeQueryParam create_shape_param (
         CollisionShape2D* from_body_shape,
         Vector2 to_point,
         int mask,
@@ -87,7 +87,7 @@ class Cast : public RefCounted
 
 
     static
-    Ref<PhysicsRayQueryParameters2D> create_ray_param (
+    RayQueryParam create_ray_param (
         Vector2 from,
         Vector2 to,
         int mask,

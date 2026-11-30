@@ -1,6 +1,6 @@
 #include "cast.h"
 
-
+#include <godot_cpp/classes/world2d.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
 
@@ -35,7 +35,7 @@ Ref<Cast> Cast::create_cast(
 
 
 
-Ref<PhysicsShapeQueryParameters2D> Cast::create_shape_param (
+ShapeQueryParam Cast::create_shape_param (
     CollisionShape2D* from_body_shape,
     Vector2 to_point,
     int mask = 1,
@@ -50,7 +50,7 @@ Ref<PhysicsShapeQueryParameters2D> Cast::create_shape_param (
     Vector2 _motion = to_point - _from_point;
     Transform2D tf = from_body_shape->get_global_transform();
 
-    Ref<PhysicsShapeQueryParameters2D> _param = memnew(PhysicsShapeQueryParameters2D);
+    ShapeQueryParam _param = memnew(PhysicsShapeQueryParameters2D);
     _param->set_transform(tf);
     _param->set_shape(_shape);
     _param->set_exclude(exclude);
@@ -74,7 +74,7 @@ Dictionary Cast::cast_shape (
 {
     if (from_body_shape == nullptr) UtilityFunctions::printerr("body shape is null");
     
-    Ref<PhysicsShapeQueryParameters2D> _param = create_shape_param(
+    ShapeQueryParam _param = create_shape_param(
         from_body_shape,
         to_point,
         mask,
@@ -88,7 +88,7 @@ Dictionary Cast::cast_shape (
 }
 
 
-Ref<PhysicsRayQueryParameters2D> Cast::create_ray_param (
+RayQueryParam Cast::create_ray_param (
         Vector2 from,
         Vector2 to,
         int mask = 1,
@@ -130,7 +130,7 @@ Dictionary Cast::cast_ray (
 
 
 
-PhysicsDirectSpaceState2D* Cast::get_direct_space_state(Node2D* node)
+State* Cast::get_direct_space_state(Node2D* node)
 {
     return node->get_world_2d()->get_direct_space_state();
 }
