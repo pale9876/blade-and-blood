@@ -40,4 +40,4 @@ jobs:
       - name: Run docker container
         run: docker run -d -p 3000:3000 --name blade-and-blood-container -e MONGO_USER='${{ secrets.MONGO_USER }}' -e MONGO_PASSWORD='${{ secrets.MONGO_PASSWORD }}' -e MONGO_HOST='${{ secrets.MONGO_HOST }}' -e MONGO_DB='${{ secrets.MONGO_DB }}' aaasssss231/blade-and-blood
       - name: Run docker homepage-placeholder
-        run: docker run -d -p 80:80 --name homepage-placeholder-container
+        run: docker run -d -p 80:80 --name homepage-placeholder-container aaasssss231/homepage-placeholder:latest
