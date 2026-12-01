@@ -46,7 +46,7 @@ ShapeQueryParam Cast::create_shape_param (
     if (from_body_shape == nullptr) UtilityFunctions::printerr("body shape is null");
     
     Vector2 _from_point = from_body_shape->get_global_position();
-    auto _shape = from_body_shape->get_shape();
+    Ref<Shape2D> _shape = from_body_shape->get_shape();
     Vector2 _motion = to_point - _from_point;
     Transform2D tf = from_body_shape->get_global_transform();
 
@@ -69,7 +69,8 @@ Dictionary Cast::cast_shape (
     Vector2 to_point,
     int mask = 1,
     TypedArray<RID> exclude = TypedArray<RID>(),
-    bool collide_with_area = true
+    bool collide_with_area = true,
+    Callable action = Callable().bind(Dictionary())
 )
 {
     if (from_body_shape == nullptr) UtilityFunctions::printerr("body shape is null");
@@ -83,6 +84,9 @@ Dictionary Cast::cast_shape (
     );
 
     Dictionary rest_info = get_direct_space_state(from_body_shape)->get_rest_info(_param);
+
+    if (!rest_info.is_empty())
+        action.bind(rest_info).call();
 
     return rest_info;
 }

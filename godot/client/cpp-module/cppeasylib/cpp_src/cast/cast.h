@@ -11,6 +11,7 @@
 #include <godot_cpp/classes/physics_ray_query_parameters2d.hpp>
 #include <godot_cpp/classes/physics_direct_space_state2d.hpp>
 #include <godot_cpp/classes/ref.hpp>
+#include <godot_cpp/classes/shape2d.hpp>
 
 
 using namespace godot;
@@ -61,7 +62,8 @@ class Cast : public RefCounted
         Vector2 to_point,
         int mask,
         TypedArray<RID> exclude,
-        bool collide_with_area
+        bool collide_with_area,
+        Callable action
     );
 
 

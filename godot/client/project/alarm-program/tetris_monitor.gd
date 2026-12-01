@@ -21,6 +21,9 @@ func _init() -> void:
 	engine = Tetris.new()
 	add_child(engine)
 
+	engine.init_cursor(Block.create_block(0))
+	engine.init_prev(Block.create_block(0))
+
 	_tick.timeout.connect(
 		func() -> void:
 			var result := engine.tick()
@@ -28,13 +31,15 @@ func _init() -> void:
 			_tick.start(_tick_time)
 	)
 
-	engine.init_cursor(Block.create_block(0))
-	engine.init_prev(Block.create_block(0))
-
 
 func _ready() -> void:
+	
+	_tick.start(_tick_time)
+	
 	if autostart:
 		engine.resize(size)
+		var ticked := engine.tick()
+		_update(ticked["state"])
 		_tick.start(_tick_time)
 	
 	var _state: Array[PackedInt32Array] = engine.get_state()

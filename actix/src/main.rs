@@ -8,8 +8,9 @@ use actix_web::{
 };
 
 use mongodb::{
-    Collection, Database,
-    bson::{self, DateTime, doc, oid::ObjectId}
+    Collection,
+    Database,
+    bson::{self, DateTime, doc, oid::{self, ObjectId}}
 };
 
 use serde::{Deserialize, Serialize};
@@ -18,13 +19,15 @@ use serde_json::{self, json};
 
 use log::info;
 use clap::Parser;
-
+use tokio::sync::broadcast;
 use env_logger;
 
 mod db;
 
 
 const PORT: u16 = 3000;
+const SOCKET_PORT: u16 = 8080;
+
 const DB_NAME: &str = "idle_game";
 
 
@@ -33,6 +36,24 @@ struct State
 {
     visitor_count: usize,
 }
+
+
+#[derive(Debug, Serialize, Deserialize)]
+struct ChatUser
+{
+    oid: String,
+    username: String,
+    message: String
+}
+
+
+// async fn websocket(
+
+// ) -> Result<HttpResponse, Error>
+// {
+
+// }
+
 
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -49,7 +70,6 @@ fn add_hour_from_now() -> DateTime
     
     get_now()
 }
-
 
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -142,16 +162,14 @@ async fn registry(
 
     if let Ok(result) = collection.insert_one(user).await
     {
-        let id = result.inserted_id
-            .as_object_id()
-            .unwrap_or_else(ObjectId::new);
+        let id = result.inserted_id.as_object_id();
 
         return HttpResponse::Created()
             .content_type(ContentType::json())
             .json(
                 json!({
                     "message": "Success",
-                    "id": &id.to_hex()
+                    "id": &id
                 })
             );
     }

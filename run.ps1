@@ -33,8 +33,9 @@ function import_env()
 
 
 $PATHES = @{
-    "cppeasylib" = "godot/client/cppeasylib"
+    "cppeasylib" = "C://Users/ssh/Documents/GitHub/blade-and-blood/godot/client/cpp-module/cppeasylib"
 }
+
 
 $env_path = ".env"
 
@@ -48,15 +49,9 @@ $env_data = import_env ".env"
 $GDELANGTYPE = @("cpp", "rust")
 
 
-Get-Content $env_path | ForEach-Object {
-    $line = $_.Trim()
-    if ($line -eq "" -or $line.StartsWith("#")){ return }
-
-}
-
 
 if ([string]::IsNullOrWhiteSpace($do_what)) {
-    Write-Host "Error => what"
+    Write-Host "Error => empty what you do"
     exit 1
 }
 
@@ -72,6 +67,7 @@ if ($do_what -eq "build" -and [string]::IsNullOrWhiteSpace($lang)){
     exit 1
 }
 
+$project_path=$PATHES[$path]
 
 if (!(Test-Path $PATHES[$path] -PathType Container))
 {
@@ -80,15 +76,15 @@ if (!(Test-Path $PATHES[$path] -PathType Container))
 }
 
 
-if ($GDELANGTYPE -contains $lang)
+if (!($lang -in $GDELANGTYPE))
 {
-    Write-Host "Error => Build GDE Lang is Empty Or not Exist."
+    Write-Host "Error => Build GDE Lang is empty or not exist."
     exit 1
 }
 
 
 & chcp 65001
-Push-Location $path
+& Push-Location $project_path
 
 switch ($do_what) {
     "build" {
@@ -97,8 +93,11 @@ switch ($do_what) {
             & scons api_version=4.7 target=editor;
             & scons api_version=4.7 target=template_debug;
             & scons api_version=4.7 target=template_release;
+
+            Pop-Location
         }
         elseif ($lang -eq "rust") {
+            & cargo build --release
             & cargo build
         } 
 
