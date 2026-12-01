@@ -1,0 +1,25 @@
+---
+const sections = [
+  { id: "world", label: "세계관" },
+  { id: "characters", label: "인물" },
+  { id: "features", label: "특징" },
+  { id: "gallery", label: "미디어" },
+  { id: "signup", label: "사전예약" },
+];
+---
+
+<aside class="scroll-thread" aria-label="페이지 진행">
+  <div class="scroll-thread__track" aria-hidden="true">
+    <div class="scroll-thread__fill" data-scroll-fill></div>
+    <div class="scroll-thread__bead" data-scroll-bead></div>
+  </div>
+  <nav class="scroll-thread__dots" aria-label="섹션 바로가기">
+    {
+      sections.map((section) => (
+        <a class="scroll-thread__dot" href={`#${section.id}`} data-thread-dot={section.id}>
+          <span>{section.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+</aside>

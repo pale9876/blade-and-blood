@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400&family=Cormorant+Garamond:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        background: #f3f0e8;
+        overflow: hidden;
+      }
+
+      .card {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f3f0e8;
+        color: #16282c;
+      }
+
+      .bg {
+        position: absolute;
+        inset: 0;
+        background-image: url("og-hero.webp");
+        background-size: cover;
+        background-position: 64% center;
+      }
+
+      .veil {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(243, 240, 232, 0.97) 0%,
+            rgba(243, 240, 232, 0.9) 30%,
+            rgba(243, 240, 232, 0.58) 55%,
+            rgba(243, 240, 232, 0.1) 82%,
+            rgba(243, 240, 232, 0) 100%
+          ),
+          linear-gradient(180deg, rgba(243, 240, 232, 0.5), transparent 30%, rgba(243, 240, 232, 0.42));
+      }
+
+      .frame {
+        position: absolute;
+        inset: 26px;
+        border: 1px solid rgba(44, 92, 107, 0.22);
+        pointer-events: none;
+      }
+
+      .top {
+        position: absolute;
+        top: 60px;
+        left: 68px;
+        right: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand svg {
+        width: 42px;
+        height: 42px;
+        color: #2c5c6b;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .brand-ko {
+        font-family: "Noto Serif KR", serif;
+        font-size: 20px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-en {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.32em;
+        color: #2c5c6b;
+      }
+
+      .studio {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 11px;
+        letter-spacing: 0.26em;
+        color: #2c5c6b;
+        text-transform: uppercase;
+      }
+
+      .main {
+        position: absolute;
+        left: 72px;
+        top: 134px;
+        width: 640px;
+      }
+
+      .latin {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.62em;
+        color: #2c5c6b;
+        text-transform: uppercase;
+      }
+
+      .title {
+        margin-top: 14px;
+        font-family: "Noto Serif KR", serif;
+        font-size: 188px;
+        font-weight: 300;
+        line-height: 0.86;
+        letter-spacing: -0.075em;
+      }
+
+      .sub {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 30px;
+      }
+
+      .sub-line {
+        width: 40px;
+        height: 1px;
+        background: rgba(44, 92, 107, 0.5);
+      }
+
+      .sub-text {
+        font-family: "Noto Serif KR", serif;
+        font-size: 26px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        color: #2c5c6b;
+      }
+
+      .bottom {
+        position: absolute;
+        left: 72px;
+        right: 72px;
+        bottom: 58px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding-top: 18px;
+        border-top: 1px solid rgba(44, 92, 107, 0.24);
+      }
+
+      .meta {
+        display: flex;
+        gap: 34px;
+      }
+
+      .meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .meta-label {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 9px;
+        letter-spacing: 0.24em;
+        color: #2c5c6b;
+      }
+
+      .meta-value {
+        font-family: "Noto Serif KR", serif;
+        font-size: 12px;
+        color: #16282c;
+      }
+
+      .date {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 26px;
+        font-weight: 300;
+        letter-spacing: 0.04em;
+        color: #16282c;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="bg"></div>
+      <div class="veil"></div>
+      <div class="frame"></div>
+
+      <div class="top">
+        <div class="brand">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="0.9" opacity="0.24" />
+            <circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="0.8" opacity="0.16" />
+            <path d="M32 12v6M32 46v6" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" />
+            <path
+              d="M32 19.5c4.7 4.3 7.1 8.7 7.1 13.1 0 4.6-3.1 8.3-7.1 11.2-4-2.9-7.1-6.6-7.1-11.2 0-4.4 2.4-8.8 7.1-13.1Z"
+              stroke="currentColor"
+              stroke-width="1.15"
+            />
+            <circle cx="32" cy="32" r="2.7" fill="#b08a57" />
+          </svg>
+          <div class="brand-text">
+            <span class="brand-ko">유영</span>
+            <span class="brand-en">YUYEONG</span>
+          </div>
+        </div>
+        <span class="studio">Mulbit Studio</span>
+      </div>
+
+      <div class="main">
+        <p class="latin">YUYEONG</p>
+        <h1 class="title">유영</h1>
+        <div class="sub">
+          <span class="sub-line"></span>
+          <span class="sub-text">빛이 잠긴 바다</span>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <div class="meta">
+          <div class="meta-item">
+            <span class="meta-label">GENRE</span>
+            <span class="meta-value">대기형 액션 어드벤처</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">PLATFORM</span>
+            <span class="meta-value">PC · PS5 · XBOX</span>
+          </div>
+        </div>
+        <span class="date">2027. 03. 19</span>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,573 @@
+---
+import { characters } from "../data/game";
+---
+
+<section class="section characters" id="characters" aria-labelledby="characters-title">
+  <div class="characters__ripple ripple-mark" aria-hidden="true"></div>
+  <div class="container">
+    <header class="section-head">
+      <div data-reveal>
+        <p class="eyebrow">02 — The Names</p>
+        <h2 class="section-head__title" id="characters-title">물속에 남은<br />이름들</h2>
+      </div>
+      <p class="section-head__desc" data-reveal style="--delay:120ms">
+        이름을 잃은 자, 이름을 감춘 자, 이름을 이용하는 자. 하늘우물을 내려가는 길에는 세 사람의 목소리가 겹쳐진다. <strong>인물을 선택해</strong> 그들이 남긴 기록을 읽어 보세요.
+      </p>
+    </header>
+
+    <div class="chars">
+      <div class="chars__stage" data-reveal="image">
+        <span class="chars__ghost" aria-hidden="true" data-char-ghost>01</span>
+        <span class="vertical-label chars__vertical">Character Plates — Yuyeong</span>
+
+        <div class="chars__frame glass">
+          <div class="chars__portrait-wrap">
+            {
+              characters.map((character, index) => (
+                <figure
+                  class:list={["chars__portrait", { "is-active": index === 0 }]}
+                  data-portrait={character.id}
+                  aria-hidden={index === 0 ? "false" : "true"}
+                >
+                  <img
+                    src={character.image}
+                    alt={`${character.name}(${character.latin}) 인물 콘셉트 초상화`}
+                    width="1200"
+                    height="1600"
+                    loading={index === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </figure>
+              ))
+            }
+            <div class="chars__frame-shade" aria-hidden="true"></div>
+          </div>
+
+          <div class="chars__quote-stack">
+            {
+              characters.map((character, index) => (
+                <blockquote
+                  class:list={["chars__quote", "glass", { "is-active": index === 0 }]}
+                  data-char-quote={character.id}
+                  aria-hidden={index === 0 ? "false" : "true"}
+                >
+                  <span class="chars__quote-mark" aria-hidden="true">“</span>
+                  <p>{character.quote}</p>
+                  <cite>{character.name} — {character.role}</cite>
+                </blockquote>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="chars__stage-foot">
+          <span>Portrait Study</span>
+          <span data-char-index>01 / 03</span>
+        </div>
+      </div>
+
+      <div class="chars__panel" data-reveal style="--delay:100ms">
+        <div class="chars__tabs" role="tablist" aria-label="인물 선택">
+          {
+            characters.map((character, index) => (
+              <button
+                class="chars__tab"
+                type="button"
+                role="tab"
+                id={`tab-${character.id}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls={`panel-${character.id}`}
+                tabindex={index === 0 ? 0 : -1}
+                data-char-tab={character.id}
+              >
+                <span class="chars__tab-no">0{index + 1}</span>
+                <span class="chars__tab-name">{character.name}</span>
+                <span class="chars__tab-latin">{character.latin}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="chars__contents">
+          {
+            characters.map((character, index) => (
+              <div
+                class="chars__content"
+                role="tabpanel"
+                id={`panel-${character.id}`}
+                aria-labelledby={`tab-${character.id}`}
+                tabindex="0"
+                data-char-panel={character.id}
+                hidden={index !== 0}
+              >
+                <p class="chars__role" style={`color:${character.accent}`}>{character.role}</p>
+                <div class="chars__name-row">
+                  <h3 class="chars__name">{character.name}</h3>
+                  <span class="chars__latin">{character.latin}</span>
+                </div>
+                <p class="chars__desc">{character.description}</p>
+
+                <dl class="chars__meta">
+                  <div><dt>ROLE</dt><dd>{character.role}</dd></div>
+                  <div><dt>AFFILIATION</dt><dd>{character.affiliation}</dd></div>
+                  <div><dt>AGE</dt><dd>{character.age}</dd></div>
+                </dl>
+
+                <div class="chars__note">
+                  <span class="chars__note-label">ARCHIVE NOTE</span>
+                  <p>{character.note}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .characters {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .characters__ripple {
+    top: 12%;
+    left: -260px;
+    width: clamp(420px, 48vw, 720px);
+    height: clamp(420px, 48vw, 720px);
+    opacity: 0.55;
+  }
+
+  .chars {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    gap: clamp(44px, 7vw, 110px);
+    align-items: start;
+  }
+
+  .chars__stage {
+    position: relative;
+  }
+
+  .chars__ghost {
+    position: absolute;
+    top: -62px;
+    right: -12px;
+    font-family: var(--latin);
+    font-size: clamp(8rem, 13vw, 13rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--sea);
+    opacity: 0.055;
+    pointer-events: none;
+  }
+
+  .chars__vertical {
+    position: absolute;
+    top: 42%;
+    left: -28px;
+    color: var(--sea);
+    opacity: 0.5;
+  }
+
+  .chars__frame {
+    position: relative;
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .chars__portrait-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 11px;
+    background: var(--mist);
+  }
+
+  .chars__portrait {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.035);
+    transition:
+      opacity 0.9s var(--ease),
+      transform 1.4s var(--ease);
+  }
+
+  .chars__portrait.is-active {
+    opacity: 1;
+    transform: none;
+  }
+
+  .chars__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .chars__frame-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(243, 240, 232, 0) 46%,
+      rgba(23, 60, 71, 0.1) 70%,
+      rgba(23, 60, 71, 0.34) 100%
+    );
+    pointer-events: none;
+  }
+
+  .chars__quote-stack {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    display: grid;
+  }
+
+  .chars__quote {
+    grid-area: 1 / 1;
+    margin: 0;
+    padding: 20px 22px 18px;
+    border-radius: 14px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.6s var(--ease);
+    pointer-events: none;
+  }
+
+  .chars__quote.is-active {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .chars__quote-mark {
+    position: absolute;
+    top: 6px;
+    left: 14px;
+    font-family: var(--latin);
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.65;
+  }
+
+  .chars__quote p {
+    position: relative;
+    z-index: 1;
+    padding-top: 10px;
+    font-family: var(--serif);
+    font-size: clamp(0.84rem, 1vw, 0.96rem);
+    line-height: 1.75;
+    color: var(--sea-deep);
+  }
+
+  .chars__quote cite {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--latin);
+    font-size: 0.62rem;
+    font-style: normal;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sea);
+  }
+
+  .chars__stage-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-family: var(--latin);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sea);
+  }
+
+  .chars__panel {
+    padding-top: clamp(0px, 2vw, 26px);
+  }
+
+  .chars__tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .chars__tab {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 10px 12px 20px;
+    border: 0;
+    background: none;
+    text-align: left;
+    color: var(--sea);
+    transition: color 0.4s var(--ease);
+  }
+
+  .chars__tab:first-child {
+    padding-left: 0;
+  }
+
+  .chars__tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--sea);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s var(--ease);
+  }
+
+  .chars__tab[aria-selected="true"] {
+    color: var(--ink);
+  }
+
+  .chars__tab[aria-selected="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .chars__tab:hover {
+    color: var(--sea-deep);
+  }
+
+  .chars__tab-no {
+    font-family: var(--latin);
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    color: var(--sea);
+  }
+
+  .chars__tab-name {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 1.55vw, 1.4rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .chars__tab-latin {
+    font-family: var(--latin);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+  }
+
+  .chars__contents {
+    padding-top: clamp(30px, 3.6vw, 48px);
+  }
+
+  .chars__content {
+    animation: char-in 0.7s var(--ease-out) both;
+  }
+
+  @keyframes char-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .chars__content:focus {
+    outline: none;
+  }
+
+  .chars__content:focus-visible {
+    outline: 1px solid var(--sea);
+    outline-offset: 10px;
+  }
+
+  .chars__role {
+    font-family: var(--latin);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .chars__name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .chars__name {
+    font-size: clamp(2.6rem, 4.2vw, 4rem);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .chars__latin {
+    font-family: var(--latin);
+    font-size: 0.8rem;
+    letter-spacing: 0.28em;
+    color: var(--sea);
+  }
+
+  .chars__desc {
+    max-width: 52ch;
+    margin-top: 22px;
+    font-size: 0.95rem;
+    line-height: 1.95;
+    color: var(--ink-soft);
+  }
+
+  .chars__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.7fr;
+    gap: 0 24px;
+    margin: 32px 0 0;
+  }
+
+  .chars__meta div {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .chars__meta dt {
+    font-family: var(--latin);
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: var(--sea);
+    opacity: 0.8;
+  }
+
+  .chars__meta dd {
+    margin: 5px 0 0;
+    font-family: var(--serif);
+    font-size: 0.84rem;
+    color: var(--ink);
+  }
+
+  .chars__note {
+    position: relative;
+    margin-top: 30px;
+    padding: 18px 20px 18px 24px;
+    border-left: 1px solid rgba(176, 138, 87, 0.6);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+  }
+
+  .chars__note-label {
+    font-family: var(--latin);
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    color: var(--sea);
+  }
+
+  .chars__note p {
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-size: 0.86rem;
+    line-height: 1.75;
+    color: var(--sea-deep);
+  }
+
+  @media (max-width: 1080px) {
+    .chars {
+      gap: 54px;
+    }
+
+    .chars__vertical {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .chars {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    .chars__stage {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .chars__ghost {
+      right: 0;
+    }
+
+    .chars__panel {
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .chars__ghost {
+      top: -42px;
+      font-size: 7rem;
+    }
+
+    .chars__frame {
+      padding: 8px;
+    }
+
+    .chars__quote-stack {
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+    }
+
+    .chars__quote {
+      padding: 16px 16px 14px;
+    }
+
+    .chars__quote p {
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    .chars__quote cite {
+      margin-top: 8px;
+      font-size: 0.56rem;
+    }
+
+    .chars__tab {
+      padding: 8px 8px 16px;
+    }
+
+    .chars__tab:first-child {
+      padding-left: 0;
+    }
+
+    .chars__tab-name {
+      font-size: 1.08rem;
+    }
+
+    .chars__meta {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .chars__meta div:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .chars__name {
+      font-size: 2.6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chars__portrait {
+      transition: none;
+    }
+  }
+</style>

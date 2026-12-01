@@ -17,11 +17,15 @@ jobs:
       - name: Build Docker Image
         run: docker build -t aaasssss231/blade-and-blood ./actix
       
-      # - name: Build Frontend Image
-      #   run: docker build -t aaasssss231/homepage
-      
       - name: Push Image to docker hub
         run: docker push aaasssss231/blade-and-blood:latest
+        
+      - name: Build homepage placeholder Image
+        run: docker build -t aaasssss231/homepage-placeholder:latest ./homepage/placeholder
+
+      - name : Push Image to docker hub
+        run: docker push aaasssss231/homepage-placeholder:latest
+        
 
   Deploy:
     needs: BuildImages
@@ -30,6 +34,10 @@ jobs:
       - name: Pull image from docker hub
         run: docker pull aaasssss231/blade-and-blood:latest
       - name: Delete old container
-        run: docker rm -f blade-and-blood-container  
+        run: docker rm -f blade-and-blood-container
+      - name: Delete old placeholder
+        run: docker rm - f homepage-placeholder
       - name: Run docker container
         run: docker run -d -p 3000:3000 --name blade-and-blood-container -e MONGO_USER='${{ secrets.MONGO_USER }}' -e MONGO_PASSWORD='${{ secrets.MONGO_PASSWORD }}' -e MONGO_HOST='${{ secrets.MONGO_HOST }}' -e MONGO_DB='${{ secrets.MONGO_DB }}' aaasssss231/blade-and-blood
+      - name: Run docker homepage-placeholder
+        run: docker run -d -p 80:80 --name homepage-placeholder-container

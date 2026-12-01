@@ -1,0 +1,630 @@
+---
+import { game, heroImage } from "../data/game";
+
+const heroIntro =
+  "별이 떨어진 뒤, 하늘은 오래도록 비어 있었다. 마지막 등불을 든 잠수부가 물속에 잠긴 도시로 내려간다.";
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__media" aria-hidden="true">
+    <img
+      src={heroImage}
+      alt=""
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
+  <div class="hero__veil" aria-hidden="true"></div>
+  <canvas class="hero__particles" data-particles aria-hidden="true"></canvas>
+  <div class="hero__pointer" data-hero-pointer aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow">{game.genre} — 2027</p>
+
+      <div class="hero__title-row">
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__latin">{game.latin}</span>
+          <span class="hero__ko">{game.title}</span>
+        </h1>
+        <p class="hero__sub">{game.subtitle}</p>
+        <span class="hero__plate" aria-hidden="true">PLATE 01</span>
+      </div>
+
+      <p class="hero__tagline">{game.tagline.split("\n").map((line) => <>{line}<br /></>)}</p>
+      <p class="hero__desc">{heroIntro}</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="#signup">
+          사전예약 하기
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a class="btn btn--ghost" href="#world">
+          세계관 살펴보기
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2v11M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <dl class="hero__meta">
+        <div class="hero__meta-item">
+          <dt>PLATFORM</dt>
+          <dd>{game.platforms}</dd>
+        </div>
+        <div class="hero__meta-item">
+          <dt>RELEASE</dt>
+          <dd>{game.release}</dd>
+        </div>
+        <div class="hero__meta-item">
+          <dt>MODE</dt>
+          <dd>{game.mode}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <aside class="hero__card glass" aria-label="표류 기록">
+      <div class="hero__card-top">
+        <span class="hero__card-label">DRIFT LOG</span>
+        <span class="hero__card-no">NO. 007</span>
+      </div>
+      <div class="hero__card-depth">
+        <span class="hero__card-depth-label">현재 수심</span>
+        <strong>−1,200<span>m</span></strong>
+      </div>
+      <svg class="hero__card-line" viewBox="0 0 220 44" fill="none" aria-hidden="true">
+        <path d="M0 14c22 0 22 16 44 16s22-22 44-22 22 26 44 26 22-18 44-18 22 10 44 10" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.45"></path>
+        <circle cx="220" cy="26" r="2.5" fill="var(--gold)"></circle>
+      </svg>
+      <dl class="hero__card-rows">
+        <div><dt>좌표</dt><dd>37°33′N 126°58′E</dd></div>
+        <div><dt>수온</dt><dd>4.2°C</dd></div>
+        <div><dt>상태</dt><dd><span class="hero__pulse"></span>표류 중</dd></div>
+      </dl>
+      <p class="hero__card-quote">“빛은 언제나 아래로 흐른다.”</p>
+    </aside>
+  </div>
+
+  <a class="hero__scroll" href="#prologue" aria-label="프롤로그로 스크롤">
+    <span>SCROLL TO DIVE</span>
+    <i aria-hidden="true"></i>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100svh;
+    padding-top: var(--header-h);
+    overflow: hidden;
+    background: var(--paper);
+    isolation: isolate;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+  }
+
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% center;
+    transform: translate3d(0, var(--hero-y, 0px), 0) scale(1.055);
+    will-change: transform;
+  }
+
+  .hero__veil {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(243, 240, 232, 0.97) 0%,
+        rgba(243, 240, 232, 0.9) 26%,
+        rgba(243, 240, 232, 0.48) 52%,
+        rgba(243, 240, 232, 0.08) 76%,
+        rgba(243, 240, 232, 0) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(243, 240, 232, 0.55) 0%,
+        rgba(243, 240, 232, 0) 22%,
+        rgba(243, 240, 232, 0) 58%,
+        rgba(243, 240, 232, 0.6) 84%,
+        var(--paper) 100%
+      );
+  }
+
+  .hero__particles {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.75;
+  }
+
+  .hero__pointer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 236, 197, 0.5), rgba(255, 236, 197, 0) 68%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-50%, -50%, 0);
+    transition: opacity 0.8s var(--ease);
+    mix-blend-mode: soft-light;
+  }
+
+  .hero.is-pointer-active .hero__pointer {
+    opacity: 1;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(270px, 0.52fr);
+    align-items: end;
+    gap: clamp(32px, 5vw, 72px);
+    padding-top: clamp(32px, 7vh, 96px);
+    padding-bottom: clamp(64px, 9vh, 112px);
+  }
+
+  .hero__eyebrow {
+    margin-bottom: clamp(16px, 2.4vw, 28px);
+  }
+
+  .hero__title-row {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(16px, 2.4vw, 30px);
+  }
+
+  .hero__title {
+    display: flex;
+    flex-direction: column;
+    margin-left: -0.06em;
+    font-size: clamp(7.2rem, 15.4vw, 14.8rem);
+    font-weight: 300;
+    line-height: 0.8;
+    letter-spacing: -0.075em;
+    color: var(--ink);
+  }
+
+  .hero__latin {
+    margin-bottom: clamp(14px, 2vw, 24px);
+    margin-left: 0.55em;
+    font-family: var(--latin);
+    font-size: clamp(0.82rem, 1.05vw, 1.02rem);
+    font-weight: 500;
+    letter-spacing: 0.58em;
+    color: var(--sea);
+    text-transform: uppercase;
+  }
+
+  .hero__ko {
+    display: block;
+  }
+
+  .hero__sub {
+    margin-bottom: clamp(8px, 1.4vw, 16px);
+    padding-left: clamp(10px, 1.4vw, 18px);
+    border-left: 1px solid var(--line-strong);
+    writing-mode: vertical-rl;
+    font-family: var(--serif);
+    font-size: clamp(0.78rem, 0.95vw, 0.92rem);
+    letter-spacing: 0.36em;
+    color: var(--sea);
+    line-height: 1.2;
+  }
+
+  .hero__plate {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-family: var(--latin);
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    color: var(--sea);
+    opacity: 0.55;
+  }
+
+  .hero__tagline {
+    margin-top: clamp(20px, 3vw, 34px);
+    max-width: 24ch;
+    font-family: var(--serif);
+    font-size: clamp(1.18rem, 1.75vw, 1.62rem);
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .hero__desc {
+    max-width: 46ch;
+    margin-top: 16px;
+    font-size: clamp(0.9rem, 0.98vw, 0.98rem);
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: clamp(22px, 3vw, 34px);
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: clamp(26px, 3.6vw, 46px) 0 0;
+    max-width: 760px;
+  }
+
+  .hero__meta-item {
+    padding: 0 clamp(18px, 2.2vw, 32px);
+    border-left: 1px solid var(--line);
+  }
+
+  .hero__meta-item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .hero__meta dt {
+    margin-bottom: 5px;
+    font-family: var(--latin);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    color: var(--sea);
+    opacity: 0.75;
+  }
+
+  .hero__meta dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 0.86rem;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+
+  .hero__card {
+    justify-self: end;
+    width: min(100%, 322px);
+    padding: 26px 26px 22px;
+    border-radius: 22px;
+  }
+
+  .hero__card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero__card-label,
+  .hero__card-no {
+    font-family: var(--latin);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    color: var(--sea);
+  }
+
+  .hero__card-no {
+    color: var(--sea);
+  }
+
+  .hero__card-depth {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .hero__card-depth-label {
+    padding-bottom: 8px;
+    font-size: 0.72rem;
+    color: var(--sea);
+  }
+
+  .hero__card-depth strong {
+    font-family: var(--latin);
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .hero__card-depth strong span {
+    margin-left: 4px;
+    font-family: var(--serif);
+    font-size: 0.82rem;
+    letter-spacing: 0;
+    color: var(--sea);
+  }
+
+  .hero__card-line {
+    width: 100%;
+    height: 40px;
+    margin-top: 12px;
+    color: var(--sea);
+  }
+
+  .hero__card-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 6px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero__card-rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .hero__card-rows dt {
+    font-size: 0.7rem;
+    color: var(--sea);
+  }
+
+  .hero__card-rows dd {
+    margin: 0;
+    font-family: var(--latin);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+
+  .hero__pulse {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 0 rgba(176, 138, 87, 0.5);
+    animation: pulse 2.6s ease-out infinite;
+    vertical-align: 1px;
+  }
+
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(176, 138, 87, 0.45);
+    }
+    70% {
+      box-shadow: 0 0 0 8px rgba(176, 138, 87, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(176, 138, 87, 0);
+    }
+  }
+
+  .hero__card-quote {
+    margin-top: 18px;
+    font-family: var(--serif);
+    font-size: 0.84rem;
+    line-height: 1.7;
+    color: var(--sea-deep);
+  }
+
+  .hero__scroll {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transform: translateX(-50%);
+    color: var(--sea);
+    font-family: var(--latin);
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    opacity: 0.8;
+  }
+
+  .hero__scroll i {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 42px;
+    background: rgba(44, 92, 107, 0.18);
+    overflow: hidden;
+  }
+
+  .hero__scroll i::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: var(--sea);
+    animation: scroll-line 2.8s var(--ease) infinite;
+  }
+
+  @keyframes scroll-line {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(280%);
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 0.44fr);
+    }
+
+    .hero__card {
+      width: min(100%, 280px);
+      padding: 22px 20px 18px;
+    }
+
+    .hero__card-depth strong {
+      font-size: 2.4rem;
+    }
+  }
+
+  @media (max-width: 1020px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+      padding-bottom: 96px;
+    }
+
+    .hero__card {
+      display: none;
+    }
+
+    .hero__veil {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(243, 240, 232, 0.96) 0%,
+          rgba(243, 240, 232, 0.82) 42%,
+          rgba(243, 240, 232, 0.22) 82%,
+          rgba(243, 240, 232, 0.05) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(243, 240, 232, 0.5) 0%,
+          rgba(243, 240, 232, 0) 24%,
+          rgba(243, 240, 232, 0.12) 56%,
+          rgba(243, 240, 232, 0.82) 90%,
+          var(--paper) 100%
+        );
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      min-height: 100svh;
+    }
+
+    .hero__media img {
+      object-position: 66% center;
+    }
+
+    .hero__inner {
+      padding-top: 40px;
+      padding-bottom: 74px;
+    }
+
+    .hero__title {
+      font-size: clamp(5.6rem, 23vw, 8rem);
+    }
+
+    .hero__latin {
+      margin-left: 0.4em;
+      letter-spacing: 0.42em;
+    }
+
+    .hero__sub {
+      padding-left: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+    }
+
+    .hero__plate {
+      display: none;
+    }
+
+    .hero__tagline {
+      max-width: 20ch;
+      font-size: 1.12rem;
+      line-height: 1.75;
+    }
+
+    .hero__desc {
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 320px;
+    }
+
+    .hero__meta {
+      gap: 14px 0;
+      margin-top: 30px;
+    }
+
+    .hero__meta-item {
+      width: 50%;
+      padding: 0 14px;
+    }
+
+    .hero__meta-item:nth-child(3) {
+      width: 100%;
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .hero__meta dd {
+      font-size: 0.78rem;
+    }
+
+    .hero__scroll {
+      display: none;
+    }
+  }
+
+  @media (max-height: 820px) and (min-width: 1021px) {
+    .hero__inner {
+      padding-top: 30px;
+      padding-bottom: 66px;
+    }
+
+    .hero__desc {
+      display: none;
+    }
+
+    .hero__tagline {
+      margin-top: 18px;
+    }
+
+    .hero__meta {
+      margin-top: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__media img {
+      transform: scale(1.02);
+    }
+
+    .hero__pulse,
+    .hero__scroll i::after {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,591 @@
+---
+import LanternMark from "./LanternMark.astro";
+import { game, worldImage } from "../data/game";
+
+const benefits = [
+  { no: "01", title: "한정 등불 스킨 「백야」", note: "사전예약 참여자 전용" },
+  { no: "02", title: "디지털 아트북 「가라앉은 하늘」", note: "출시 당일 이메일로 발송" },
+  { no: "03", title: "오리지널 사운드트랙 3곡", note: "하늘우물 테마 수록" },
+];
+---
+
+<section class="signup" id="signup" aria-labelledby="signup-title">
+  <div class="signup__bg" aria-hidden="true">
+    <img src={worldImage} alt="" width="1200" height="1600" loading="lazy" decoding="async" />
+  </div>
+  <div class="signup__veil" aria-hidden="true"></div>
+  <span class="signup__ghost" aria-hidden="true">05</span>
+
+  <div class="container signup__inner">
+    <div class="signup__copy" data-reveal>
+      <p class="eyebrow">05 — Pre-register</p>
+      <h2 class="signup__title" id="signup-title">빛이 돌아오는<br />날</h2>
+      <p class="signup__lede">
+        하늘우물의 물이 잦아들면, 유영은 다시 수면 위로 올라옵니다. 그날 가장 먼저 빛을 만날 사람들의 명단에 이름을 올려 주세요.
+      </p>
+
+      <div class="signup__date">
+        <span class="signup__date-label">RELEASE</span>
+        <strong>{game.release}</strong>
+        <span class="signup__date-platform">{game.platforms}</span>
+      </div>
+
+      <div class="signup__benefits">
+        <p class="signup__benefits-label">PRE-REGISTER BENEFITS</p>
+        <ul>
+          {
+            benefits.map((benefit) => (
+              <li class="signup__benefit">
+                <span class="signup__benefit-no">{benefit.no}</span>
+                <span class="signup__benefit-main">
+                  <span class="signup__benefit-title">{benefit.title}</span>
+                  <span class="signup__benefit-note">{benefit.note}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="signup__card glass" data-reveal style="--delay:120ms">
+      <form class="signup__form" data-signup-form novalidate>
+        <div class="signup__card-head">
+          <p>JOIN THE LIST</p>
+          <span>NO. 12,409</span>
+        </div>
+        <h3 class="signup__card-title">사전예약 신청</h3>
+        <p class="signup__card-desc">출시 소식과 한정 등불 스킨을 가장 먼저 받아보세요.</p>
+
+        <div class="field" data-field="email">
+          <label class="field__label" for="email">이메일 <span aria-hidden="true">*</span></label>
+          <input
+            class="field__input"
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            required
+            aria-describedby="email-error"
+          />
+          <p class="field__error" id="email-error" data-error-for="email" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="field field--platform" data-field="platform" aria-describedby="platform-error">
+          <legend class="field__label">플랫폼 <span aria-hidden="true">*</span></legend>
+          <div class="platforms">
+            {
+              ["PC", "PS5", "Xbox"].map((platform) => (
+                <label class="platform">
+                  <input type="radio" name="platform" value={platform} required />
+                  <span>{platform}</span>
+                </label>
+              ))
+            }
+          </div>
+          <p class="field__error" id="platform-error" data-error-for="platform" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="field field--consent" data-field="consent">
+          <label class="consent">
+            <input type="checkbox" name="consent" required aria-describedby="consent-error" />
+            <span>
+              출시 소식과 이벤트 안내 수신에 동의합니다. <em>(필수)</em>
+            </span>
+          </label>
+          <p class="field__error" id="consent-error" data-error-for="consent" aria-live="polite"></p>
+        </div>
+
+        <button class="btn btn--solid signup__submit" type="submit">
+          사전예약 신청하기
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+
+        <p class="signup__privacy">
+          이메일은 사전예약 의사 확인과 출시 안내 목적으로만 사용됩니다. 본 페이지는 가상의 게임을 소개하는 콘셉트 사이트로, 입력 정보는 서버로 전송되지 않고 브라우저에만 저장됩니다.
+        </p>
+      </form>
+
+      <div class="signup__success" data-signup-success hidden tabindex="-1">
+        <div class="signup__success-mark" aria-hidden="true">
+          <span class="signup__success-ring"></span>
+          <LanternMark size={66} />
+        </div>
+        <p class="eyebrow eyebrow--plain signup__success-eyebrow">You're on the list</p>
+        <h3 class="signup__success-title">빛을 기다리는<br />명단에 올랐습니다.</h3>
+        <p class="signup__success-detail" data-success-detail></p>
+        <p class="signup__success-note">이 페이지는 콘셉트 데모입니다. 실제 출시 안내는 발송되지 않으며, 입력하신 정보는 이 브라우저에만 남습니다.</p>
+        <button class="btn btn--ghost btn--small" type="button" data-signup-reset>다른 이메일로 다시 신청</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .signup {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(100px, 13vw, 180px);
+    background: var(--paper);
+  }
+
+  .signup__bg {
+    position: absolute;
+    inset: -40px;
+    opacity: 0.5;
+  }
+
+  .signup__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    filter: blur(16px) saturate(82%);
+    transform: scale(1.04);
+  }
+
+  .signup__veil {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, var(--paper) 0%, rgba(243, 240, 232, 0.92) 34%, rgba(243, 240, 232, 0.72) 64%, rgba(243, 240, 232, 0.9) 100%),
+      linear-gradient(180deg, var(--paper) 0%, transparent 18%, transparent 82%, var(--paper) 100%);
+  }
+
+  .signup__ghost {
+    position: absolute;
+    right: calc(var(--gutter) - 0.08em);
+    bottom: 0;
+    font-family: var(--latin);
+    font-size: clamp(12rem, 26vw, 26rem);
+    font-weight: 300;
+    line-height: 0.72;
+    color: var(--sea);
+    opacity: 0.035;
+    pointer-events: none;
+  }
+
+  .signup__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+    gap: clamp(44px, 7vw, 120px);
+    align-items: start;
+  }
+
+  .signup__title {
+    margin-top: 24px;
+    font-size: clamp(2.7rem, 5vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  .signup__lede {
+    max-width: 44ch;
+    margin-top: 24px;
+    font-family: var(--serif);
+    font-size: clamp(1rem, 1.2vw, 1.1rem);
+    line-height: 1.95;
+    color: var(--ink);
+  }
+
+  .signup__date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 18px;
+    margin-top: clamp(30px, 4vw, 44px);
+    padding: 20px 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .signup__date-label {
+    font-family: var(--latin);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    color: var(--sea);
+  }
+
+  .signup__date strong {
+    font-family: var(--latin);
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+
+  .signup__date-platform {
+    margin-left: auto;
+    font-family: var(--latin);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    color: var(--sea);
+  }
+
+  .signup__benefits {
+    margin-top: 34px;
+  }
+
+  .signup__benefits-label {
+    font-family: var(--latin);
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    color: var(--sea);
+  }
+
+  .signup__benefits ul {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+  }
+
+  .signup__benefit {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .signup__benefit-no {
+    font-family: var(--latin);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    color: var(--sea);
+  }
+
+  .signup__benefit-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+    width: 100%;
+  }
+
+  .signup__benefit-title {
+    font-family: var(--serif);
+    font-size: 0.94rem;
+    color: var(--ink);
+  }
+
+  .signup__benefit-note {
+    font-size: 0.7rem;
+    color: var(--sea);
+  }
+
+  .signup__card {
+    padding: clamp(26px, 3.2vw, 44px);
+    border-radius: 26px;
+  }
+
+  .signup__card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--latin);
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    color: var(--sea);
+  }
+
+  .signup__card-head span {
+    color: var(--sea);
+  }
+
+  .signup__card-title {
+    margin-top: 24px;
+    font-size: clamp(1.6rem, 2.2vw, 2rem);
+  }
+
+  .signup__card-desc {
+    margin-top: 8px;
+    font-size: 0.86rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+
+  .signup__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .field {
+    margin-top: 26px;
+    padding: 0;
+    border: 0;
+  }
+
+  .field__label {
+    display: block;
+    padding: 0;
+    margin-bottom: 8px;
+    font-family: var(--sans);
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--sea);
+  }
+
+  .field__label span {
+    color: var(--sea);
+  }
+
+  .field__input {
+    width: 100%;
+    padding: 11px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    color: var(--ink);
+    transition: border-color 0.35s var(--ease);
+  }
+
+  .field__input::placeholder {
+    font-family: var(--sans);
+    font-size: 0.84rem;
+    color: var(--sea-soft);
+    opacity: 0.65;
+  }
+
+  .field__input:focus {
+    outline: none;
+    border-bottom-color: var(--sea);
+  }
+
+  .platforms {
+    display: flex;
+    gap: 8px;
+  }
+
+  .platform {
+    position: relative;
+    flex: 1;
+  }
+
+  .platform input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .platform span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.28);
+    font-family: var(--latin);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--sea-deep);
+    cursor: pointer;
+    transition:
+      background-color 0.35s var(--ease),
+      color 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+  }
+
+  .platform:hover span {
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .platform input:checked + span {
+    border-color: var(--sea);
+    background: var(--sea);
+    color: var(--paper-soft);
+  }
+
+  .platform input:focus + span,
+  .platform input:focus-visible + span {
+    outline: 1.5px solid var(--sea);
+    outline-offset: 3px;
+  }
+
+  .field--consent {
+    margin-top: 24px;
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.76rem;
+    line-height: 1.7;
+    color: var(--ink-soft);
+  }
+
+  .consent input {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    margin-top: 4px;
+    accent-color: var(--sea);
+  }
+
+  .consent em {
+    color: var(--sea);
+    font-size: 0.7rem;
+  }
+
+  .field__error {
+    min-height: 1.3em;
+    margin-top: 6px;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: #a55448;
+  }
+
+  .field.has-error .field__input {
+    border-bottom-color: #a55448;
+  }
+
+  .field.has-error .platform span {
+    border-color: rgba(165, 84, 72, 0.45);
+  }
+
+  .signup__submit {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .signup__privacy {
+    margin-top: 16px;
+    font-size: 0.66rem;
+    line-height: 1.7;
+    color: var(--sea);
+    opacity: 0.85;
+  }
+
+  /* ---------- success ---------- */
+
+  .signup__success {
+    padding: 16px 0 4px;
+    animation: success-in 0.7s var(--ease-out) both;
+  }
+
+  .signup__success:focus {
+    outline: none;
+  }
+
+  @keyframes success-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .signup__success-mark {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    margin-bottom: 22px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--sea);
+  }
+
+  .signup__success-ring {
+    position: absolute;
+    inset: -12px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  .signup__success-eyebrow {
+    font-size: 0.6rem;
+  }
+
+  .signup__success-title {
+    margin-top: 14px;
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+    line-height: 1.35;
+  }
+
+  .signup__success-detail {
+    margin-top: 16px;
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--sea-deep);
+  }
+
+  .signup__success-note {
+    margin-top: 12px;
+    font-size: 0.68rem;
+    line-height: 1.7;
+    color: var(--sea);
+  }
+
+  .signup__success .btn {
+    margin-top: 24px;
+  }
+
+  @media (max-width: 980px) {
+    .signup__inner {
+      grid-template-columns: 1fr;
+      gap: 46px;
+    }
+
+    .signup__card {
+      max-width: 620px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .signup__date-platform {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .signup__benefit-main {
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .signup__card {
+      padding: 24px 20px;
+      border-radius: 20px;
+    }
+
+    .platforms {
+      gap: 6px;
+    }
+
+    .platform span {
+      min-height: 44px;
+      font-size: 0.74rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .signup__success {
+      animation: none;
+    }
+  }
+</style>

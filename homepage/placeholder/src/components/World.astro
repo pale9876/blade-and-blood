@@ -1,0 +1,421 @@
+---
+import { chapters, stats, worldImage } from "../data/game";
+---
+
+<section class="section world" id="world" aria-labelledby="world-title">
+  <div class="world__wash" aria-hidden="true"></div>
+  <div class="container">
+    <header class="section-head">
+      <div data-reveal>
+        <p class="eyebrow">01 — The World</p>
+        <h2 class="section-head__title" id="world-title">가라앉은 하늘,<br />하늘우물</h2>
+      </div>
+      <p class="section-head__desc" data-reveal style="--delay:120ms">
+        별이 떨어진 뒤, 세계는 조용히 아래로 가라앉았다. <strong>하늘우물</strong>은 그 침묵의 한가운데에 열린 수직의 바다다. 일곱 개의 심연을 지나 바닥에 닿으면, 잊힌 하늘의 가장자리가 시작된다.
+      </p>
+    </header>
+
+    <div class="world__grid">
+      <figure class="world__figure" data-reveal="image">
+        <span class="vertical-label world__vertical">Depth −1,200 m</span>
+        <div class="world__frame glass">
+          <img
+            src={worldImage}
+            alt="물속에 잠긴 도시 한가운데, 나선형 계단으로 둘러싸인 거대한 원형 우물과 그 위로 비치는 창백한 빛"
+            width="1200"
+            height="1600"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="world__frame-grain" aria-hidden="true"></div>
+        </div>
+        <figcaption class="world__caption">
+          <span class="world__caption-no">FIG. 01</span>
+          <span class="world__caption-text">하늘우물 제4층에서 바라본 수면</span>
+          <span class="world__caption-depth">−1,200 m</span>
+        </figcaption>
+      </figure>
+
+      <div class="world__chapters">
+        {
+          chapters.map((chapter, index) => (
+            <article class="chapter" data-reveal style={`--delay:${index * 60}ms`}>
+              <span class="chapter__no" aria-hidden="true">{chapter.no}</span>
+              <p class="chapter__kicker">{chapter.kicker}</p>
+              <h3 class="chapter__title">{chapter.title}</h3>
+              <p class="chapter__body">{chapter.body}</p>
+              <blockquote class="chapter__quote">
+                <span aria-hidden="true">“</span>
+                {chapter.quote}
+              </blockquote>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="world__stats glass" data-reveal>
+      <div class="world__stats-head">
+        <p class="eyebrow eyebrow--plain">Key Figures</p>
+        <span>하늘우물 관측 기록, 제7등대</span>
+      </div>
+      <dl class="world__stats-grid">
+        {
+          stats.map((stat) => (
+            <div class="world__stat">
+              <dt>{stat.label}</dt>
+              <dd>
+                <span class="world__stat-value">{stat.value}</span>
+                <span class="world__stat-unit">{stat.unit}</span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .world {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      180deg,
+      var(--paper) 0%,
+      rgba(223, 231, 228, 0.62) 14%,
+      rgba(223, 231, 228, 0.62) 86%,
+      var(--paper) 100%
+    );
+  }
+
+  .world__wash {
+    position: absolute;
+    top: 10%;
+    right: -12%;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.85), transparent 65%);
+    pointer-events: none;
+  }
+
+  .world__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+    gap: clamp(48px, 8vw, 130px);
+    align-items: start;
+  }
+
+  .world__figure {
+    position: sticky;
+    top: calc(var(--header-h) + 26px);
+    align-self: start;
+  }
+
+  .world__vertical {
+    position: absolute;
+    top: 28%;
+    left: -26px;
+    color: var(--sea);
+    opacity: 0.55;
+  }
+
+  .world__frame {
+    position: relative;
+    padding: 11px;
+    border-radius: 240px 240px 16px 16px;
+    overflow: hidden;
+  }
+
+  .world__frame::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 1px solid rgba(44, 92, 107, 0.14);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .world__frame img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 230px 230px 8px 8px;
+  }
+
+  .world__frame-grain {
+    position: absolute;
+    inset: 11px;
+    border-radius: 230px 230px 8px 8px;
+    box-shadow: inset 0 0 80px rgba(23, 60, 71, 0.14);
+    pointer-events: none;
+  }
+
+  .world__caption {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 0.7rem;
+    color: var(--sea);
+  }
+
+  .world__caption-no {
+    font-family: var(--latin);
+    letter-spacing: 0.18em;
+    color: var(--sea);
+  }
+
+  .world__caption-text {
+    font-family: var(--serif);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .world__caption-depth {
+    margin-left: auto;
+    font-family: var(--latin);
+    letter-spacing: 0.1em;
+  }
+
+  .world__chapters {
+    padding-top: 6px;
+  }
+
+  .chapter {
+    position: relative;
+    padding: 0 0 clamp(48px, 6vw, 76px) clamp(26px, 4vw, 54px);
+    border-left: 1px solid var(--line);
+  }
+
+  .chapter:last-child {
+    padding-bottom: 0;
+  }
+
+  .chapter::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: -3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(176, 138, 87, 0.12);
+  }
+
+  .chapter__no {
+    position: absolute;
+    top: -18px;
+    right: 0;
+    font-family: var(--latin);
+    font-size: clamp(3.6rem, 6vw, 5.6rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--sea);
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  .chapter__kicker {
+    font-family: var(--latin);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    color: var(--sea);
+    opacity: 0.8;
+  }
+
+  .chapter__title {
+    margin-top: 10px;
+    font-size: clamp(1.55rem, 2.4vw, 2.2rem);
+    font-weight: 400;
+  }
+
+  .chapter__body {
+    max-width: 56ch;
+    margin-top: 16px;
+    font-size: 0.94rem;
+    line-height: 1.95;
+    color: var(--ink-soft);
+  }
+
+  .chapter__quote {
+    position: relative;
+    max-width: 44ch;
+    margin: 24px 0 0;
+    padding-left: 20px;
+    border-left: 1px solid rgba(176, 138, 87, 0.55);
+    font-family: var(--serif);
+    font-size: clamp(0.96rem, 1.15vw, 1.08rem);
+    line-height: 1.85;
+    color: var(--sea-deep);
+  }
+
+  .chapter__quote span {
+    position: absolute;
+    top: -14px;
+    left: 14px;
+    font-family: var(--latin);
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.55;
+  }
+
+  .world__stats {
+    position: relative;
+    margin-top: clamp(56px, 8vw, 100px);
+    padding: clamp(26px, 3vw, 42px) clamp(24px, 3.4vw, 48px);
+    border-radius: 22px;
+  }
+
+  .world__stats-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .world__stats-head span {
+    font-family: var(--serif);
+    font-size: 0.72rem;
+    color: var(--sea);
+  }
+
+  .world__stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: 0;
+    padding-top: 8px;
+  }
+
+  .world__stat {
+    padding: 20px clamp(12px, 2vw, 28px) 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .world__stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .world__stat dt {
+    font-size: 0.72rem;
+    color: var(--sea);
+  }
+
+  .world__stat dd {
+    margin: 8px 0 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .world__stat-value {
+    font-family: var(--latin);
+    font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .world__stat-unit {
+    font-family: var(--serif);
+    font-size: 0.72rem;
+    color: var(--sea);
+  }
+
+  @media (max-width: 1080px) {
+    .world__grid {
+      gap: 56px;
+    }
+
+    .world__vertical {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .world__grid {
+      grid-template-columns: 1fr;
+      gap: 54px;
+    }
+
+    .world__figure {
+      position: relative;
+      top: auto;
+      max-width: 560px;
+    }
+
+    .world__frame {
+      border-radius: 200px 200px 14px 14px;
+    }
+
+    .world__frame img,
+    .world__frame-grain {
+      border-radius: 190px 190px 8px 8px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .world__stats-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .world__stat {
+      padding: 18px 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .world__stat:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .world__stat:nth-child(-n + 2) {
+      border-top: 0;
+    }
+
+    .world__stats-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .chapter {
+      padding-left: 22px;
+    }
+
+    .chapter__no {
+      top: -10px;
+      font-size: 3.4rem;
+    }
+
+    .chapter__body {
+      font-size: 0.9rem;
+    }
+
+    .world__caption-text {
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (min-width: 901px) {
+    .world__figure {
+      max-height: calc(100svh - var(--header-h) - 26px);
+    }
+
+    .world__frame img {
+      max-height: calc(100svh - var(--header-h) - 100px);
+    }
+  }
+</style>

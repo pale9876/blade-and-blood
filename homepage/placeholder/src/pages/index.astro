@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Marquee from "../components/Marquee.astro";
+import Prologue from "../components/Prologue.astro";
+import World from "../components/World.astro";
+import Characters from "../components/Characters.astro";
+import Features from "../components/Features.astro";
+import Gallery from "../components/Gallery.astro";
+import Signup from "../components/Signup.astro";
+
+const ogImage =
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310519664111867265/pCSjHuSQSQALkmKv.jpg";
+---
+
+<BaseLayout ogImage={ogImage}>
+  <main id="main">
+    <Hero />
+    <Marquee />
+    <Prologue />
+    <World />
+    <Characters />
+    <Features />
+    <Gallery />
+    <Signup />
+  </main>
+</BaseLayout>

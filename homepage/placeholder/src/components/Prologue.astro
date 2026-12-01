@@ -1,0 +1,190 @@
+---
+import { game } from "../data/game";
+---
+
+<section class="section prologue" id="prologue" aria-labelledby="prologue-title">
+  <div class="prologue__ripple ripple-mark" aria-hidden="true"></div>
+  <span class="prologue__ghost" aria-hidden="true">00</span>
+
+  <div class="container">
+    <div class="prologue__grid">
+      <div class="prologue__lead" data-reveal>
+        <p class="eyebrow">00 — Prologue</p>
+        <h2 class="prologue__statement" id="prologue-title">
+          하늘은 바다로<br />
+          가라앉았고,<br />
+          <span>우리는 그 빛을<br />주우러 내려간다.</span>
+        </h2>
+        <p class="prologue__signature">— 유영, 제7등대의 등지기</p>
+      </div>
+
+      <div class="prologue__body" data-reveal style="--delay:120ms">
+        <p class="prologue__intro">
+          유영은 별이 떨어진 밤, 자신의 이름을 잃었다. 남은 것은 작은 등불 하나와, 빛을 따라 바다 밑으로 내려가는 일.
+        </p>
+        <p>
+          잠겨 버린 하늘의 조각을 건질 때마다 잊고 있던 기억이 돌아온다. 누군가의 목소리, 닫히지 않은 문, 아직 부르지 못한 이름. 하지만 빛을 모으는 자는 유영만이 아니다. 아주 깊은 곳에서, 누군가 이미 자신만의 하늘을 만들고 있다.
+        </p>
+        <p class="prologue__note">
+          「유영」은 물의 흐름을 읽으며 내려가는 싱글 플레이 액션 어드벤처입니다. 빠른 반사신경보다, 어디에 빛을 걸 것인지에 대한 선택이 당신을 앞으로 데려갑니다.
+        </p>
+
+        <dl class="prologue__info">
+          <div><dt>GENRE</dt><dd>{game.genreKo}</dd></div>
+          <div><dt>STUDIO</dt><dd>{game.studio}</dd></div>
+          <div><dt>RELEASE</dt><dd>{game.release}</dd></div>
+          <div><dt>PLATFORM</dt><dd>{game.platforms}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prologue {
+    padding-top: clamp(90px, 11vw, 150px);
+    padding-bottom: clamp(90px, 11vw, 160px);
+    overflow: hidden;
+  }
+
+  .prologue__ripple {
+    top: 8%;
+    right: -180px;
+    width: clamp(380px, 44vw, 660px);
+    height: clamp(380px, 44vw, 660px);
+    opacity: 0.65;
+  }
+
+  .prologue__ghost {
+    position: absolute;
+    top: 18px;
+    left: calc(var(--gutter) - 0.08em);
+    font-family: var(--latin);
+    font-size: clamp(10rem, 22vw, 21rem);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--sea);
+    opacity: 0.045;
+    pointer-events: none;
+  }
+
+  .prologue__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.82fr);
+    gap: clamp(40px, 7vw, 120px);
+    align-items: start;
+  }
+
+  .prologue__statement {
+    margin-top: 28px;
+    font-size: clamp(2.35rem, 4.9vw, 4.8rem);
+    font-weight: 300;
+    line-height: 1.32;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+
+  .prologue__statement span {
+    color: var(--sea);
+  }
+
+  .prologue__signature {
+    margin-top: 34px;
+    font-family: var(--serif);
+    font-size: 0.86rem;
+    letter-spacing: 0.02em;
+    color: var(--sea);
+    opacity: 0.85;
+  }
+
+  .prologue__body {
+    padding-top: clamp(10px, 7vw, 92px);
+  }
+
+  .prologue__body p {
+    font-size: 0.96rem;
+    line-height: 1.95;
+    color: var(--ink-soft);
+  }
+
+  .prologue__body p + p {
+    margin-top: 18px;
+  }
+
+  .prologue__intro {
+    font-family: var(--serif);
+    font-size: clamp(1.12rem, 1.35vw, 1.26rem) !important;
+    line-height: 1.9 !important;
+    color: var(--ink) !important;
+  }
+
+  .prologue__note {
+    padding-left: 18px;
+    border-left: 1px solid var(--line-strong);
+    font-size: 0.86rem !important;
+    color: var(--sea) !important;
+  }
+
+  .prologue__info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+    margin: clamp(34px, 4vw, 48px) 0 0;
+  }
+
+  .prologue__info div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .prologue__info dt {
+    font-family: var(--latin);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    color: var(--sea);
+    opacity: 0.8;
+  }
+
+  .prologue__info dd {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  @media (max-width: 980px) {
+    .prologue__grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .prologue__body {
+      padding-top: 10px;
+      max-width: 640px;
+    }
+
+    .prologue__ripple {
+      right: -240px;
+      top: 2%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .prologue__statement {
+      font-size: clamp(2rem, 9.4vw, 2.7rem);
+      line-height: 1.4;
+    }
+
+    .prologue__info {
+      grid-template-columns: 1fr;
+    }
+
+    .prologue__ghost {
+      top: 6px;
+    }
+  }
+</style>

@@ -36,17 +36,10 @@ use serde_json::{self, json};
 
 use log::info;
 use clap::Parser;
-use tokio::{time::interval, sync::broadcast};
-use std::time::{};
+use tokio::{time::interval};
 use env_logger;
 
 mod db;
-
-
-const PORT: u16 = 3000;
-const SOCKET_PORT: u16 = 8080;
-
-const DB_NAME: &str = "idle_game";
 
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -68,13 +61,18 @@ struct ChatUser
 const HEARTBEAT_INTERVAL: Duration = Duration::from_secs(5);
 const CLIENT_TIMEOUT: Duration = Duration::from_secs(15);
 
-pub async fn websocket(
+
+pub async fn ws(
     req: HttpRequest,
     body: web::Payload,
 ) -> Result<HttpResponse, Error> {
 
-    let (response, mut session, mut stream) =
-        actix_ws::handle(&req, body)?;
+    let (
+        response,
+        mut session,
+        mut stream
+    ) = actix_ws::handle(&req, body)?;
+
 
     actix_web::rt::spawn(async move {
         let mut last_heartbeat = Instant::now();
@@ -319,7 +317,8 @@ async fn main() -> std::io::Result<()> {
             .service(find_user)
             .service(index)
             .route(
-                "/ws", web::get().to(websocket)
+                "/ws",
+                web::get().to(ws)
             )
     })
     .bind(server)?

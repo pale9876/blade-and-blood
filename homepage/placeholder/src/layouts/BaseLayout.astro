@@ -1,0 +1,96 @@
+---
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ScrollThread from "../components/ScrollThread.astro";
+import { game } from "../data/game";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = "유영 YUYEONG — 빛이 잠긴 바다 | 게임 소개",
+  description = game.description,
+  ogImage = "",
+} = Astro.props;
+
+const keywords = ["유영", "YUYEONG", "게임 소개", "액션 어드벤처", "인디 게임", "하늘우물", "물빛 스튜디오"];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  name: "유영",
+  alternateName: "YUYEONG",
+  description,
+  genre: ["Atmospheric Action Adventure", "액션 어드벤처"],
+  gamePlatform: ["PC", "PlayStation 5", "Xbox Series X|S"],
+  publisher: { "@type": "Organization", name: "물빛 스튜디오" },
+  inLanguage: "ko-KR",
+  applicationCategory: "Game",
+};
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(", ")} />
+    <meta name="author" content="물빛 스튜디오" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="color-scheme" content="light" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="유영 YUYEONG" />
+    <meta property="og:locale" content="ko_KR" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:alt" content="유영 — 빛이 잠긴 바다, 수중 폐허를 유영하는 잠수부의 키아트" />}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {ogImage && <meta name="twitter:image:alt" content="유영 — 빛이 잠긴 바다, 수중 폐허를 유영하는 잠수부의 키아트" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      window.setTimeout(function () {
+        if (!window.__YUYEONG_READY__) {
+          document.documentElement.classList.remove("js");
+        }
+      }, 4000);
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+    <SiteHeader />
+    <ScrollThread />
+    <slot />
+    <SiteFooter />
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>

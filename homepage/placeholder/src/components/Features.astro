@@ -1,0 +1,278 @@
+---
+import FeaturePlate from "./FeaturePlate.astro";
+import { features } from "../data/game";
+---
+
+<section class="section features" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <header class="section-head">
+      <div data-reveal>
+        <p class="eyebrow">03 — The Mechanics</p>
+        <h2 class="section-head__title" id="features-title">빛을 다루는 법</h2>
+      </div>
+      <p class="section-head__desc" data-reveal style="--delay:120ms">
+        빠른 손보다, 어디에 빛을 걸 것인지에 대한 판단. 유영의 여정은 세 가지 방식으로 물속을 읽는다. <strong>빛의 실</strong>, <strong>기억의 등불</strong>, 그리고 <strong>심연 유영</strong>.
+      </p>
+    </header>
+
+    <div class="features__grid">
+      {
+        features.map((feature, index) => (
+          <article
+            class:list={["feature", `feature--${feature.id}`, "glass"]}
+            data-reveal
+            style={`--delay:${index * 90}ms`}
+          >
+            <header class="feature__head">
+              <span class="feature__no">{feature.no}</span>
+              <span class="feature__latin">{feature.latin}</span>
+            </header>
+            <div class="feature__body">
+              <h3 class="feature__title">{feature.title}</h3>
+              <p class="feature__summary">{feature.summary}</p>
+              <p class="feature__text">{feature.body}</p>
+              <ul class="feature__tags" aria-label={`${feature.title} 태그`}>
+                {feature.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="feature__plate">
+              <FeaturePlate type={feature.plate} />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .features {
+    background:
+      linear-gradient(180deg, var(--paper) 0%, rgba(233, 228, 216, 0.48) 34%, rgba(233, 228, 216, 0.48) 72%, var(--paper) 100%);
+    overflow: hidden;
+  }
+
+  .features::before {
+    content: "MECHANICS";
+    position: absolute;
+    top: 22%;
+    right: -0.08em;
+    font-family: var(--latin);
+    font-size: clamp(6rem, 12vw, 14rem);
+    letter-spacing: 0.04em;
+    color: var(--sea);
+    opacity: 0.025;
+    pointer-events: none;
+  }
+
+  .features__grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(16px, 2vw, 24px);
+  }
+
+  .feature {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(26px, 3vw, 44px);
+    border-radius: 24px;
+    overflow: hidden;
+    transition:
+      translate 0.65s var(--ease),
+      box-shadow 0.65s var(--ease);
+  }
+
+  .feature:hover {
+    translate: 0 -6px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 0 0 1px rgba(44, 92, 107, 0.06),
+      0 34px 70px -38px rgba(22, 40, 44, 0.4);
+  }
+
+  .feature::after {
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 220px;
+    height: 220px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .feature--thread {
+    grid-column: span 7;
+  }
+
+  .feature--lantern {
+    grid-column: span 5;
+  }
+
+  .feature--drift {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-areas:
+      "head head"
+      "body plate";
+    column-gap: clamp(28px, 4vw, 64px);
+    row-gap: 0;
+    align-items: center;
+  }
+
+  .feature__head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .feature__no {
+    font-family: var(--latin);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--sea);
+  }
+
+  .feature__latin {
+    font-family: var(--latin);
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    color: var(--sea);
+  }
+
+  .feature__body {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(22px, 2.4vw, 32px);
+  }
+
+  .feature__title {
+    font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+    font-weight: 400;
+  }
+
+  .feature__summary {
+    margin-top: 8px;
+    font-family: var(--serif);
+    font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+    color: var(--sea);
+  }
+
+  .feature__text {
+    max-width: 54ch;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+
+  .feature__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .feature__tags li {
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    color: var(--sea);
+  }
+
+  .feature__plate {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    transition: transform 0.9s var(--ease);
+  }
+
+  .feature--thread .feature__plate {
+    margin-top: 30px;
+  }
+
+  .feature--lantern .feature__plate {
+    margin-top: 30px;
+  }
+
+  .feature--drift .feature__plate {
+    grid-area: plate;
+    align-self: center;
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: clamp(0px, 3vw, 44px);
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .feature--drift .feature__head {
+    grid-area: head;
+  }
+
+  .feature--drift .feature__body {
+    grid-area: body;
+    padding-top: 26px;
+  }
+
+  .feature:hover .feature__plate {
+    transform: translateY(-3px);
+  }
+
+  @media (max-width: 980px) {
+    .feature--thread,
+    .feature--lantern {
+      grid-column: span 12;
+    }
+
+    .feature--drift {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "head"
+        "body"
+        "plate";
+    }
+
+    .feature--drift .feature__plate {
+      padding-left: 0;
+      padding-top: 24px;
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .feature--thread .feature__plate,
+    .feature--lantern .feature__plate {
+      max-width: 640px;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .feature {
+      padding: 24px 20px;
+      border-radius: 20px;
+    }
+
+    .feature__text {
+      font-size: 0.87rem;
+    }
+
+    .feature__plate {
+      padding-top: 18px;
+    }
+  }
+</style>

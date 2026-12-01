@@ -1,6 +1,22 @@
 extends Node
 
 
+const DATE_DATA_CONTAINER: PackedScene = preload("uid://bcb8xre65jej5")
+const EMAIL_DATA_CONTAINER: PackedScene = preload("uid://bj5jwhuunj0iu")
+const PASSWORD_DATA_CONTAINER: PackedScene = preload("uid://f0pqlc4swg26")
+const STRING_DATA_CONTAINER: PackedScene = preload("uid://b02qawo8mikdm")
+const IMAGE_DATA_CONTAINER: PackedScene = preload("uid://mhmx2wc2u8it")
+
+
+const DATA_CONTAINER_DICT: Dictionary[String, PackedScene] = {
+	"String" : STRING_DATA_CONTAINER,
+	"Date" : DATE_DATA_CONTAINER,
+	"Email" : EMAIL_DATA_CONTAINER,
+	"Password" : PASSWORD_DATA_CONTAINER,
+	"Image" : IMAGE_DATA_CONTAINER,
+}
+
+
 var err_panel: ErrorPanel
 var image_importer: ImageImporter
 

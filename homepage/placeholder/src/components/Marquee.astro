@@ -1,0 +1,24 @@
+---
+const phrases = [
+  "Still Water",
+  "Lost Stars",
+  "The Drowned Sky",
+  "A Lantern in the Deep",
+  "1,024 Fallen Stars",
+  "Descend Gently",
+];
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {
+      [0, 1].map(() => (
+        <div class="marquee__group">
+          {phrases.map((phrase) => (
+            <span class="marquee__item">{phrase}</span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

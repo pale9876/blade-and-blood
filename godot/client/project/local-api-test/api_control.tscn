@@ -102,7 +102,7 @@ text = "Option"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-current_tab = 1
+current_tab = 2
 tab_2/disabled = true
 tab_3/disabled = true
 script = ExtResource("3_ipxqm")
@@ -114,10 +114,10 @@ layout_mode = 2
 
 [node name="Post" parent="MainPanel/MarginContainer/HBoxContainer/HttpMethodContainer" unique_id=1988598495 instance=ExtResource("5_7p8d7")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="Put" type="ScrollContainer" parent="MainPanel/MarginContainer/HBoxContainer/HttpMethodContainer" unique_id=1099355808]
-visible = false
 layout_mode = 2
 script = ExtResource("4_7p8d7")
 method = 3

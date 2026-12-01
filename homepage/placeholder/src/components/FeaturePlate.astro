@@ -1,0 +1,167 @@
+---
+interface Props {
+  type: "thread" | "lantern" | "current";
+}
+
+const { type } = Astro.props;
+---
+
+{
+  type === "thread" && (
+    <svg class="plate plate--thread" viewBox="0 0 620 280" fill="none" aria-hidden="true">
+      <g opacity="0.16" stroke="currentColor" stroke-width="1" stroke-dasharray="2 7">
+        <path d="M40 38v204M580 30v220" />
+        <path d="M40 250h540" />
+      </g>
+      <path
+        d="M92 196C150 196 170 70 248 78s88 140 166 118 74-96 148-92"
+        stroke="currentColor"
+        stroke-width="1.15"
+        stroke-linecap="round"
+        opacity="0.75"
+      />
+      <path
+        d="M92 196C150 196 170 70 248 78s88 140 166 118 74-96 148-92"
+        stroke="var(--gold)"
+        stroke-width="1.3"
+        stroke-linecap="round"
+        stroke-dasharray="1 13"
+        opacity="0.75"
+      />
+      <g stroke="currentColor" stroke-width="1">
+        <circle cx="248" cy="78" r="5" fill="var(--paper)" />
+        <circle cx="414" cy="196" r="5" fill="var(--paper)" />
+        <circle cx="562" cy="104" r="5" fill="var(--paper)" />
+      </g>
+      <g stroke="var(--gold)" opacity="0.55">
+        <path d="M248 64v-9M248 92v9M234 78h-9M262 78h9" />
+        <path d="M414 182v-9M414 210v9M400 196h-9M428 196h9" />
+        <path d="M562 90v-9M562 118v9M548 104h-9M576 104h9" />
+      </g>
+      <g transform="translate(66 178)">
+        <circle cx="20" cy="26" r="32" fill="url(#thread-glow)" opacity="0.55" />
+        <path d="M20 0v8M20 44v8" stroke="currentColor" stroke-width="1" />
+        <rect x="6" y="8" width="28" height="36" rx="14" stroke="currentColor" stroke-width="1.1" />
+        <circle cx="20" cy="26" r="4" fill="var(--gold)" />
+      </g>
+      <g transform="translate(340 142)" stroke="currentColor" stroke-width="1">
+        <path d="M0 -14v10" opacity="0.5" />
+        <circle cx="0" cy="-4" r="5" />
+        <path d="M0 1v17l-11 17M0 18l13 15M0 6l-14 9" />
+      </g>
+      <g stroke="currentColor" opacity="0.25">
+        <path d="M470 40v20M460 50h20" />
+        <path d="M140 48v14M133 55h14" />
+      </g>
+      <defs>
+        <radialGradient id="thread-glow">
+          <stop stop-color="#F0D9A9" />
+          <stop offset="1" stop-color="#F0D9A9" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+    </svg>
+  )
+}
+
+{
+  type === "lantern" && (
+    <svg class="plate plate--lantern" viewBox="0 0 480 320" fill="none" aria-hidden="true">
+      <g stroke="currentColor" opacity="0.16" stroke-dasharray="2 8">
+        <circle cx="240" cy="124" r="132" />
+      </g>
+      <g stroke="currentColor">
+        <circle cx="240" cy="124" r="98" opacity="0.18" />
+        <circle cx="240" cy="124" r="66" opacity="0.26" />
+      </g>
+      <path d="M240 18v30M240 210v42" stroke="currentColor" opacity="0.35" stroke-dasharray="2 6" />
+      <path
+        d="M240 52c26 24 39 48 39 72 0 25-17 46-39 62-22-16-39-37-39-62 0-24 13-48 39-72Z"
+        stroke="currentColor"
+        stroke-width="1.25"
+      />
+      <circle cx="240" cy="124" r="10" fill="var(--gold)" opacity="0.85" />
+      <circle cx="240" cy="124" r="27" stroke="var(--gold)" opacity="0.32" />
+      <g stroke="currentColor" opacity="0.55">
+        <path d="M92 88v14M85 95h14" />
+        <path d="M388 74v12M382 80h12" />
+        <path d="M116 228v10M111 233h10" />
+        <path d="M360 244v14M353 251h14" />
+      </g>
+      <g stroke="currentColor" opacity="0.26" stroke-dasharray="2 6">
+        <path d="M99 95l54 22M388 80l-52 24M121 233l54-36M367 251l-48-40" />
+      </g>
+      <g stroke="var(--gold)" opacity="0.4">
+        <path d="M240 8v6M236 11h8" />
+        <path d="M240 300v-8M236 296h8" />
+      </g>
+      <circle cx="240" cy="124" r="44" stroke="currentColor" opacity="0.08" />
+    </svg>
+  )
+}
+
+{
+  type === "current" && (
+    <svg class="plate plate--current" viewBox="0 0 640 320" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1" fill="none">
+        <path d="M-20 74c120-60 220 60 340 0s220-20 340 20" opacity="0.28" />
+        <path d="M-20 114c120-60 220 60 340 0s220-20 340 20" opacity="0.21" />
+        <path d="M-20 154c120-60 220 60 340 0s220-20 340 20" opacity="0.15" />
+        <path d="M-20 194c120-60 220 60 340 0s220-20 340 20" opacity="0.11" />
+        <path d="M-20 234c120-60 220 60 340 0s220-20 340 20" opacity="0.08" />
+      </g>
+      <g transform="translate(246 152) rotate(-16)" stroke="currentColor" stroke-width="1.1">
+        <circle cx="0" cy="-18" r="6" />
+        <path d="M0 -12c14 10 18 28 12 44l-14 12M6 32l-10 22M6 32l14 18M-2 2l-22 10" />
+      </g>
+      <path
+        d="M246 176c-38 52-84 64-138 54"
+        stroke="var(--gold)"
+        stroke-width="1.2"
+        stroke-dasharray="1 9"
+        opacity="0.7"
+      />
+      <g stroke="currentColor" opacity="0.4">
+        <circle cx="302" cy="84" r="4" />
+        <circle cx="322" cy="56" r="2.6" />
+        <circle cx="286" cy="36" r="1.8" />
+        <circle cx="392" cy="116" r="3" />
+        <circle cx="412" cy="88" r="2" />
+      </g>
+      <g stroke="currentColor" opacity="0.13" stroke-dasharray="2 10">
+        <path d="M72 0v320M568 0v320" />
+      </g>
+      <g stroke="var(--gold)" opacity="0.45">
+        <path d="M80 54v10M75 59h10" />
+        <path d="M540 264v10M535 269h10" />
+      </g>
+    </svg>
+  )
+}
+
+<style>
+  .plate {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--sea);
+    transition: transform 0.9s var(--ease);
+  }
+
+  .plate--thread {
+    max-height: 270px;
+  }
+
+  .plate--lantern {
+    max-height: 300px;
+  }
+
+  .plate--current {
+    max-height: 300px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plate {
+      transition: none;
+    }
+  }
+</style>
