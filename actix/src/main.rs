@@ -1,16 +1,33 @@
-use std::{time::Duration};
-
-use actix_web::{
-    App, HttpResponse, HttpServer, Responder,
-    http::header::ContentType,
-    web::{self, scope},
-    get, post
+use std::{
+    time::{
+        Duration,
+        Instant
+    }
 };
 
+use actix_web::{
+    App,
+    HttpRequest,
+    HttpResponse,
+    HttpServer,
+    Responder,
+    http::header::ContentType,
+    web::{self},
+    Error,
+    get,
+    post,
+};
+
+use actix_ws::Message;
+use futures_util::StreamExt;
 use mongodb::{
     Collection,
-    Database,
-    bson::{self, DateTime, doc, oid::{self, ObjectId}}
+    bson::{
+        self,
+        DateTime,
+        doc,
+        oid::{ObjectId},
+    }
 };
 
 use serde::{Deserialize, Serialize};
@@ -19,7 +36,8 @@ use serde_json::{self, json};
 
 use log::info;
 use clap::Parser;
-use tokio::sync::broadcast;
+use tokio::{time::interval, sync::broadcast};
+use std::time::{};
 use env_logger;
 
 mod db;
@@ -47,19 +65,81 @@ struct ChatUser
 }
 
 
-// async fn websocket(
+const HEARTBEAT_INTERVAL: Duration = Duration::from_secs(5);
+const CLIENT_TIMEOUT: Duration = Duration::from_secs(15);
 
-// ) -> Result<HttpResponse, Error>
-// {
+pub async fn websocket(
+    req: HttpRequest,
+    body: web::Payload,
+) -> Result<HttpResponse, Error> {
 
-// }
+    let (response, mut session, mut stream) =
+        actix_ws::handle(&req, body)?;
 
+    actix_web::rt::spawn(async move {
+        let mut last_heartbeat = Instant::now();
+        let mut heartbeat_timer = interval(HEARTBEAT_INTERVAL);
 
+        loop {
+            tokio::select! {
+                _ = heartbeat_timer.tick() => {
 
-#[derive(Debug, Serialize, Deserialize)]
-struct AccessToken
-{
-    
+                    if last_heartbeat.elapsed() > CLIENT_TIMEOUT {
+                        println!("Client heartbeat timeout");
+                        break;
+                    }
+
+                    if session.ping(b"heartbeat").await.is_err() {
+                        break;
+                    }
+                }
+
+                msg = stream.next() => {
+                    match msg {
+                        Some(Ok(Message::Ping(bytes))) => {
+                            last_heartbeat = Instant::now();
+
+                            if session.pong(&bytes).await.is_err() {
+                                break;
+                            }
+                        }
+
+                        Some(Ok(Message::Pong(_))) => {
+                            last_heartbeat = Instant::now();
+                        }
+
+                        Some(Ok(Message::Text(text))) => {
+                            println!("Received: {}", text);
+                        }
+
+                        Some(Ok(Message::Binary(bytes))) => {
+                            println!("Received binary: {} bytes", bytes.len());
+                        }
+
+                        Some(Ok(Message::Close(reason))) => {
+                            let _ = session.close(reason).await;
+                            break;
+                        }
+
+                        Some(Err(err)) => {
+                            println!("WebSocket error: {}", err);
+                            break;
+                        }
+
+                        None => {
+                            break;
+                        }
+
+                        _ => {}
+                    }
+                }
+            }
+        }
+
+        println!("WebSocket disconnected");
+    });
+
+    Ok(response)
 }
 
 
@@ -91,12 +171,6 @@ struct CreateUser {
     password_hashed: String,
     email: String,
     birth: String,
-}
-
-#[derive(Debug, Deserialize)]
-struct UpdateUser
-{
-
 }
 
 
@@ -242,8 +316,11 @@ async fn main() -> std::io::Result<()> {
             .app_data(user_collection.clone())
             .app_data(state_collection.clone())
             .service(registry)
-            .service(index)
             .service(find_user)
+            .service(index)
+            .route(
+                "/ws", web::get().to(websocket)
+            )
     })
     .bind(server)?
     .run()
