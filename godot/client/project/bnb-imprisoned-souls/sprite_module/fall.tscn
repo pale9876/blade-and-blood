@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://8dfipaet8tsr"]
 
-[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_moduler.gd" id="1_kd16i"]
+[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_sprite_moduler.gd" id="1_kd16i"]
 [ext_resource type="Texture2D" uid="uid://b7pw6wh1f50rn" path="res://aseprite/asso_project/sample_motions/move.png" id="2_c2kik"]
 
 [node name="Move" type="Node2D" unique_id=1549121677]

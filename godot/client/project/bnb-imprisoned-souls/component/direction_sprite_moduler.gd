@@ -3,6 +3,21 @@ extends Node2D
 class_name DirectionSpriteModuler
 
 
+@export var right: Texture2D:
+	set(_texture):
+		right = _texture
+		_right.texture = _texture
+
+@export var left: Texture2D:
+	set(_texture):
+		left = _texture
+		_left.texture = _texture
+
+
+var _left: Sprite2D
+var _right: Sprite2D
+
+
 @export var hframes: int = 1:
 	set(val):
 		hframes = maxi(1, val)
@@ -15,6 +30,7 @@ class_name DirectionSpriteModuler
 		if is_inside_tree():
 			propagate_vframes()
 
+
 @export_custom(PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_KEYING_INCREMENTS)
 var frame: int = 0:
 	set(val):
@@ -22,16 +38,29 @@ var frame: int = 0:
 		if is_node_ready():
 			get_current_sprite().frame = frame
 
+
 @export_range(-1, 1, 2) var direction: int = 1:
 	set(val):
 		direction = clampi(val, -1, 1)
 		_update()
+
 
 @export var offset: Vector2 = Vector2(0., 0.):
 	set(value):
 		offset = value
 		for node: Node in get_children():
 			(node as Sprite2D).offset = offset
+
+
+func _init() -> void:
+	_left = Sprite2D.new()
+	_left.name = &"Left"
+	
+	_right = Sprite2D.new()
+	_right.name = &"Right"
+	
+	add_child(_left)
+	add_child(_right)
 
 
 func _ready() -> void:

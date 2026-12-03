@@ -2,7 +2,7 @@
 
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/classes/engine.hpp>
-
+#include <math.h>
 
 using namespace godot;
 
@@ -30,9 +30,20 @@ void Tetris::_bind_methods()
 }
 
 
-bool Tetris::cast_point(Vector2 point)
+bool Tetris::cast_point(Vector2i _point)
 {
-    return false;
+    Vector2i _clamped = Vector2i ( // 인덱스 최소 허용값 0
+        Math::max(_point.x, 0),
+        Math::max(_point.y, 0)
+    );
+
+    if (size.y < _clamped.y || size.x < _clamped.x) // 인덱스 초과
+        return false;
+    
+    PackedInt32Array line = state[_clamped.y];
+    int _val = line[_clamped.x];
+    
+    return _val == 1;
 }
 
 

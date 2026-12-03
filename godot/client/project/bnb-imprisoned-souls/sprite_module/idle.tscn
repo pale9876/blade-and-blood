@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxvvp46sren6n"]
 
-[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_moduler.gd" id="1_rv7mf"]
+[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_sprite_moduler.gd" id="1_rv7mf"]
 [ext_resource type="Texture2D" uid="uid://dln0gsxdhnads" path="res://aseprite/asso_project/sample_motions/idle.png" id="2_v0af2"]
 
 [node name="Idle" type="Node2D" unique_id=1549121677]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://4lopfyeb6dhy"]
 
-[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_moduler.gd" id="1_a7b0l"]
+[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_sprite_moduler.gd" id="1_a7b0l"]
 [ext_resource type="Texture2D" uid="uid://5fw3cvxawlxh" path="res://aseprite/asso_project/sample_motions/left_punch.png" id="2_bxykv"]
 
 [node name="LeftPunch" type="Node2D" unique_id=1549121677]

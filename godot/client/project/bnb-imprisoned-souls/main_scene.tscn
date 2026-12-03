@@ -212,19 +212,30 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="GameViewport" type="SubViewport" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer" unique_id=1174733233]
+[node name="MainHeirViewport" type="SubViewport" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer" unique_id=1174733233]
 handle_input_locally = false
 size = Vector2i(640, 360)
 render_target_update_mode = 4
 script = ExtResource("2_hq1ik")
 
-[node name="Party" type="Node2D" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport" unique_id=2103444115]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport" unique_id=219797052]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="GameViewport" type="SubViewport" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer" unique_id=1134081814]
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+script = ExtResource("2_hq1ik")
+
+[node name="Party" type="Node2D" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport" unique_id=2103444115]
 unique_name_in_owner = true
 
-[node name="Background" type="CanvasLayer" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=416058432]
+[node name="Background" type="CanvasLayer" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=416058432]
 unique_name_in_owner = true
 
-[node name="BackgroundColorRect" type="ColorRect" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party/Background" unique_id=1910507285]
+[node name="BackgroundColorRect" type="ColorRect" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party/Background" unique_id=1910507285]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -232,23 +243,32 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.006626662, 0.002099998, 0.07, 1)
 
-[node name="Ingame" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=906912944 instance=ExtResource("2_8mm7a")]
+[node name="Ingame" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=906912944 instance=ExtResource("2_8mm7a")]
 unique_name_in_owner = true
 visible = false
 
-[node name="HUD" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=765911860 instance=ExtResource("5_hq1ik")]
+[node name="HUD" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=765911860 instance=ExtResource("5_hq1ik")]
 unique_name_in_owner = true
 visible = false
 
-[node name="Title" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=419323065 instance=ExtResource("9_7ycvg")]
+[node name="Title" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=419323065 instance=ExtResource("9_7ycvg")]
 unique_name_in_owner = true
 
-[node name="Channel" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=1466334463 instance=ExtResource("8_7ycvg")]
+[node name="Channel" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=1466334463 instance=ExtResource("8_7ycvg")]
 unique_name_in_owner = true
 visible = false
 
-[node name="Foreground" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=484923412 instance=ExtResource("8_qwutr")]
+[node name="Foreground" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/GameViewport/Party" unique_id=484923412 instance=ExtResource("8_qwutr")]
 unique_name_in_owner = true
+
+[node name="GameSunLightFilter" type="ColorRect" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport" unique_id=1563979106]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+script = ExtResource("8_wr18j")
 
 [node name="TVNoiseFilter" type="ColorRect" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport" unique_id=564635184]
 unique_name_in_owner = true
@@ -264,6 +284,7 @@ shader = ExtResource("9_2jcla")
 metadata/_custom_type_script = "uid://cl8jpoxnqv76g"
 
 [node name="Chromatic" type="ColorRect" parent="FilterLayer/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport/SubViewportContainer/MainHeirViewport" unique_id=1743675109]
+unique_name_in_owner = true
 material = SubResource("ShaderMaterial_u0ygc")
 anchors_preset = 15
 anchor_right = 1.0

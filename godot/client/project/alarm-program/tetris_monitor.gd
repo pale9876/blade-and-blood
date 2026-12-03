@@ -24,16 +24,16 @@ func _init() -> void:
 	engine.init_cursor(Block.create_block(0))
 	engine.init_prev(Block.create_block(0))
 
-	_tick.timeout.connect(
-		func() -> void:
-			var result := engine.tick()
-			_update(result["state"])
-			_tick.start(_tick_time)
-	)
+	_tick.timeout.connect(_ticked)
+
+
+func _ticked() -> void:
+	var result := engine.tick()
+	_update(result["state"])
+	_tick.start(_tick_time)
 
 
 func _ready() -> void:
-	
 	_tick.start(_tick_time)
 	
 	if autostart:

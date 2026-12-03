@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cgvlib8kl35jm"]
 
 [ext_resource type="Script" uid="uid://dh5p5e7a2p0on" path="res://script/node2d/karada_moduler.gd" id="1_cduh8"]
-[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_moduler.gd" id="2_vbllb"]
+[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_sprite_moduler.gd" id="2_vbllb"]
 [ext_resource type="Texture2D" uid="uid://o3iwk43i42mj" path="res://aseprite/asso_project/characters/noru/idle/back_hair2.png" id="3_j6uy1"]
 [ext_resource type="Texture2D" uid="uid://mgesd7eg82uf" path="res://player/Leg.png" id="4_3n3e2"]
 [ext_resource type="Texture2D" uid="uid://cmey6ycwwsbag" path="res://aseprite/asso_project/characters/noru/idle/left_arm2.png" id="5_01007"]

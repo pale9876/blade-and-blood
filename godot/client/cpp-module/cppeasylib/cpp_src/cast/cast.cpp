@@ -156,7 +156,8 @@ void Cast::_bind_methods()
         ),
         &Cast::cast_shape,
         DEFVAL(TypedArray<RID>()),
-        DEFVAL(true)
+        DEFVAL(true),
+        DEFVAL(Callable().bind(Dictionary()))
     );
     
     ClassDB::bind_static_method(

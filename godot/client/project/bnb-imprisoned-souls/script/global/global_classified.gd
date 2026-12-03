@@ -2,6 +2,17 @@ extends RefCounted
 class_name GlobalClassified
 
 
+enum Do {
+	SAVE,
+	LOAD,
+}
+
+enum Result
+{
+	SUCCESS,
+	FAILED,
+}
+
 
 enum GearType {
 	NONE,

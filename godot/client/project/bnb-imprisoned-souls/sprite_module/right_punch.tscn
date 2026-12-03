@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://6p2eypjbljeh"]
 
-[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_moduler.gd" id="1_1kx64"]
+[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_sprite_moduler.gd" id="1_1kx64"]
 [ext_resource type="Texture2D" uid="uid://86ayd8qtfevk" path="res://aseprite/asso_project/sample_motions/right_punch.png" id="2_kokqn"]
 
 [node name="RightPunch" type="Node2D" unique_id=1549121677]

@@ -31,7 +31,7 @@ class Tetris : public Node
         
     TypedDictionary<String, Variant> tick();
     
-    bool cast_point(Vector2 point);
+    bool cast_point(Vector2i point);
     bool cast_points(TypedArray<Vector2> points);
     
 

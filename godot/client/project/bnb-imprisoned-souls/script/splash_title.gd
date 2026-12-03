@@ -10,10 +10,13 @@ signal load_finished()
 
 @export_file_path("*.tscn") var main_scene: String
 
-
 @onready var load_progress: ProgressBar = $LoadProgress
 @onready var fade_in_out: ColorRect = $FadeInOut
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+@onready var enemy_title_portrait: Control = %EnemyTitlePortrait
+@onready var player_title_portrait: Control = %PlayerTitlePortrait
+@onready var title: Control = %Title
 
 var _loading: bool = false
 var progress: Array

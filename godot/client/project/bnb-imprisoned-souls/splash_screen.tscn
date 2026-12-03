@@ -135,7 +135,8 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_oc6rp")
 
-[node name="Enemy" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=1403819075]
+[node name="EnemyTitlePortrait" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=1403819075]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -143,7 +144,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Placeholder" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Enemy" unique_id=1436413359]
+[node name="Placeholder" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/EnemyTitlePortrait" unique_id=1436413359]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -171,7 +172,8 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_0d2yk")
 
-[node name="Player" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=439350493]
+[node name="PlayerTitlePortrait" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=439350493]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -179,7 +181,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Placeholder" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/Player" unique_id=808570471]
+[node name="Placeholder" type="TextureRect" parent="SubViewportContainer/SubViewport/Control/PlayerTitlePortrait" unique_id=808570471]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -189,6 +191,7 @@ grow_vertical = 2
 texture = ExtResource("6_e186f")
 
 [node name="Title" type="Control" parent="SubViewportContainer/SubViewport/Control" unique_id=101898499]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
