@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Registry" format=3 uid="uid://boekkptef20k6"]
+
+[ext_resource type="Script" uid="uid://dqtv77mng5dyh" path="res://addons/yard/registry.gd" id="1_tsdgt"]
+
+[resource]
+script = ExtResource("1_tsdgt")
+_version = 2
+_scan_rulesets = Array[Dictionary]([{
+&"allowed_file_extensions": Array[String]([".res"]),
+&"class_restrictions": Array[StringName]([&"AchievementInformation"]),
+&"recursive_scan": false,
+&"scan_directories": Array[String](["res://achievement_table"]),
+&"scan_regex_exclude": "",
+&"scan_regex_include": ""
+}])

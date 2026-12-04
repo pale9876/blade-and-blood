@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cgxnjdwigwfw"]
+
+[ext_resource type="Script" uid="uid://darm41eteayo6" path="res://script/achievement_attr_container.gd" id="1_cfbca"]
+
+[node name="AchievementAttrContainer" type="HBoxContainer" unique_id=1382126866]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 24.0
+grow_horizontal = 2
+script = ExtResource("1_cfbca")

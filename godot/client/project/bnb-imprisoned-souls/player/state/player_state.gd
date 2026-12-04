@@ -48,15 +48,15 @@ func move_and_slide() -> bool:
 	return get_player().move_and_slide()
 
 
-func execute_move(gravity: float = 1550., g_delta: float = 22.25, f_delta: float = 7.26) -> void:
-	if force_duration > 0:
-		move_and_collide(motion)
-		force_duration -= 1
-	else:
-		get_friction(f_delta)
-		get_gravity(gravity, g_delta)
-		
-		move_and_slide()
+#func execute_move(gravity: float = 1550., g_delta: float = 22.25, f_delta: float = 7.26) -> void:
+	#if force_duration > 0:
+		#move_and_collide(motion)
+		#force_duration -= 1
+	#else:
+		#get_friction(f_delta)
+		#get_gravity(gravity, g_delta)
+		#
+		#move_and_slide()
 
 
 func get_gravity(max_y: float = 970., delta: float = 12.25) -> void:
@@ -69,11 +69,11 @@ func get_friction(delta: float = 12.25) -> void:
 	player.velocity.x = move_toward(player.velocity.x, 0., delta)
 
 
-func take_force(_motion: Vector2, duration: int) -> void:
-	var player := get_player()
-	
-	motion = Vector2(_motion.x * player.get_face(), _motion.y)
-	force_duration = duration
+#func take_force(_motion: Vector2, duration: int) -> void:
+	#var player := get_player()
+	#
+	#motion = Vector2(_motion.x * player.get_face(), _motion.y)
+	#force_duration = duration
 
 
 func take_motion(_motion: Vector2, duration: float) -> void:

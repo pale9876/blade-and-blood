@@ -2,9 +2,6 @@ extends NPCPath
 class_name Stage
 
 
-# Import
-const Player: Script = preload("uid://c2uxhumgng18h")
-
 
 @export var z_min: float = 0.
 @export var z_max: float = 100.

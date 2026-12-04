@@ -1,7 +1,6 @@
 # player.gd
 @tool
 extends Replicator
-class_name Player
 
 
 @export_category("Data")
@@ -20,7 +19,8 @@ func _init() -> void:
 	set_collision_layer_value(1, false)
 	set_collision_layer_value(2, true)
 	
-	if Engine.is_editor_hint(): return
+	if Engine.is_editor_hint():
+		return
 	
 	state.face_changed.connect(_on_face_changed)
 

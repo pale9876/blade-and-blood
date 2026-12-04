@@ -64,6 +64,9 @@ enum Gender {
 	FEMALE,
 }
 
+@export_group("초기 스탯")
+@export var speed_point: int = 5
+@export var hp: int = 75
 
 
 @export_group("캐릭터 정보")
@@ -80,9 +83,7 @@ enum Gender {
 @export var chara_class: CharacterClass = CharacterClass.NONE
 
 
-@export_group("초기 스탯")
-@export var speed: float = 125. # px / sec, 초당 픽셀 이동
-@export var hp: int = 75
+
 
 
 #@export_group("etc 메타데이터")

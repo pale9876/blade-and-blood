@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://cpcwc72gv2gs1"]
+
+[ext_resource type="Script" uid="uid://dvx1pjkqn510f" path="res://script/player.gd" id="1_dw050"]
+[ext_resource type="Script" uid="uid://c3ykemf4n3om1" path="res://script/resource/unit_information.gd" id="2_b26j0"]
+[ext_resource type="Script" uid="uid://b20bjsh1nyplj" path="res://script/sprite_group.gd" id="3_n7ghd"]
+[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_sprite_moduler.gd" id="4_nvl01"]
+[ext_resource type="Texture2D" uid="uid://b65yd5xnlvsvm" path="res://aseprite/asso_project/characters/dokage/dokage-idle.png" id="5_ivps1"]
+[ext_resource type="Script" uid="uid://bhhy483vjefa1" path="res://collision/dynamic_unit_collision.gd" id="6_urp6f"]
+[ext_resource type="Script" uid="uid://nmmtety5yvve" path="res://player/state_machine.gd" id="7_bwjto"]
+[ext_resource type="Script" uid="uid://dr8n2mbhooxjo" path="res://player/hitbox_component.gd" id="7_q13i1"]
+[ext_resource type="Script" uid="uid://im1wyvflgwp0" path="res://unit/state/unit_state.gd" id="8_606se"]
+[ext_resource type="Script" uid="uid://c4n0ml4augng7" path="res://script/idle.gd" id="8_b26j0"]
+[ext_resource type="Script" uid="uid://0dw4edo0eshv" path="res://player/hitbox.gd" id="8_pylmc"]
+[ext_resource type="Script" uid="uid://eijaya7w87oa" path="res://script/move.gd" id="9_n7ghd"]
+[ext_resource type="Script" uid="uid://d2ox33o3w3u0r" path="res://unit/hitbox_shape.gd" id="9_pbfsw"]
+[ext_resource type="Script" uid="uid://cn16pbiadj72g" path="res://script/jump.gd" id="10_n7ghd"]
+[ext_resource type="Script" uid="uid://ddx7b05flbdmm" path="res://script/resource/blade_module_stat.gd" id="10_pylmc"]
+[ext_resource type="Script" uid="uid://dtonax4othb1c" path="res://script/double_jump.gd" id="11_606se"]
+[ext_resource type="Script" uid="uid://k55yl2yqlntb" path="res://script/dash.gd" id="12_bwjto"]
+[ext_resource type="Script" uid="uid://cbyqkkocs8bxo" path="res://script/sudden_drop.gd" id="12_ivps1"]
+[ext_resource type="Script" uid="uid://c1gknkvjmo25k" path="res://script/land.gd" id="14_606se"]
+[ext_resource type="Script" uid="uid://crbctkdtf2jqy" path="res://script/resource/unit_motion_information.gd" id="20_5tmop"]
+[ext_resource type="Script" uid="uid://0kxmhttvge4l" path="res://player/sub_state.gd" id="20_pbfsw"]
+
+[sub_resource type="Resource" id="Resource_egca8"]
+script = ExtResource("2_b26j0")
+speed_point = 12
+mosaiced = true
+metadata/_custom_type_script = "uid://c3ykemf4n3om1"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pylmc"]
+size = Vector2(38, 123)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tmop"]
+size = Vector2(76, 93)
+
+[sub_resource type="Resource" id="Resource_q13i1"]
+script = ExtResource("10_pylmc")
+metadata/_custom_type_script = "uid://ddx7b05flbdmm"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pbfsw"]
+size = Vector2(88, 93)
+
+[sub_resource type="Resource" id="Resource_pylmc"]
+script = ExtResource("10_pylmc")
+metadata/_custom_type_script = "uid://ddx7b05flbdmm"
+
+[sub_resource type="Resource" id="Resource_pbfsw"]
+script = ExtResource("20_5tmop")
+metadata/_custom_type_script = "uid://crbctkdtf2jqy"
+
+[node name="Player" type="PathFollow2D" unique_id=932476401]
+progress = 248.45
+loop = false
+script = ExtResource("1_dw050")
+info = SubResource("Resource_egca8")
+metadata/_custom_type_script = "uid://dqd845y1secly"
+
+[node name="VisualCompanion" type="Node2D" parent="." unique_id=1271164033]
+
+[node name="SpriteGroup" type="Node2D" parent="VisualCompanion" unique_id=330463485 node_paths=PackedStringArray("_cursor")]
+script = ExtResource("3_n7ghd")
+_cursor = NodePath("Idle")
+
+[node name="Idle" type="Node2D" parent="VisualCompanion/SpriteGroup" unique_id=493384707]
+script = ExtResource("4_nvl01")
+left = ExtResource("5_ivps1")
+hframes = 4
+direction = -1
+offset = Vector2(0, -64)
+metadata/_custom_type_script = "uid://dghhexdudu0xy"
+
+[node name="Hurtbox" type="Area2D" parent="VisualCompanion" unique_id=640292813]
+unique_name_in_owner = true
+
+[node name="DynamicUnitCollision" type="CollisionShape2D" parent="VisualCompanion/Hurtbox" unique_id=566378510]
+position = Vector2(0, -61.5)
+shape = SubResource("RectangleShape2D_pylmc")
+debug_color = Color(0.92879486, 0.20479572, 0.44097313, 0.41960785)
+script = ExtResource("6_urp6f")
+height = 123
+metadata/_custom_type_script = "uid://bhhy483vjefa1"
+
+[node name="Hitbox" type="Node2D" parent="VisualCompanion" unique_id=1449812289]
+unique_name_in_owner = true
+script = ExtResource("7_q13i1")
+metadata/_custom_type_script = "uid://dr8n2mbhooxjo"
+
+[node name="Blading" type="Area2D" parent="VisualCompanion/Hitbox" unique_id=1621246573]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("8_pylmc")
+metadata/_custom_type_script = "uid://0dw4edo0eshv"
+
+[node name="One" type="CollisionShape2D" parent="VisualCompanion/Hitbox/Blading" unique_id=576782924]
+position = Vector2(-32, -61.5)
+shape = SubResource("RectangleShape2D_5tmop")
+debug_color = Color(0.80099255, 0.27968404, 0.7855666, 0.41960785)
+script = ExtResource("9_pbfsw")
+blade_stat = SubResource("Resource_q13i1")
+metadata/_custom_type_script = "uid://d2ox33o3w3u0r"
+
+[node name="Two" type="CollisionShape2D" parent="VisualCompanion/Hitbox/Blading" unique_id=655182439]
+position = Vector2(-38, -61)
+shape = SubResource("RectangleShape2D_pbfsw")
+debug_color = Color(0.7892583, 0.2631967, 0.84362614, 0.41960785)
+script = ExtResource("9_pbfsw")
+blade_stat = SubResource("Resource_pylmc")
+metadata/_custom_type_script = "uid://d2ox33o3w3u0r"
+
+[node name="LimboHSM" type="LimboHSM" parent="." unique_id=1681972951]
+script = ExtResource("7_bwjto")
+metadata/_custom_type_script = "uid://nmmtety5yvve"
+
+[node name="Idle" type="LimboState" parent="LimboHSM" unique_id=1265420236]
+script = ExtResource("8_b26j0")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Move" type="LimboState" parent="LimboHSM" unique_id=2077118125]
+script = ExtResource("9_n7ghd")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Jump" type="LimboState" parent="LimboHSM" unique_id=1363498806]
+script = ExtResource("10_n7ghd")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="DoubleJump" type="LimboState" parent="LimboHSM" unique_id=1997470071]
+script = ExtResource("11_606se")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Dash" type="LimboState" parent="LimboHSM" unique_id=1085087611]
+script = ExtResource("12_bwjto")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Break" type="LimboState" parent="LimboHSM" unique_id=849529854]
+script = ExtResource("8_606se")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="SuddenDrop" type="LimboState" parent="LimboHSM" unique_id=1260299054]
+script = ExtResource("12_ivps1")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Land" type="LimboState" parent="LimboHSM" unique_id=2037034777]
+script = ExtResource("14_606se")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Attack" type="LimboState" parent="LimboHSM" unique_id=1368830875]
+script = ExtResource("8_606se")
+motion_info = SubResource("Resource_pbfsw")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="BladeCombo" type="Node" parent="LimboHSM/Attack" unique_id=1022063331]
+script = ExtResource("20_pbfsw")
+metadata/_custom_type_script = "uid://0kxmhttvge4l"
+
+[node name="FrontAttack" type="LimboState" parent="LimboHSM" unique_id=2049979803]
+script = ExtResource("8_606se")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="DownAttack" type="LimboState" parent="LimboHSM" unique_id=575664929]
+script = ExtResource("8_606se")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="JumpAttack" type="LimboState" parent="LimboHSM" unique_id=922541758]
+script = ExtResource("8_606se")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Control" type="Control" parent="." unique_id=699290815]
+z_index = 1
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1649623574]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_right = 48.0
+offset_bottom = 50.0
+grow_horizontal = 2
+
+[node name="NameLabel" type="Label" parent="Control/VBoxContainer" unique_id=372137955]
+unique_name_in_owner = true
+layout_mode = 2
+text = "{Unit Name}"
+horizontal_alignment = 1
+
+[node name="StateLabel" type="Label" parent="Control/VBoxContainer" unique_id=893883812]
+unique_name_in_owner = true
+layout_mode = 2
+text = "{State Name}"
+horizontal_alignment = 1

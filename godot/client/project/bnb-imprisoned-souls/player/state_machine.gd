@@ -8,8 +8,8 @@ const EV_REVERT: StringName = &"revert"
 
 
 func _ready() -> void:
-	var idle_state := get_state(^"Idle")
-	add_transition(ANYSTATE, idle_state, EV_REVERT)
+	initialize(get_parent())
+	set_active(true)
 
 
 func get_states_from_category(category_path: NodePath) -> Array[LimboState]:
@@ -28,10 +28,6 @@ func get_states_from_category(category_path: NodePath) -> Array[LimboState]:
 	return result
 
 
-func _physics_process(_delta: float) -> void:
-	pass
-
-
 func has_state(node_path: String) -> bool:
 	return get_node_or_null(node_path) != null
 
@@ -40,8 +36,8 @@ func current_state() -> PlayerState:
 	return get_active_state() as PlayerState
 
 
-func add_state(state: UnitState) -> void:
-	pass
+#func add_state(state: UnitState) -> void:
+	#pass
 
 
 func get_active_states() -> Array[PlayerActive]:

@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://xuoxmo1sa6u6" path="res://ingame/map/stage.gd" id="5_lx182"]
 [ext_resource type="Script" uid="uid://bo0v12sknvdyw" path="res://script/vending_machine.gd" id="5_m02i6"]
 [ext_resource type="Texture2D" uid="uid://dkhhsrj3i18x3" path="res://aseprite/object/pillar.png" id="6_21i8w"]
-[ext_resource type="PackedScene" uid="uid://bpojlualakpuu" path="res://unit/sand_bag.tscn" id="6_o6crk"]
 [ext_resource type="Texture2D" uid="uid://dgqwvqedcxwjx" path="res://aseprite/object/corpse.png" id="7_lx182"]
 [ext_resource type="Script" uid="uid://63r2k5ira2ix" path="res://script/flow_texture.gd" id="7_v08yr"]
 [ext_resource type="Texture2D" uid="uid://b8li2b72531jb" path="res://aseprite/object/bodypart_arm.png" id="8_7tqye"]
@@ -17,11 +16,11 @@
 [ext_resource type="Script" uid="uid://df5g0sc2r0jaw" path="res://script/fireaxe.gd" id="8_v08yr"]
 [ext_resource type="Script" uid="uid://btxuckvcyog73" path="res://script/map_trigger_region.gd" id="9_7tqye"]
 [ext_resource type="Script" uid="uid://devss3vthbfae" path="res://script/MapStateDebugPanel.gd" id="12_spekj"]
-[ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_sprite_moduler.gd" id="13_yqs1f"]
+[ext_resource type="PackedScene" uid="uid://cpcwc72gv2gs1" path="res://player.tscn" id="13_spekj"]
 [ext_resource type="Script" uid="uid://dt3ip0fxdpdf3" path="res://script/speaker_box.gd" id="17_g21xf"]
 [ext_resource type="Texture2D" uid="uid://bphqcf58okplb" path="res://aseprite/object/speakerbox.png" id="18_7tqye"]
 [ext_resource type="Texture2D" uid="uid://hmbnkj3j20jp" path="res://aseprite/object/thorn_corpse.png" id="19_g21xf"]
-[ext_resource type="Texture2D" uid="uid://b65yd5xnlvsvm" path="res://aseprite/asso_project/characters/dokage/dokage-idle.png" id="21_1ynr8"]
+[ext_resource type="Script" uid="uid://cvnrhyyingfa3" path="res://script/debug_camera.gd" id="23_j8vbj"]
 [ext_resource type="Texture2D" uid="uid://cqk1xhjcbrmcn" path="res://aseprite/object/raokoon.png" id="23_spekj"]
 [ext_resource type="Texture2D" uid="uid://oqveth57obib" path="res://aseprite/asso_project/characters/opfor/opfor.png" id="24_j8vbj"]
 
@@ -31,7 +30,7 @@ colors = PackedColorArray(0.89, 0.89, 0.89, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_5cnks"]
 gradient = SubResource("Gradient_utk2m")
-width = 2880
+width = 2816
 height = 512
 
 [sub_resource type="Gradient" id="Gradient_spekj"]
@@ -160,7 +159,7 @@ size = Vector2(42, 128)
 
 [sub_resource type="Curve2D" id="Curve2D_5cnks"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 512, 0, 0, 0, 0, 2880, 512)
+"points": PackedVector2Array(0, 0, 0, 0, 26, 512, 0, 0, 0, 0, 2804, 512)
 }
 point_count = 2
 
@@ -195,22 +194,23 @@ unique_name_in_owner = true
 
 [node name="HallwayWall" type="Sprite2D" parent="Background" unique_id=1603382819]
 clip_children = 2
-position = Vector2(1440, 256)
 texture = SubResource("GradientTexture2D_5cnks")
+centered = false
 
 [node name="FloorLine" type="Line2D" parent="Background/HallwayWall" unique_id=1020985535]
-position = Vector2(-1440, -256)
+position = Vector2(-41, 2)
 points = PackedVector2Array(0, 496, 2880, 496)
 width = 32.0
 default_color = Color(0.36559817, 0.08056658, 0.043294057, 1)
 
 [node name="Line2D" type="Line2D" parent="Background/HallwayWall" unique_id=319588236]
+position = Vector2(1399, 258)
 points = PackedVector2Array(-1440, 144, 1440, 144)
 width = 40.0
 default_color = Color(0.54901963, 0.80784315, 0.50980395, 1)
 
 [node name="Wallline" type="Line2D" parent="Background/HallwayWall" unique_id=410014299]
-position = Vector2(-1440, -256)
+position = Vector2(-41, 2)
 points = PackedVector2Array(0, 400, 2880, 400)
 width = 58.0
 default_color = Color(1, 0.7025, 0.14999998, 1)
@@ -281,6 +281,11 @@ position = Vector2(7, -22)
 color = Color(0.2784314, 1, 0.2627451, 1)
 texture = SubResource("GradientTexture2D_wqsic")
 
+[node name="Statue" type="Sprite2D" parent="Background" unique_id=895180741]
+position = Vector2(1903, 368)
+texture = ExtResource("23_spekj")
+offset = Vector2(-42, 32)
+
 [node name="ThornCorpse" type="Sprite2D" parent="Background" unique_id=662029033]
 position = Vector2(466, 448)
 texture = ExtResource("19_g21xf")
@@ -311,21 +316,23 @@ curve = SubResource("Curve2D_5cnks")
 script = ExtResource("5_lx182")
 metadata/_custom_type_script = "uid://xuoxmo1sa6u6"
 
-[node name="SandBag" parent="Stage" unique_id=2064536848 instance=ExtResource("6_o6crk")]
-position = Vector2(312, 512)
+[node name="Opfor" type="Sprite2D" parent="Stage" unique_id=1635089013]
+position = Vector2(680, 448)
+texture = ExtResource("24_j8vbj")
 
-[node name="DirectionSpriteModuler" type="Node2D" parent="Stage" unique_id=138857820]
-position = Vector2(485, 511)
-script = ExtResource("13_yqs1f")
-left = ExtResource("21_1ynr8")
-metadata/_custom_type_script = "uid://dghhexdudu0xy"
+[node name="Player" parent="Stage" unique_id=932476401 instance=ExtResource("13_spekj")]
+position = Vector2(1002.75964, 512)
+progress = 976.76
+
+[node name="Camera2D" type="Camera2D" parent="Stage/Player" unique_id=1924423047]
+offset = Vector2(0, -128)
 
 [node name="FlowTexture" type="Sprite2D" parent="." unique_id=999238751 node_paths=PackedStringArray("_map")]
 position = Vector2(1440.0001, 728)
 scale = Vector2(5.6250005, 0.8515622)
 script = ExtResource("7_v08yr")
 _map = NodePath("..")
-normal_strength = 40.0
+normal_strength = 29.73
 
 [node name="Keikaisen" type="Node2D" parent="." unique_id=1689250500 node_paths=PackedStringArray("map")]
 script = ExtResource("8_g21xf")
@@ -339,6 +346,7 @@ position = Vector2(784, 512)
 [node name="SpawnPointGroup" type="Node2D" parent="." unique_id=1434909190]
 
 [node name="MapTriggerRegion" type="Area2D" parent="." unique_id=1414759223]
+visible = false
 position = Vector2(998, 332)
 monitorable = false
 script = ExtResource("9_7tqye")
@@ -384,9 +392,8 @@ position = Vector2(0, -256)
 shape = SubResource("RectangleShape2D_greoi")
 
 [node name="SpeakerBox" type="Sprite2D" parent="." unique_id=1249851618]
-position = Vector2(396, 156)
+position = Vector2(409, 190)
 texture = ExtResource("18_7tqye")
-offset = Vector2(-16, 36)
 script = ExtResource("17_g21xf")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="SpeakerBox" unique_id=1929033998]
@@ -395,16 +402,15 @@ bus = &"SFX"
 [node name="SpeakerBox2" type="Sprite2D" parent="." unique_id=831234329]
 position = Vector2(2311, 190)
 texture = ExtResource("18_7tqye")
-offset = Vector2(16, -8)
 flip_h = true
 script = ExtResource("17_g21xf")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="SpeakerBox2" unique_id=1682242269]
 bus = &"SFX"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=190470928]
+[node name="MapDebugPanel" type="CanvasLayer" parent="." unique_id=190470928]
 
-[node name="Control" type="Control" parent="CanvasLayer" unique_id=558830992]
+[node name="Control" type="Control" parent="MapDebugPanel" unique_id=558830992]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -412,7 +418,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MenuButton" type="MenuButton" parent="CanvasLayer/Control" unique_id=1475100214 node_paths=PackedStringArray("target_map")]
+[node name="MenuButton" type="MenuButton" parent="MapDebugPanel/Control" unique_id=1475100214 node_paths=PackedStringArray("target_map")]
 layout_mode = 0
 offset_right = 152.0
 offset_bottom = 40.0
@@ -432,11 +438,5 @@ popup/item_4/id = 4
 script = ExtResource("12_spekj")
 target_map = NodePath("../../..")
 
-[node name="Statue" type="Sprite2D" parent="." unique_id=895180741]
-position = Vector2(2281, 368)
-texture = ExtResource("23_spekj")
-offset = Vector2(-42, 32)
-
-[node name="Opfor" type="Sprite2D" parent="." unique_id=1635089013]
-position = Vector2(567, 448)
-texture = ExtResource("24_j8vbj")
+[node name="DebugCamera" type="Camera2D" parent="." unique_id=73764122]
+script = ExtResource("23_j8vbj")

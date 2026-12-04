@@ -17,7 +17,7 @@ const Ingame: Script = preload("uid://lf1g8r7wbov3")
 
 
 # Scene
-const PLAYER_SCENE: PackedScene = preload("uid://br4srsyh160du")
+#const PLAYER_SCENE: PackedScene = preload("uid://br4srsyh160du")
 
 
 signal debug_toggled()
@@ -29,10 +29,12 @@ var player_camera: PlayerCamera
 var current_data_name: String
 var main_scene: MainScene
 
+var debug_mode: bool = false
+
 
 func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	player = PLAYER_SCENE.instantiate() as Player
+	#player = PLAYER_SCENE.instantiate() as Player
 
 
 func _enter_tree() -> void:
@@ -48,6 +50,7 @@ func _notification(what: int) -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_debug"):
+		debug_mode = true
 		debug_toggled.emit()
 
 

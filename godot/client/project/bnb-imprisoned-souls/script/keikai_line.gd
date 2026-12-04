@@ -19,7 +19,7 @@ class_name KeikaiSen
 		_line.width = radius
 		update_points()
 
-@export var width: int = 2880:
+@export var width: int = 256 * 11:
 	set(val):
 		width = val
 		update_points()
@@ -40,7 +40,6 @@ func _init() -> void:
 	_line.texture = texture
 	_line.texture_mode = Line2D.LINE_TEXTURE_STRETCH
 	_line.default_color = Color.WHITE
-	
 	add_child(_line)
 	
 	update_points()
@@ -72,12 +71,10 @@ func update_points() -> void:
 
 
 func get_points() -> Array[Vector2]:
-	#var width_center: float = - float(radius) / 2.
-	
-	var _bl: Vector2 = Vector2(- 0., height)
-	var _br: Vector2 = Vector2(width + 0., height)
-	var _tl: Vector2 = Vector2(- 0., - 0.)
-	var _tr: Vector2 = Vector2(width + 0., - 0.)
+	var _bl: Vector2 = Vector2(0., height)
+	var _br: Vector2 = Vector2(width, height)
+	var _tl: Vector2 = Vector2(0., - 0.)
+	var _tr: Vector2 = Vector2(width, - 0.)
 	
 	return [_bl, _tl, _tr, _br]
 

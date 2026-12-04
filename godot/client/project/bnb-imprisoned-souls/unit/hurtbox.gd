@@ -4,10 +4,6 @@ extends Area2D
 class_name Hurtbox
 
 
-# Import
-const Player: Script = preload("uid://c2uxhumgng18h")
-
-
 enum Econ {
 	IDLE,
 	EXPOSE,

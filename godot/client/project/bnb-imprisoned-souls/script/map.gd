@@ -5,6 +5,8 @@ class_name Map
 
 signal state_changed()
 
+const TILE_SIZE: Vector2i = Vector2i(256, 256)
+
 
 @export var state: GlobalClassified.MapState = GlobalClassified.MapState.SAFE:
 	set(type):
@@ -18,11 +20,16 @@ signal state_changed()
 	GlobalClassified.MapState.EVENT : Color(0.36, 0.296, 0.4, 1.0),
 }
 
-@export var region: Rect2i = Rect2i(Vector2i(0, 0), Vector2i(2880, 256)):
+@export var region: Rect2i = Rect2i(Vector2i(0, 0), Vector2i(11, 2)):
 	set(rect):
 		region = rect
+		queue_redraw()
+
 @export_category("DEBUG")
-@export var debug_color: Color = Color(0.0, 0.91, 0.878, 0.0)
+@export var debug_color: Color = Color(0.0, 0.91, 0.878, 0.0):
+	set(_color):
+		debug_color = _color
+		queue_redraw()
 @export var draw_region: bool = false:
 	set(toggle):
 		draw_region = toggle
@@ -31,7 +38,14 @@ signal state_changed()
 
 func _draw() -> void:
 	if draw_region:
-		draw_rect(Rect2(region), debug_color, false, 3.)
+		draw_rect(
+			get_region_size(),
+			debug_color, false, 3.
+		)
+
+
+func get_region_size() -> Rect2:
+	return Rect2(Vector2(), Vector2(TILE_SIZE) * Vector2(region.size))
 
 
 func get_stage() -> Path2D:

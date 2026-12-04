@@ -8,10 +8,17 @@ class_name DirectionSpriteModuler
 		right = _texture
 		_right.texture = _texture
 
+
 @export var left: Texture2D:
 	set(_texture):
 		left = _texture
 		_left.texture = _texture
+
+
+@export var flip_by_direction: bool = false:
+	set(_toggle):
+		flip_by_direction = _toggle
+		_left.flip_h = _left.name == &"Left" if _toggle else false
 
 
 var _left: Sprite2D
@@ -21,14 +28,12 @@ var _right: Sprite2D
 @export var hframes: int = 1:
 	set(val):
 		hframes = maxi(1, val)
-		if is_inside_tree():
-			propagate_hframes()
+		propagate_hframes()
 
 @export var vframes: int = 1:
 	set(val):
 		vframes = maxi(1, val)
-		if is_inside_tree():
-			propagate_vframes()
+		propagate_vframes()
 
 
 @export_custom(PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_KEYING_INCREMENTS)
@@ -68,13 +73,13 @@ func _ready() -> void:
 
 
 func propagate_hframes() -> void:
-	for node: Node in get_children():
-		(node as Sprite2D).hframes = hframes
+	_left.hframes = hframes
+	_right.hframes = hframes
 
 
 func propagate_vframes() -> void:
-	for node: Node in get_children():
-		(node as Sprite2D).vframes = vframes
+	_left.vframes = vframes
+	_right.vframes = vframes
 
 
 func _update() -> void:
@@ -87,7 +92,8 @@ func _update() -> void:
 		if node is Sprite2D:
 			var sprite := node as Sprite2D
 			sprite.visible = current_sprite == node
-			sprite.flip_h = sprite.name == &"Left"
+			
+			
 
 
 func _import_texture(tex: Texture) -> void:

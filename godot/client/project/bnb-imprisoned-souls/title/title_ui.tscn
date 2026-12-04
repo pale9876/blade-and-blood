@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cgy23ubrds5ul" path="res://title/title_ui.gd" id="2_x1875"]
 [ext_resource type="PackedScene" uid="uid://h46mjm4dsjnx" path="res://title/title_ui_button.tscn" id="3_x1875"]
 [ext_resource type="PackedScene" uid="uid://cx4rv6pkatvx8" path="res://title/class_settings_ui.tscn" id="4_ekv4d"]
+[ext_resource type="PackedScene" uid="uid://dpbtrl44smgl0" path="res://title/player_achievements.tscn" id="5_hbro7"]
 [ext_resource type="PackedScene" uid="uid://cy3jqego7pk8c" path="res://title/ingame_option_ui.tscn" id="14_2segn"]
 [ext_resource type="PackedScene" uid="uid://be5es7kj8my7a" path="res://title/character_list.tscn" id="19_t4lib"]
 [ext_resource type="Script" uid="uid://dq6jdkets46eg" path="res://title/character_list.gd" id="20_wif7g"]
@@ -228,25 +229,13 @@ text = "Anti-Apocalypse Strategy Organization"
 
 [node name="ClassSettingsUI" parent="." unique_id=1366010198 instance=ExtResource("4_ekv4d")]
 unique_name_in_owner = true
-layout_mode = 0
-anchors_preset = 0
+visible = true
+layout_mode = 1
 
-[node name="PlayerAchievements" type="MarginContainer" parent="." unique_id=400119271]
+[node name="PlayerAchievements" parent="." unique_id=1705788344 instance=ExtResource("5_hbro7")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="Panel" type="Panel" parent="PlayerAchievements" unique_id=555423223]
-layout_mode = 2
 
 [node name="CharacterSettings" type="Panel" parent="." unique_id=182821206]
 unique_name_in_owner = true

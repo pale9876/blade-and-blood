@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dpbtrl44smgl0"]
+
+[ext_resource type="Script" uid="uid://cealxmw23jt4u" path="res://script/player_achievements_manager.gd" id="1_ojcr7"]
+[ext_resource type="Script" uid="uid://bh652xulqc24c" path="res://script/achievement_description_popup.gd" id="3_4rgsv"]
+
+[node name="PlayerAchievements" type="MarginContainer" unique_id=1705788344]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("1_ojcr7")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=366109287]
+layout_mode = 2
+
+[node name="Panel" type="MarginContainer" parent="PanelContainer" unique_id=1877841583]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="EmptyAlert" type="CenterContainer" parent="PanelContainer/Panel" unique_id=810189371]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/Panel/EmptyAlert" unique_id=1497506902]
+layout_mode = 2
+text = "도전과제가 없습니다."
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/Panel" unique_id=1694321711]
+layout_mode = 2
+
+[node name="AchievementUIContainer" type="VBoxContainer" parent="PanelContainer/Panel/VBoxContainer" unique_id=1002312831]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HFlowContainer" type="HFlowContainer" parent="PanelContainer/Panel/VBoxContainer" unique_id=21414006]
+layout_mode = 2
+alignment = 2
+
+[node name="CheckCompletedFilter" type="CheckButton" parent="PanelContainer/Panel/VBoxContainer/HFlowContainer" unique_id=202307317]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+text = "완료한 도전과제 숨기기"
+
+[node name="Close" type="Button" parent="PanelContainer/Panel/VBoxContainer/HFlowContainer" unique_id=1608478995]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Close"
+
+[node name="AchievementDescriptionPopup" type="PopupPanel" parent="." unique_id=2118145458]
+unique_name_in_owner = true
+oversampling_override = 1.0
+size = Vector2i(300, 200)
+script = ExtResource("3_4rgsv")
+
+[node name="PanelContainer" type="PanelContainer" parent="AchievementDescriptionPopup" unique_id=1654477334]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 296.0
+offset_bottom = 196.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Description" type="RichTextLabel" parent="AchievementDescriptionPopup/PanelContainer" unique_id=1063704407]
+unique_name_in_owner = true
+layout_mode = 2

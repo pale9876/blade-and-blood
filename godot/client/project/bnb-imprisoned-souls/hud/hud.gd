@@ -7,18 +7,18 @@ const PlayerUI: Script = preload("uid://du3jilcytfh0y")
 const DialogUI: Script = preload("uid://borjea45xky04")
 
 
-func _ready() -> void:
-	var player_ui := get_player_ui()
-	get_player_ui().show()
-	get_dialog_ui().hide()
-	
-	var player: Player = Global.player
-	player_ui.get_hp().set_val(player.get_hp_progress())
-	player_ui.get_blood().set_val(player.get_blood())
-
-	player.stat.damaged.connect(player_damaged)
-	player.stat.healed.connect(player_healed)
-	player.stat.dead.connect(player_dead)
+#func _ready() -> void:
+	#var player_ui := get_player_ui()
+	#get_player_ui().show()
+	#get_dialog_ui().hide()
+	#
+	#var player: Player = Global.player
+	#player_ui.get_hp().set_val(player.get_hp_progress())
+	#player_ui.get_blood().set_val(player.get_blood())
+#
+	#player.stat.damaged.connect(player_damaged)
+	#player.stat.healed.connect(player_healed)
+	#player.stat.dead.connect(player_dead)
 
 
 func player_damaged() -> void:

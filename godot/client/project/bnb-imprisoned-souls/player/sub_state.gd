@@ -1,11 +1,6 @@
 @icon("uid://bav6hfipt5tol")
 extends Node
-class_name LimboSubState
-
-
-# Import
-const Player: Script = preload("uid://c2uxhumgng18h")
-const NitraAnime: Script = preload("uid://chb5h0vw5lpvq")
+class_name UnitSubState
 
 
 func _init() -> void:
@@ -35,10 +30,6 @@ func exit() -> void:
 
 func move_and_slite() -> bool:
 	return get_unit().move_and_slide()
-
-
-func get_anim() -> NitraAnime:
-	return get_state().get_anim()
 
 
 func play(anim_name: StringName) -> void:

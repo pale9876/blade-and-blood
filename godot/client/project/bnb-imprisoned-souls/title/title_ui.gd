@@ -13,6 +13,8 @@ const RadioButtonContainer: Script = preload("uid://dgxb13iyu7nlx")
 @onready var ingame_option_ui: Control = %IngameOptionUI
 #@onready var enter_btn: Button = %Enter
 @onready var title_screen: TextureRect = %TitleScreen
+@onready var player_achievements: PlayerAchievementsManager = %PlayerAchievements
+@onready var achievement: SoundButton = %Achievement
 
 
 var undoredo: UndoRedo = UndoRedo.new()
@@ -31,6 +33,11 @@ func _ready() -> void:
 	get_achievements().hide()
 	get_chara_settings().hide()
 	get_class_settings().hide()
+	
+	achievement.button_up.connect(
+		func() -> void:
+			player_achievements.show()
+	)
 	
 	get_start_btn().button_up.connect(
 		func() -> void:
@@ -58,11 +65,6 @@ func _ready() -> void:
 		func() -> void:
 			get_class_settings().show()
 			get_main_ui().hide()
-			
-			undoredo.add_undo_method(
-				func() -> void:
-					pass
-			)
 	)
 	
 

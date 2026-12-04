@@ -71,8 +71,12 @@ static func get_registry_settings(registry: Registry) -> RegistrySettings:
 		settings.remove_unmatched = registry._scan_remove
 
 		var default_scan_ruleset := RegistryScanRuleset.new()
-		default_scan_ruleset.class_restrictions = [registry._class_restriction]
-		default_scan_ruleset.scan_directories = [_normalize_abs_path(registry._scan_directory)]
+		# V1 stores an empty string when there is no restriction or no scan directory.
+		if registry._class_restriction:
+			default_scan_ruleset.class_restrictions = [registry._class_restriction]
+		var scan_directory := _normalize_abs_path(registry._scan_directory)
+		if scan_directory:
+			default_scan_ruleset.scan_directories = [scan_directory]
 		default_scan_ruleset.recursive_scan = registry._recursive_scan
 		default_scan_ruleset.allowed_file_extensions = []
 		default_scan_ruleset.scan_regex_include = registry._scan_regex_include
@@ -572,9 +576,10 @@ static func _path_passes_scan_filters(
 	if re_exclude and re_exclude.search(path):
 		return false
 	if not file_extensions_filter.is_empty():
+		var path_extension := path.get_extension()
 		var any_file_extension_matches := false
 		for file_extension in file_extensions_filter:
-			if path.ends_with(file_extension):
+			if path_extension.nocasecmp_to(file_extension.trim_prefix(".")) == 0:
 				any_file_extension_matches = true
 				break
 		if not any_file_extension_matches:

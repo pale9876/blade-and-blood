@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="AchievementInformation" format=3 uid="uid://ci2maqx0gg1s3"]
+
+[ext_resource type="Script" uid="uid://4jh3nwmuah3h" path="res://script/resource/achievement_info.gd" id="1_1svdh"]
+
+[resource]
+script = ExtResource("1_1svdh")
+name = &"인형실을 끊어냈다"
+description = "복제인간 지휘관을 살해했다."
+metadata/_custom_type_script = "uid://4jh3nwmuah3h"
