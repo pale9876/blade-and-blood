@@ -5,12 +5,7 @@ class_name Player
 const INPUT_POSTPONE: int = 5
 
 
-@onready var name_label: Label = %NameLabel
-@onready var state_label: Label = %StateLabel
-
-
 var _postpone: int = 0
-
 
 
 func _init() -> void:
@@ -19,13 +14,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	name_label.text = (String(info.first_name) + " " + String(info.last_name)) if !info.mosaiced else info.mosaiced_name
-	
-	state_label.text = hsm.get_active_state().name
-	hsm.active_state_changed.connect(
-		func(_current: LimboState, _prev: LimboState) -> void:
-			state_label.text = _current.name
-	)
+	super()
 
 
 func _physics_process(_delta: float) -> void:
@@ -40,23 +29,28 @@ func _physics_process(_delta: float) -> void:
 		_axis_dir,
 		- Input.get_action_strength("jump")
 	)
-	
+
+	# 인풋 체커
 	if Input.is_action_just_pressed("jump"):
 		input_dir.y = -1.
 		_postpone = INPUT_POSTPONE
-	
+
+
 	if Input.is_action_just_pressed("dash"):
 		dash = 1
 		_postpone = INPUT_POSTPONE
-	
+
+
 	if Input.is_action_just_pressed("attack"):
 		attack = true
 		_postpone = INPUT_POSTPONE
-	
+
+
 	if Input.is_action_just_pressed("kick"):
 		kick = true
 		_postpone = INPUT_POSTPONE
-	
+
+	# 후처리
 	input_dir.x = _axis_dir
 	
 	var _motion: float = _axis_dir * info.speed_point * PathedUnit.SPEED_TICK * _delta

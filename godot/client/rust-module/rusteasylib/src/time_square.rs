@@ -6,7 +6,7 @@ pub struct TimeSquare
 {
     #[init(val=1.0)]
     #[var(set=set_scale)]
-    pub scale: f32,
+    pub scale: f64,
 
     base: Base<Node>
 }
@@ -19,7 +19,7 @@ impl TimeSquare
 
 
     #[func]
-    pub fn set_scale(&mut self, val:f32) {
+    pub fn set_scale(&mut self, val: f64) {
         self.scale = val;
         self.signals().time_scale_changed().emit();
     }

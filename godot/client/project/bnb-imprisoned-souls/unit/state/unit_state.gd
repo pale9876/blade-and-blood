@@ -2,6 +2,35 @@ extends DefaultUnitFormState
 class_name UnitState
 
 
+var _cooldown: bool = true
+
+
+func has_cooldown() -> bool:
+	return _cooldown
+
+
+func create_cooldown(_duration: float) -> void:
+	_cooldown = false
+	
+	var _cooldown_timer := TSTimer.new()
+	_cooldown_timer.name = &"CooldownTimer"
+	_cooldown_timer.timeout.connect(
+		func() -> void:
+			_cooldown = true
+			_cooldown_timer.queue_free()
+	)
+	
+	add_child(_cooldown_timer)
+	_cooldown_timer.start(_duration)
+
+
+func unit_attacked() -> Dictionary:
+	return get_state_machine().unit_attacked()
+
+
+func unit_kicked() -> Dictionary:
+	return get_state_machine().unit_kicked()
+
 
 func get_state_machine() -> StateMachine:
 	return get_parent() as StateMachine
@@ -34,14 +63,25 @@ func unit_is_on_floor() -> bool:
 	return get_unit().is_on_floor()
 
 
+func unit_change_face(val: float) -> void:
+	get_unit().change_face(val)
+
+
 func unit_has_axis_moved() -> bool:
 	var _input_strength := get_unit().input_strength
 	return _input_strength.x != 0.
 
 
+
 func jump() -> void:
 	change_state(get_state(^"Jump"))
 	received_input()
+
+
+func attack() -> void:
+	received_input()
+	var _attack_state := get_state(^"Attack")
+	change_state(_attack_state)
 
 
 func dash() -> void:
@@ -56,7 +96,6 @@ func dash() -> void:
 func received_input() -> void:
 	var _unit := get_unit()
 	_unit.clear_input()
-	
 
 
 func set_axis_smoothed(final: float, delta: float) -> void:

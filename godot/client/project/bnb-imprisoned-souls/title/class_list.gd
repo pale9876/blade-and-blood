@@ -26,8 +26,6 @@ func _ready() -> void:
 			
 
 func toggle(btn: ClassSelectButton) -> void:
-	Global.data.class_selected = btn.name
-	
 	for node: Node in get_children():
 		node.button_pressed = (node == btn)
 

@@ -9,7 +9,7 @@ use crate::time_square::{TimeSquare};
 struct CrewAnimationPlayer
 {
     #[var(get=get_time_scale)]
-    time_scale: f32,
+    time_scale: f64,
 
     base: Base<AnimationPlayer>
 }
@@ -24,18 +24,6 @@ impl IAnimationPlayer for CrewAnimationPlayer
             base
         };
 
-        // let ptr = player.to_gd();
-        
-        // TimeSquare::singleton().bind_mut()
-        //     .signals()
-        //     .time_scale_changed()
-        //     .connect_other(
-        //         &ptr,
-        //         |player| -> () {
-                    
-        //         }
-        //     );
-
         player
     }
 
@@ -45,7 +33,8 @@ impl IAnimationPlayer for CrewAnimationPlayer
 #[godot_api]
 impl CrewAnimationPlayer
 {
-    #[func] fn get_time_scale(&self) -> f32 {
-        TimeSquare::singleton().bind().scale * self.base().get_speed_scale()
+    #[func] fn get_time_scale(&self) -> f64 {
+        let _time_scale = TimeSquare::singleton().bind().scale;
+        _time_scale * f64::from(self.base().get_speed_scale())
     }
 }

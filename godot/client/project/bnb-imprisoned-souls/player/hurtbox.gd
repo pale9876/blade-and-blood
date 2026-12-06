@@ -2,7 +2,6 @@
 extends Area2D
 
 
-const Player: Script = preload("uid://c2uxhumgng18h")
 
 
 enum HurtState
@@ -45,20 +44,20 @@ func _physics_process(delta: float) -> void:
 		invincible_frame -= 1
 
 
-func damaged(hit_result: HitResult) -> void:
-	var player: Player = get_parent() as Player
-	var damage: int = hit_result.damage
-	var hurtbox := player.get_hurtbox()
-	
-	match state:
-		COUNTER:
-			counter.emit()
-			return
-		GUARD:
-			damage = int(damage * .25)
-		DODGE:
-			dodge.emit()
-			damage = 0
-	
-	player.stat.hp -= damage
-	player.damaged.emit()
+#func damaged(hit_result: HitResult) -> void:
+	#var player: Player = get_parent() as Player
+	#var damage: int = hit_result.damage
+	#var hurtbox := player.get_hurtbox()
+	#
+	#match state:
+		#COUNTER:
+			#counter.emit()
+			#return
+		#GUARD:
+			#damage = int(damage * .25)
+		#DODGE:
+			#dodge.emit()
+			#damage = 0
+	#
+	#player.stat.hp -= damage
+	#player.damaged.emit()

@@ -1,32 +1,18 @@
 # stat_attr_container.gd
-extends HBoxContainer
+extends VBoxContainer
+class_name StatAttrContainer
 
 
 # Import
-const VariableStatisticsProgress = preload("uid://dvcrrp6wpmrtp")
+const STAT_ATTR_CONTAINER_SCENE: PackedScene = preload("uid://d24iarmhmflnu")
 
 
-@onready var stat_attr_name_container: VBoxContainer = %StatAttrNameContainer
-@onready var stat_value_container: VBoxContainer = %StatValueContainer
-
-
-func set_attr(attr_name: String, val: Variant) -> void:
-	var label := Label.new()
-	label.name = attr_name
-	label.text = attr_name
-	
-	match typeof(val):
-		TYPE_INT:
-			var ui := VariableStatisticsProgress.new()
-			ui.name = attr_name
-			ui.value = val
-			stat_attr_name_container.add_child(label)
-			stat_value_container.add_child(ui)
+func set_attr(attr_name: String, val: int) -> void:
+	var _container := STAT_ATTR_CONTAINER_SCENE.instantiate() as StatAttr
+	add_child(_container)
+	_container.init_attr_info(attr_name, val)
 
 
 func clear() -> void:
-	for node: Node in stat_attr_name_container.get_children():
-		node.queue_free()
-	
-	for node: Node in stat_value_container.get_children():
-		node.queue_free()
+	for _node: Node in get_children():
+		_node.queue_free()

@@ -3,13 +3,11 @@ extends LimboHSM
 class_name StateMachine
 
 
+signal active_substate_changed(_substate: String)
+
+
 # CONST EV
 const EV_REVERT: StringName = &"revert"
-
-
-func _ready() -> void:
-	initialize(get_parent())
-	set_active(true)
 
 
 func get_states_from_category(category_path: NodePath) -> Array[LimboState]:
@@ -28,16 +26,52 @@ func get_states_from_category(category_path: NodePath) -> Array[LimboState]:
 	return result
 
 
+func _ready() -> void:
+	updated.connect(
+		func (_delta: float) -> void:
+			var _attacked := unit_attacked()
+			var _kicked := unit_kicked()
+			var attack_state := get_state(^"Attack")
+			
+			if _attacked["pressed"] and get_unit().is_on_floor() and attack_state.has_cooldown():
+				current_state().change_state(attack_state)
+				received_input()
+	)
+
+func received_input() -> void:
+	var _unit := get_unit()
+	_unit.clear_input()
+
+func unit_attacked() -> Dictionary:
+	var _unit := get_unit()
+	var _result: Dictionary = {}
+	var _input_strength := _unit.input_strength
+	var _pressed := _unit.attack
+	
+	_result["input_strength"] = _input_strength
+	_result["pressed"] = _pressed
+	
+	return _result
+
+
+func unit_kicked() -> Dictionary:
+	var _unit := get_unit()
+	var _result: Dictionary = {}
+	var _input_strength := _unit.input_strength
+	var _pressed := _unit.kick
+	
+	_result["input_strength"] = _input_strength
+	_result["pressed"] = _pressed
+	
+	return _result
+
+
 func has_state(node_path: String) -> bool:
 	return get_node_or_null(node_path) != null
 
 
-func current_state() -> PlayerState:
-	return get_active_state() as PlayerState
-
-
-#func add_state(state: UnitState) -> void:
-	#pass
+func current_state() -> UnitState:
+	return get_active_state() as UnitState
 
 
 func get_active_states() -> Array[PlayerActive]:
@@ -54,12 +88,12 @@ func get_active_states() -> Array[PlayerActive]:
 	return result
 
 
-func get_unit() -> Unit:
-	return get_unit() as Unit
+func get_unit() -> PathedUnit:
+	return get_parent() as PathedUnit
 
 
 func get_player() -> Player:
-	return get_parent() as Player
+	return get_unit() as Player
 
 
 func get_input_vec() -> Vector2:
@@ -70,8 +104,8 @@ func get_body_velocity() -> Vector2:
 	return get_unit().velocity
 
 
-func get_state(state_name: NodePath) -> DefaultUnitFormState:
-	return get_node(state_name) as DefaultUnitFormState
+func get_state(state_name: NodePath) -> UnitState:
+	return get_node(state_name) as UnitState
 
 
 func revert() -> bool:

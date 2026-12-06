@@ -6,19 +6,20 @@ class_name DefaultUnitFormState
 
 @export var motion_info: UnitMotionInformation
 
+
 var _substate: UnitSubState
 
 
-func has_substate(state_name: String) -> bool:
-	return get_node_or_null(NodePath(state_name)) != null
-
-
-func _init() -> void:
-	pass
+func has_substate(path: NodePath) -> bool:
+	return get_node_or_null(path) != null
 
 
 func get_first_substate() -> UnitSubState:
 	return get_child(0) as UnitSubState
+
+
+func substate_is_empty() -> bool:
+	return get_child_count() == 0
 
 
 func _ready() -> void:
@@ -26,7 +27,23 @@ func _ready() -> void:
 		_substate = get_first_substate()
 
 
-func change_sub_state(sub_state: UnitSubState) -> void:
+func _enter() -> void:
+	if _substate:
+		_substate.enter()
+
+
+func _update(delta: float) -> void:
+	if _substate:
+		_substate.update(delta)
+
+
+func _exit() -> void:
+	if _substate:
+		_substate.exit()
+		_substate = get_first_substate()
+
+
+func change_substate(sub_state: UnitSubState) -> void:
 	assert(sub_state, "%s => sub_state 값이 null입니다." % name)
 	
 	if _substate != null:
@@ -34,6 +51,8 @@ func change_sub_state(sub_state: UnitSubState) -> void:
 	
 	_substate = sub_state
 	sub_state.enter()
+	
+	get_hsm().active_substate_changed.emit(String(_substate.name))
 
 
 # OVERRIDE
@@ -69,8 +88,8 @@ func get_sub_state(node_path: NodePath) -> UnitSubState:
 	return get_node(node_path) as UnitSubState
 
 
-func get_state(node_path: NodePath) -> LimboState:
-	return get_hsm().get_node(node_path) as LimboState
+func get_state(node_path: NodePath) -> UnitState:
+	return get_hsm().get_node(node_path) as UnitState
 
 
 func get_hsm() -> StateMachine:
@@ -85,8 +104,8 @@ func get_hurtbox() -> Hurtbox:
 	return get_pathed_unit().get_hurtbox()
 
 
-func get_anim() -> MotionLibrary:
-	return get_pathed_unit().get_anim()
+func get_anim() -> AnimationPlayer:
+	return get_unit().animation_player
 
 
 func play(anim_name: StringName) -> void:

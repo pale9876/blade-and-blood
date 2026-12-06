@@ -7,8 +7,6 @@ class_name Hitbox
 
 
 func _init() -> void:
-	visible = false
-	
 	monitorable = false
 	monitoring = true
 	
@@ -36,11 +34,17 @@ func _exit_tree() -> void:
 	if Engine.is_editor_hint(): return
 	
 	area_shape_entered.disconnect(_entered)
+	area_shape_exited.disconnect(_exited)
 
 
-func _entered(_rid: RID, area: Area2D, area_idx: int, local_idx: int) -> void:
+func _entered(_rid: RID, area: Area2D, _area_idx: int, _local_idx: int) -> void:
 	if area is Hurtbox:
 		if area.get_owner() == get_component().get_owner(): return
+
+
+func _exited(_rid: RID, area: Area2D, _area_idx: int, _local_idx: int) -> void:
+	if area is Hurtbox:
+		pass
 
 
 
@@ -48,6 +52,7 @@ func check_collide(to: Node2D) -> bool:
 	var _unit := get_unit()
 	
 	return true
+
 
 
 func clear() -> void:

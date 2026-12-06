@@ -6,7 +6,7 @@ class_name Hurtbox
 
 enum Econ {
 	IDLE,
-	EXPOSE,
+	EXPOSED,
 	HURT,
 	COUNTER,
 	BLOCK,
@@ -24,7 +24,7 @@ const DOWNED := HurtEV.MotionState.DOWNED
 
 # Const (Econ)
 const IDLE := Econ.IDLE
-const EXPOSE := Econ.EXPOSE
+const EXPOSE := Econ.EXPOSED
 const COUNTER := Econ.COUNTER
 const HURT := Econ.HURT
 const BLOCK := Econ.BLOCK
@@ -159,26 +159,34 @@ func blocked_attack(info: HitboxInformation, result: HitResult) -> bool:
 	return false
 
 
-func check_collide(to: Node2D) -> bool:
-	var unit := get_parent() as Unit
-	var param := PhysicsRayQueryParameters2D.create(
-		unit.global_position, to.global_position
-	)
-	
-	param.collision_mask = 1
-	param.exclude = [unit.get_rid()]
-	
-	var result: Dictionary = get_world_2d().direct_space_state.intersect_ray(param)
-	
-	if !result.is_empty():
-		var collider: Object = result["collider"]
-		if collider is StaticBody2D:
-			return false
-	
-	return true
+#func check_collide(to: Node2D) -> bool:
+	#var unit := get_parent() as Unit
+	#var param := PhysicsRayQueryParameters2D.create(
+		#unit.global_position, to.global_position
+	#)
+	#
+	#param.collision_mask = 1
+	#param.exclude = [unit.get_rid()]
+	#
+	#var result: Dictionary = get_world_2d().direct_space_state.intersect_ray(param)
+	#
+	#if !result.is_empty():
+		#var collider: Object = result["collider"]
+		#if collider is StaticBody2D:
+			#return false
+	#
+	#return true
 
-func get_unit() -> Replicator:
-	return get_parent() as Replicator
+
+func get_unit() -> PathedUnit:
+	return get_companion().get_parent() as PathedUnit
+
+func get_shape() -> DynamicUnitCollision:
+	return get_child(0) as DynamicUnitCollision
+
+
+func get_companion() -> Node2D:
+	return get_parent() as Node2D
 
 
 func is_editing() -> bool:

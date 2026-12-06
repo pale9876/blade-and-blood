@@ -1,0 +1,17 @@
+[gd_resource type="Environment" format=3 uid="uid://ci7fy4lq6f46r"]
+
+[sub_resource type="Gradient" id="Gradient_ipnp2"]
+colors = PackedColorArray(2.256129e-09, 7.52043e-09, 0.058500305, 1, 0.972549, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3awo0"]
+gradient = SubResource("Gradient_ipnp2")
+
+[resource]
+background_mode = 3
+background_color = Color(0, 0.9647059, 0.9647059, 0.7372549)
+glow_enabled = true
+glow_mix = 0.086
+fog_mode = 1
+fog_density = 1.0
+adjustment_enabled = true
+adjustment_color_correction = SubResource("GradientTexture1D_3awo0")

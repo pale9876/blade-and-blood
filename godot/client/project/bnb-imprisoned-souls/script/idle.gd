@@ -2,7 +2,8 @@ extends UnitState
 
 
 func _enter() -> void:
-	pass
+	var _unit := get_unit()
+	_unit.animation_player.play(name)
 
 
 func _update(_delta: float) -> void:

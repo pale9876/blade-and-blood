@@ -1,0 +1,12 @@
+[configuration]
+
+entry_symbol = "rusteasylib"
+compatibility_minimum = "4.7"
+reloadable = true
+
+
+[libraries]
+
+windows.debug.x86_64 = "res://../../bin/rusteasylib/rusteasylib_debug.dll"
+windows.release.x86_64 = "res://../../bin/rusteasylib/rusteasylib_release.dll"
+windows.editor.x86_64 = "res://../../bin/rusteasylib/rusteasylib_editor.dll"

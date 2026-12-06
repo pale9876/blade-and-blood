@@ -33,6 +33,7 @@ function import_env()
 
 $PATHES = @{
     "cppeasylib" = "C://Users/ssh/Documents/GitHub/blade-and-blood/godot/client/cpp-module/cppeasylib"
+    "rusteasylib" = "C://Users/ssh/Documents/GitHub/blade-and-blood/godot/client/rust-module/rusteasylib"
 }
 
 
@@ -43,7 +44,6 @@ if (!(Test-Path $env_path)) {
     exit 1
 }
 
-$env_data = import_env ".env"
 
 $GDELANGTYPE = @("cpp", "rust")
 
@@ -83,7 +83,8 @@ if ($lang -eq "cpp")
     Pop-Location
 }
 elseif ($lang -eq "rust") {
-    & cargo build --release
-    & cargo build
+    & ./build.bat
+
+    Pop-Location
 } 
 

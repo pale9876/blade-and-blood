@@ -19,7 +19,7 @@ class_name BladeModuleInfo
 ] # 0 == ANY, 모션 호환 가능한 클래스
 @export var 공중공격: bool = false
 @export var 캔슬가능: bool = false
-
+@export var 쿨다운: float = .35
 
 @export_group("무기 호환")
 @export var activate_by_usable_weapons_only: bool = false

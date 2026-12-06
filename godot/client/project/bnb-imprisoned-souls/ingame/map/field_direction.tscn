@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cipnolxwht03q"]
+
+[ext_resource type="Script" uid="uid://bf80q0rnw1ai4" path="res://script/field_direction.gd" id="1_08fc6"]
+[ext_resource type="Texture2D" uid="uid://b7f0fr7w054kh" path="res://aseprite/asso_project/field-sign.png" id="2_urkhl"]
+[ext_resource type="Texture2D" uid="uid://8as1uvva7mj7" path="res://aseprite/asso_project/field-number.png" id="3_rtktd"]
+
+[node name="FieldDirection" type="Node2D" unique_id=1418376239]
+script = ExtResource("1_08fc6")
+
+[node name="FieldSign" type="Sprite2D" parent="." unique_id=797894219]
+texture = ExtResource("2_urkhl")
+hframes = 22
+vframes = 4
+
+[node name="FieldNumber" type="Sprite2D" parent="." unique_id=1656263330]
+texture = ExtResource("3_rtktd")
+hframes = 22
+vframes = 4

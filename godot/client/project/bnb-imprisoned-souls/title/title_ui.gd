@@ -9,12 +9,12 @@ const RadioButtonContainer: Script = preload("uid://dgxb13iyu7nlx")
 #const GateScreen: Script = preload("uid://bpje5fqosbd7a")
 
 
-#@onready var gate_screen: GateScreen = %GateScreen
 @onready var ingame_option_ui: Control = %IngameOptionUI
-#@onready var enter_btn: Button = %Enter
 @onready var title_screen: TextureRect = %TitleScreen
 @onready var player_achievements: PlayerAchievementsManager = %PlayerAchievements
-@onready var achievement: SoundButton = %Achievement
+@onready var achievements: SoundButton = %Achievements
+@onready var class_settings_ui: ClassSettingsUI = %ClassSettingsUI
+@onready var option_page_container: TitleOptionPageContainer = %OptionPageContainer
 
 
 var undoredo: UndoRedo = UndoRedo.new()
@@ -23,18 +23,22 @@ var undoredo: UndoRedo = UndoRedo.new()
 func _ready() -> void:
 	ingame_option_ui.visible = false
 	
-	var _first_page := first_page()
-	var _second_page := second_page()
-	
-	_first_page.show()
 	title_ui().show()
 	
-	_second_page.hide()
 	get_achievements().hide()
 	get_chara_settings().hide()
-	get_class_settings().hide()
+	class_settings_ui.hide()
+	option_page_container.show()
 	
-	achievement.button_up.connect(
+	class_settings_ui.visibility_changed.connect(
+		func() -> void:
+			if !class_settings_ui.visible:
+				option_page_container.visible = true
+				option_page_container.index = 1
+				pass
+	)
+	
+	achievements.button_up.connect(
 		func() -> void:
 			player_achievements.show()
 	)
@@ -55,18 +59,11 @@ func _ready() -> void:
 			
 	)
 
-	get_profile_btn().button_up.connect(
-		func() -> void:
-			_first_page.hide()
-			_second_page.show()
-	)
-	
 	get_class_btn().button_up.connect(
 		func() -> void:
 			get_class_settings().show()
-			get_main_ui().hide()
+			option_page_container.visible = false
 	)
-	
 
 	get_chara_radio_containers().toggled.connect(
 		func() -> void:
@@ -77,12 +74,6 @@ func _ready() -> void:
 	get_main_ui().show()
 
 
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"ui_cancel"):
-		if second_page().visible:
-			first_page().show()
-			second_page().hide()
 
 
 # Get (UI)
@@ -109,10 +100,6 @@ func get_chara_settings() -> Control:
 
 func get_class_list() -> ClassList:
 	return get_node(^"%ClassList") as ClassList
-
-
-func first_page() -> Control:
-	return get_node(^"%FirstPage") as Control
 
 
 func get_start_btn() -> Button:
@@ -146,8 +133,5 @@ func get_class_settings() -> Control:
 func title_ui() -> Control:
 	return get_node(^"%TitleUI") as Control
 
-
-func second_page() -> Control:
-	return get_node(^"%SecondPage") as Control
 	
 	

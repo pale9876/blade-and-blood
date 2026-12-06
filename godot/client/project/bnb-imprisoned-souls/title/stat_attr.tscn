@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://d24iarmhmflnu"]
+
+[ext_resource type="Script" uid="uid://bvcv62lfogihp" path="res://script/stat_attr.gd" id="1_0apvo"]
+[ext_resource type="Script" uid="uid://dyvprlpy47f0x" path="res://script/value_count_box.gd" id="2_0p4p8"]
+
+[sub_resource type="Gradient" id="Gradient_0p4p8"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.825)
+colors = PackedColorArray(1, 1, 1, 1, 0, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8mbp5"]
+gradient = SubResource("Gradient_0p4p8")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_vvlmy"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.825)
+colors = PackedColorArray(1, 1, 1, 1, 0, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7jywp"]
+gradient = SubResource("Gradient_vvlmy")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[node name="StatAttr" type="GridContainer" unique_id=342078938]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+columns = 3
+script = ExtResource("1_0apvo")
+_value = -1
+
+[node name="AttrName" type="Label" parent="." unique_id=1788248223]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ATK"
+
+[node name="VSeparator" type="VSeparator" parent="." unique_id=1205065363]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Progress" type="GridContainer" parent="." unique_id=339259264]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+columns = 11
+
+[node name="ValueCountBox" type="TextureRect" parent="Progress" unique_id=1871936548]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_8mbp5")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox2" type="TextureRect" parent="Progress" unique_id=278975429]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox3" type="TextureRect" parent="Progress" unique_id=1998699454]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox4" type="TextureRect" parent="Progress" unique_id=1546678624]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox5" type="TextureRect" parent="Progress" unique_id=411800371]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox6" type="TextureRect" parent="Progress" unique_id=348067404]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox7" type="TextureRect" parent="Progress" unique_id=1449870772]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox8" type="TextureRect" parent="Progress" unique_id=1404860066]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox9" type="TextureRect" parent="Progress" unique_id=572001508]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox10" type="TextureRect" parent="Progress" unique_id=1614831755]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"
+
+[node name="ValueCountBox11" type="TextureRect" parent="Progress" unique_id=157181894]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+texture = SubResource("GradientTexture2D_7jywp")
+expand_mode = 1
+stretch_mode = 4
+script = ExtResource("2_0p4p8")
+metadata/_custom_type_script = "uid://dyvprlpy47f0x"

@@ -8,7 +8,8 @@ var _curve: Curve
 
 
 func _enter() -> void:
-	_curve = get_unit().create_jump_curve(5.25, -5.25)
+	if !_curve:
+		_curve = get_unit().create_jump_curve(5.25, -5.25)
 
 
 func _exit() -> void:

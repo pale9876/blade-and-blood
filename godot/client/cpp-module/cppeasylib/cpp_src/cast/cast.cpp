@@ -34,6 +34,20 @@ Ref<Cast> Cast::create_cast(
 }
 
 
+TypedArray<Dictionary> Cast::cast_point(Node2D* body, int mask, TypedArray<RID> exclude, bool collide_width_area)
+{
+    auto _state = body->get_world_2d()->get_direct_space_state();
+    
+    Ref<PhysicsPointQueryParameters2D> _query = memnew(PhysicsPointQueryParameters2D);
+    _query->set_collide_with_areas(collide_width_area);
+    _query->set_exclude(exclude);
+    _query->set_position(body->get_global_position());
+    _query->set_collision_mask(mask);
+
+    return _state->intersect_point(_query);
+}
+
+
 
 ShapeQueryParam Cast::create_shape_param (
     CollisionShape2D* from_body_shape,
@@ -160,6 +174,20 @@ void Cast::_bind_methods()
         DEFVAL(Callable().bind(Dictionary()))
     );
     
+    ClassDB::bind_static_method(
+        get_class_static(),
+        D_METHOD(
+            "cast_point", // METHOD NAME
+            "body",
+            "mask",
+            "exclude",
+            "collide_with_area"
+        ),
+        &Cast::cast_point,
+        DEFVAL(TypedArray<RID>()),
+        DEFVAL(true)
+    );
+
     ClassDB::bind_static_method(
         get_class_static(),
         D_METHOD(

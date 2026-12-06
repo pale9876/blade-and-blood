@@ -9,6 +9,7 @@
 #include <godot_cpp/classes/node2d.hpp>
 #include <godot_cpp/classes/collision_shape2d.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters2d.hpp>
+#include <godot_cpp/classes/physics_point_query_parameters2d.hpp>
 #include <godot_cpp/classes/physics_direct_space_state2d.hpp>
 #include <godot_cpp/classes/ref.hpp>
 #include <godot_cpp/classes/shape2d.hpp>
@@ -41,6 +42,14 @@ class Cast : public RefCounted
     Cast();
     ~Cast();
 
+
+    static
+    TypedArray<Dictionary> cast_point(
+        Node2D* body,
+        int mask,
+        TypedArray<RID> exclude,
+        bool collide_width_area
+    );
 
     static
     Ref<Cast> create_cast(

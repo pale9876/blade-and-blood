@@ -4,8 +4,8 @@ extends SoundButton
 
 
 # Import
-const VariableStatisticsProgress: Script = preload("uid://dvcrrp6wpmrtp")
-const StatAttrContainer: Script = preload("uid://5kps1ydik3il")
+#const VariableStatisticsProgress: Script = preload("uid://dvcrrp6wpmrtp")
+#const StatAttrContainer: Script = preload("uid://5kps1ydik3il")
 
 
 # Placeholder
