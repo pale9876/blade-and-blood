@@ -9,6 +9,12 @@ func _init() -> void:
 			_node.visible = false
 
 
+func clear() -> void:
+	for _node: Node in get_children():
+		if _node is Hitbox:
+			_node.clear()
+		elif _node is HitCaster:
+			_node.clear()
 
 
 func get_unit() -> PathedUnit:

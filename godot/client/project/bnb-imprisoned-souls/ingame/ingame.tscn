@@ -16,7 +16,7 @@ grow_vertical = 2
 
 [node name="IngameSubviewport" type="SubViewport" parent="SubViewportContainer" unique_id=1733976081]
 handle_input_locally = false
-size = Vector2i(640, 360)
+size = Vector2i(1280, 360)
 render_target_update_mode = 4
 
 [node name="World" parent="SubViewportContainer/IngameSubviewport" unique_id=1777925288 instance=ExtResource("2_xvj36")]

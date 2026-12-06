@@ -17,13 +17,6 @@ func _init() -> void:
 	set_physics_process(false)
 
 
-func _enter_tree() -> void:
-	get_state().updated.connect(
-		func(_delta: float) -> void:
-			update(_delta)
-	)
-
-
 # OVERRIDE:
 func enter() -> void:
 	pass

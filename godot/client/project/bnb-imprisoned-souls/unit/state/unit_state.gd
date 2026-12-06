@@ -2,21 +2,15 @@ extends DefaultUnitFormState
 class_name UnitState
 
 
-var _cooldown: bool = true
-
-
 func has_cooldown() -> bool:
-	return _cooldown
+	return !has_node(^"CooldownTimer")
 
 
 func create_cooldown(_duration: float) -> void:
-	_cooldown = false
-	
 	var _cooldown_timer := TSTimer.new()
 	_cooldown_timer.name = &"CooldownTimer"
 	_cooldown_timer.timeout.connect(
 		func() -> void:
-			_cooldown = true
 			_cooldown_timer.queue_free()
 	)
 	

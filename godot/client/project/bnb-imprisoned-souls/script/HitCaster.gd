@@ -19,6 +19,7 @@ func check_unit_is_in_group(unit: PathedUnit) -> bool:
 
 func clear() -> void:
 	_entered.clear()
+	visible = false
 
 
 func _init() -> void:

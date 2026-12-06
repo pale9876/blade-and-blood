@@ -407,7 +407,7 @@ metadata/_custom_type_script = "uid://im1wyvflgwp0"
 script = ExtResource("23_dx0e4")
 full_motion_duration_frame = 22
 propel_curve = SubResource("Curve_j5n4i")
-melt_point = 17
+melt_point = 14
 metadata/_custom_type_script = "uid://bwqiid8n3itmw"
 
 [node name="BladeComboTwo" type="Node" parent="LimboHSM/Attack" unique_id=2050239529]

@@ -37,7 +37,6 @@ DialogueManager="*uid://c3rodes2l3gxb"
 Global="*uid://o1g358yfihj8"
 GSignal="*uid://bjpdnvlv58vit"
 InputState="*uid://dv50hrkfe2ifw"
-Channel="*uid://qnolbh3cfav8"
 RumblePak="*uid://cf4u12dx32nt7"
 EventHorizon="*uid://bwlhcpcfc837b"
 SpawningPool="*uid://dj84j0yu4jr3v"
@@ -54,10 +53,11 @@ runtime/advanced/uses_dotnet=true
 
 [display]
 
-window/size/viewport_width=640
+window/size/viewport_width=1280
 window/size/viewport_height=360
+window/size/resizable=false
 window/size/window_width_override=1280
-window/size/window_height_override=720
+window/size/window_height_override=380
 window/subwindows/embed_subwindows=false
 window/stretch/mode="viewport"
 window/per_pixel_transparency/allowed=true

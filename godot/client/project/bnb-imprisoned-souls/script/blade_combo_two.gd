@@ -26,7 +26,8 @@ func update(_delta: float) -> void:
 
 	var unit_kicked: Dictionary = get_state().unit_kicked()
 	if unit_kicked["pressed"] and reached_melt_point(_delta):
-		change_substate(^"BladeComboTwo")
+		change_substate(^"DirtyShot")
+		return
 
 
 	if _duration == 0.:

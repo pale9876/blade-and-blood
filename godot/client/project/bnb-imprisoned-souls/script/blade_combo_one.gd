@@ -16,6 +16,7 @@ func exit() -> void:
 
 func update(_delta: float) -> void:
 	var _unit := get_unit()
+	var unit_attacked: Dictionary = get_state().unit_attacked()
 	
 	if _propel_duration > 0.:
 		var _offset: float = get_propel_offset()
@@ -23,10 +24,10 @@ func update(_delta: float) -> void:
 	
 	_duration -= _delta
 	_propel_duration -= _delta
-
-	var unit_attacked: Dictionary = get_state().unit_attacked()
+	
 	if unit_attacked["pressed"] and reached_melt_point(_delta):
 		change_substate(^"BladeComboTwo")
+		return
 
 	if _duration == 0.:
 		get_state().transit_to_idle()

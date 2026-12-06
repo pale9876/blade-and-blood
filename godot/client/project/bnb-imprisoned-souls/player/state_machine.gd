@@ -26,15 +26,29 @@ func get_states_from_category(category_path: NodePath) -> Array[LimboState]:
 	return result
 
 
+func has_blade_state() -> bool:
+	return get_active_state().name in [
+		&"Attack",
+		&"FrontAttack",
+		&"DownAttack",
+		&"JumpAttack",
+		&"Kick"
+	]
+
+
+func on_floor_state_enable(_state: UnitState) -> bool:
+	return get_unit().is_on_floor() and _state.has_cooldown()
+
+
 func _ready() -> void:
 	updated.connect(
 		func (_delta: float) -> void:
 			var _attacked := unit_attacked()
 			var _kicked := unit_kicked()
-			var attack_state := get_state(^"Attack")
+			var _attack_state := get_state(^"Attack")
 			
-			if _attacked["pressed"] and get_unit().is_on_floor() and attack_state.has_cooldown():
-				current_state().change_state(attack_state)
+			if _attacked["pressed"] and on_floor_state_enable(_attack_state):
+				current_state().change_state(_attack_state)
 				received_input()
 	)
 

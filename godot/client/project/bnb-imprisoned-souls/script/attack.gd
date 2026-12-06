@@ -6,8 +6,12 @@ extends UnitState
 
 func _exit() -> void:
 	super()
+	
+	var _unit := get_unit()
+	
 	create_cooldown(blade_module.쿨다운)
-	get_unit().motion.x = 0.
-
+	
+	_unit.motion.x = 0.
+	_unit.hitbox_component.clear()
 
 	

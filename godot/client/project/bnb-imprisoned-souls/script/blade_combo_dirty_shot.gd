@@ -6,8 +6,8 @@ func enter() -> void:
 	var dirtyshot_caster := _unit.hitbox_component.get_hitbox(^"DirtyShot") as HitCaster
 	
 	_unit.hitbox_component.change_visible(dirtyshot_caster)
-	get_anim().play("dirty-shot")
-	_duration = full_motion_duration_frame * 0.017
+	get_anim().play(&"dirty-shot")
+	_duration = full_motion_duration_frame * .017
 
 
 func exit() -> void:
