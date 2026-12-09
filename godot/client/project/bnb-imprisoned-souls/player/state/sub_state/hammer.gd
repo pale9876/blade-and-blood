@@ -1,5 +1,5 @@
 # hammer.gd
-extends LimboSubState
+extends UnitSubState
 
 
 func enter() -> void:

@@ -1,5 +1,6 @@
 @tool
 extends Control
+class_name GameGateDoor
 
 
 signal player_entered()
@@ -12,7 +13,7 @@ signal player_entered()
 func _ready() -> void:
 	enter_btn.button_up.connect(
 		func() -> void:
-			player_entered.emit()
+			Global.title_entered.emit()
 	)
 
 

@@ -15,9 +15,8 @@ const RadioButtonContainer: Script = preload("uid://dgxb13iyu7nlx")
 @onready var achievements: SoundButton = %Achievements
 @onready var class_settings_ui: ClassSettingsUI = %ClassSettingsUI
 @onready var option_page_container: TitleOptionPageContainer = %OptionPageContainer
-
-
-var undoredo: UndoRedo = UndoRedo.new()
+@onready var enter_game: SoundButton = %EnterGame
+@onready var before_game_start: PanelContainer = %BeforeGameStart
 
 
 func _ready() -> void:
@@ -43,9 +42,10 @@ func _ready() -> void:
 			player_achievements.show()
 	)
 	
-	get_start_btn().button_up.connect(
+	enter_game.button_up.connect(
 		func() -> void:
-			GSignal.start.emit()
+			before_game_start.visible = true
+			#Global.game_started.emit(null)
 	)
 	
 	get_map_editor_btn().button_up.connect(
@@ -74,10 +74,12 @@ func _ready() -> void:
 	get_main_ui().show()
 
 
+func _gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		pass
 
 
 # Get (UI)
-
 func get_chara_list() -> CharacterList:
 	return get_node(^"%CharacterList") as CharacterList
 
@@ -100,10 +102,6 @@ func get_chara_settings() -> Control:
 
 func get_class_list() -> ClassList:
 	return get_node(^"%ClassList") as ClassList
-
-
-func get_start_btn() -> Button:
-	return get_node(^"%Start") as Button
 
 
 func get_ingame_option_btn() -> Button:

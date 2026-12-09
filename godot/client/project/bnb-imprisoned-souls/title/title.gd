@@ -6,16 +6,17 @@ extends CanvasLayer
 
 
 @onready var title_ui: Control = %TitleUI
-@onready var gate_screen: Control = %GateScreen
+@onready var gate_screen: GameGateDoor = %GateScreen
 
 
 func _ready() -> void:
 	title_ui.visible = false
 	gate_screen.visible = true
 
-	gate_screen.player_entered.connect(
+	Global.title_entered.connect(
 		func () -> void:
-			Global.main_scene.transition(gate_screen, title_ui)
+			title_ui.visible = true
+			gate_screen.visible = false
 	)
 
 

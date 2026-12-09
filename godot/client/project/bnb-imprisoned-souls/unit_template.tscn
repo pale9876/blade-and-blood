@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://b44an1hsqtp23"]
+
+[ext_resource type="Script" uid="uid://dqd845y1secly" path="res://script/npc/pathed_unit.gd" id="1_te57x"]
+[ext_resource type="Script" uid="uid://by5eg6ku7g5si" path="res://script/visual_companion.gd" id="2_l6efc"]
+[ext_resource type="Script" uid="uid://c3ykemf4n3om1" path="res://script/resource/unit_information.gd" id="2_x1hl5"]
+[ext_resource type="Script" uid="uid://7wfcuimjfoeh" path="res://script/health_state.gd" id="3_2lquw"]
+[ext_resource type="Script" uid="uid://b20bjsh1nyplj" path="res://script/sprite_group.gd" id="3_58o27"]
+[ext_resource type="Script" uid="uid://bupj3hlvtt67s" path="res://unit/hurtbox.gd" id="4_05s86"]
+[ext_resource type="Script" uid="uid://dr8n2mbhooxjo" path="res://player/hitbox_component.gd" id="5_05s86"]
+[ext_resource type="Script" uid="uid://nmmtety5yvve" path="res://player/state_machine.gd" id="5_58o27"]
+[ext_resource type="Script" uid="uid://im1wyvflgwp0" path="res://unit/state/unit_state.gd" id="6_05s86"]
+
+[sub_resource type="Resource" id="Resource_634y6"]
+script = ExtResource("2_x1hl5")
+chara_class = 17
+metadata/_custom_type_script = "uid://c3ykemf4n3om1"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ch6w5"]
+size = Vector2(50.099854, 128)
+
+[node name="UnitTemplate" type="PathFollow2D" unique_id=412548278]
+progress = 1578.95
+rotates = false
+loop = false
+script = ExtResource("1_te57x")
+info = SubResource("Resource_634y6")
+margin = 27.0
+metadata/_custom_type_script = "uid://dqd845y1secly"
+
+[node name="HealthState" type="Node" parent="." unique_id=1344463715]
+script = ExtResource("3_2lquw")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=591853397]
+unique_name_in_owner = true
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_05s86")
+metadata/_custom_type_script = "uid://bupj3hlvtt67s"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1285921439]
+position = Vector2(0, -63)
+shape = SubResource("RectangleShape2D_ch6w5")
+debug_color = Color(0.8393547, 0.0011772781, 0.9259168, 0.41960785)
+
+[node name="VisualCompanion" type="Node2D" parent="." unique_id=213671159]
+script = ExtResource("2_l6efc")
+metadata/_custom_type_script = "uid://by5eg6ku7g5si"
+
+[node name="SpriteGroup" type="Node2D" parent="VisualCompanion" unique_id=59755728]
+unique_name_in_owner = true
+script = ExtResource("3_58o27")
+metadata/_custom_type_script = "uid://b20bjsh1nyplj"
+
+[node name="HitboxComponent" type="Node2D" parent="VisualCompanion" unique_id=808237592]
+unique_name_in_owner = true
+script = ExtResource("5_05s86")
+metadata/_custom_type_script = "uid://dr8n2mbhooxjo"
+
+[node name="CrewAnimationPlayer" type="CrewAnimationPlayer" parent="." unique_id=1074876368]
+
+[node name="StateMachine" type="LimboHSM" parent="." unique_id=941444008]
+script = ExtResource("5_58o27")
+metadata/_custom_type_script = "uid://nmmtety5yvve"
+
+[node name="Idle" type="LimboState" parent="StateMachine" unique_id=1719884680]
+script = ExtResource("6_05s86")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Control" type="Control" parent="." unique_id=376250616]
+z_index = 1
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = -75.0
+offset_right = 20.0
+offset_bottom = -35.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1657594047]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_right = 48.0
+offset_bottom = 50.0
+grow_horizontal = 2
+
+[node name="NameLabel" type="Label" parent="Control/VBoxContainer" unique_id=574441189]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Unknowned"
+horizontal_alignment = 1
+
+[node name="StateLabel" type="Label" parent="Control/VBoxContainer" unique_id=589742183]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Idle"
+horizontal_alignment = 1
+
+[node name="SubStateLabel" type="Label" parent="Control/VBoxContainer" unique_id=1890142739]
+unique_name_in_owner = true
+layout_mode = 2
+text = "{SubState}"
+horizontal_alignment = 1
+
+[node name="PropelFrameProgress" type="ProgressBar" parent="Control/VBoxContainer" unique_id=1851288031]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.001

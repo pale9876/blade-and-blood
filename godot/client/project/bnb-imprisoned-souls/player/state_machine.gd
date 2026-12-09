@@ -4,6 +4,7 @@ class_name StateMachine
 
 
 signal active_substate_changed(_substate: String)
+signal propel_dur_updated(_val: float)
 
 
 # CONST EV
@@ -40,42 +41,60 @@ func on_floor_state_enable(_state: UnitState) -> bool:
 	return get_unit().is_on_floor() and _state.has_cooldown()
 
 
+func get_anim() -> CrewAnimationPlayer:
+	return get_unit().animation_player
+
+
+func unit_is_battle_enable() -> bool:
+	var _unit := get_unit()
+	return _unit.info.chara_class in [
+				UnitInformation.CharacterClass.OFFICER,
+				UnitInformation.CharacterClass.CIVILIAN,
+				UnitInformation.CharacterClass.SUBJECT,
+			]
+
+
 func _ready() -> void:
 	updated.connect(
 		func (_delta: float) -> void:
-			var _attacked := unit_attacked()
-			var _kicked := unit_kicked()
-			var _attack_state := get_state(^"Attack")
+			var _unit := get_unit()
 			
-			if _attacked["pressed"] and on_floor_state_enable(_attack_state):
-				current_state().change_state(_attack_state)
-				received_input()
+			if unit_is_battle_enable():
+				return
+			
+			var _attacked: Dictionary = unit_attacked()
+			var _attack_state := get_state(^"Attack")
+			var _kick_state := get_state(^"Kick")
+			
+			var _axis := get_unit().input_strength
+			var atk_pressed := _attacked["attack"] as bool
+			var kick_pressed := _attacked["kick"] as bool
+			
+			if _axis.x == 0:
+				if atk_pressed:
+					if on_floor_state_enable(_attack_state) and get_active_state().name in [&"Move", &"Idle"]:
+						current_state().change_state(_attack_state)
+						received_input()
+				if kick_pressed:
+					if on_floor_state_enable(_attack_state) and get_active_state().name in [&"Move", &"Idle"]:
+						current_state().change_state(_kick_state)
+						received_input()
 	)
+
 
 func received_input() -> void:
 	var _unit := get_unit()
 	_unit.clear_input()
 
+
 func unit_attacked() -> Dictionary:
 	var _unit := get_unit()
 	var _result: Dictionary = {}
-	var _input_strength := _unit.input_strength
-	var _pressed := _unit.attack
+	var attack_pressed := _unit.attack
+	var kick_pressed := _unit.kick
 	
-	_result["input_strength"] = _input_strength
-	_result["pressed"] = _pressed
-	
-	return _result
-
-
-func unit_kicked() -> Dictionary:
-	var _unit := get_unit()
-	var _result: Dictionary = {}
-	var _input_strength := _unit.input_strength
-	var _pressed := _unit.kick
-	
-	_result["input_strength"] = _input_strength
-	_result["pressed"] = _pressed
+	_result["attack"] = attack_pressed
+	_result["kick"] = kick_pressed
 	
 	return _result
 
@@ -86,20 +105,6 @@ func has_state(node_path: String) -> bool:
 
 func current_state() -> UnitState:
 	return get_active_state() as UnitState
-
-
-func get_active_states() -> Array[PlayerActive]:
-	var result: Array[PlayerActive] = []
-	var category: LimboState = get_node(^"#ActState")
-	var start_idx: int = category.get_index() + 1
-	var last_idx: int = get_children().size()
-	
-	result.resize(last_idx - start_idx)
-	
-	for i: int in range(last_idx - start_idx):
-		result[i] = get_child(start_idx + i) as PlayerActive
-
-	return result
 
 
 func get_unit() -> PathedUnit:
@@ -118,8 +123,8 @@ func get_body_velocity() -> Vector2:
 	return get_unit().velocity
 
 
-func get_state(state_name: NodePath) -> UnitState:
-	return get_node(state_name) as UnitState
+func get_state(path: NodePath) -> UnitState:
+	return get_node_or_null(path) as UnitState
 
 
 func revert() -> bool:

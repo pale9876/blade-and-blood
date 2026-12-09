@@ -5,7 +5,8 @@ class_name Hurtbox
 
 
 enum Econ {
-	IDLE,
+	INVINCIBLE = -1,
+	IDLE = 0,
 	EXPOSED,
 	HURT,
 	COUNTER,

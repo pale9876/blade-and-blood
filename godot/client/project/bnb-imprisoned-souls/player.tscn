@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dvx1pjkqn510f" path="res://script/player.gd" id="1_dw050"]
 [ext_resource type="Script" uid="uid://c3ykemf4n3om1" path="res://script/resource/unit_information.gd" id="2_b26j0"]
+[ext_resource type="Script" uid="uid://7wfcuimjfoeh" path="res://script/health_state.gd" id="3_efrwb"]
 [ext_resource type="Script" uid="uid://by5eg6ku7g5si" path="res://script/visual_companion.gd" id="3_j5n4i"]
 [ext_resource type="Script" uid="uid://b20bjsh1nyplj" path="res://script/sprite_group.gd" id="3_n7ghd"]
 [ext_resource type="Script" uid="uid://dghhexdudu0xy" path="res://component/direction_sprite_moduler.gd" id="4_nvl01"]
@@ -23,8 +24,8 @@
 [ext_resource type="Script" uid="uid://cbyqkkocs8bxo" path="res://script/sudden_drop.gd" id="12_ivps1"]
 [ext_resource type="Script" uid="uid://y1su2l3secu2" path="res://script/HitCaster.gd" id="13_7hik5"]
 [ext_resource type="Script" uid="uid://c1gknkvjmo25k" path="res://script/land.gd" id="14_606se"]
+[ext_resource type="Script" uid="uid://cogjd56vews45" path="res://player/interact_area.gd" id="15_634y6"]
 [ext_resource type="Script" uid="uid://crbctkdtf2jqy" path="res://script/resource/unit_motion_information.gd" id="20_5tmop"]
-[ext_resource type="Script" uid="uid://0kxmhttvge4l" path="res://player/sub_state.gd" id="20_pbfsw"]
 [ext_resource type="Script" uid="uid://pic2hw6xkgbf" path="res://script/attack.gd" id="23_2wuci"]
 [ext_resource type="Script" uid="uid://br0rrfvlg0dye" path="res://script/blade_combo_one.gd" id="23_dx0e4"]
 [ext_resource type="Script" uid="uid://bikptipa3pwm6" path="res://script/resource/blade_module_info.gd" id="24_iruf7"]
@@ -34,28 +35,32 @@
 [sub_resource type="Resource" id="Resource_egca8"]
 script = ExtResource("2_b26j0")
 speed_point = 12
+hp = 75
 mosaiced = true
 metadata/_custom_type_script = "uid://c3ykemf4n3om1"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iruf7"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efrwb"]
 size = Vector2(38, 123)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5tmop"]
-size = Vector2(76, 93)
+size = Vector2(76, 52)
 
 [sub_resource type="Resource" id="Resource_q13i1"]
 script = ExtResource("10_pylmc")
 metadata/_custom_type_script = "uid://ddx7b05flbdmm"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pbfsw"]
-size = Vector2(88, 93)
+size = Vector2(113, 74.5)
 
 [sub_resource type="Resource" id="Resource_pylmc"]
 script = ExtResource("10_pylmc")
 metadata/_custom_type_script = "uid://ddx7b05flbdmm"
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_wqsic"]
-radius = 187.04277
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hiqhm"]
+size = Vector2(208, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_634y6"]
+size = Vector2(90, 108)
 
 [sub_resource type="Animation" id="Animation_5tmop"]
 resource_name = "Idle"
@@ -165,7 +170,7 @@ tracks/0/path = NodePath("VisualCompanion/HitboxComponent/Blading/One:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.16666667, 0.21666667),
+"times": PackedFloat32Array(0, 0.083333336, 0.11666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -177,10 +182,10 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.05),
+"times": PackedFloat32Array(0.033333335),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [5],
+"args": [10],
 "method": &"emit_propel"
 }]
 }
@@ -196,7 +201,7 @@ tracks/0/path = NodePath("VisualCompanion/HitboxComponent/Blading/Two:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.10000001, 0.15),
+"times": PackedFloat32Array(0.083333336, 0.13333334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -208,10 +213,10 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.06666667),
+"times": PackedFloat32Array(0.033333335),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [5],
+"args": [10],
 "method": &"emit_propel"
 }]
 }
@@ -243,7 +248,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [6],
+"args": [10],
 "method": &"emit_propel"
 }]
 }
@@ -258,10 +263,15 @@ _data = {
 &"dirty-shot": SubResource("Animation_iruf7")
 }
 
+[sub_resource type="Curve" id="Curve_hiqhm"]
+_data = [Vector2(0, 0.1428572), 0.0, 2.210338, 0, 0, Vector2(0.92258066, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [sub_resource type="Resource" id="Resource_2wuci"]
 script = ExtResource("24_iruf7")
 name = &"BladeCombo"
-"쿨다운" = 1.25
+"캔슬가능" = true
+"쿨다운" = 0.625
 metadata/_custom_type_script = "uid://bikptipa3pwm6"
 
 [sub_resource type="Resource" id="Resource_pbfsw"]
@@ -269,23 +279,38 @@ script = ExtResource("20_5tmop")
 metadata/_custom_type_script = "uid://crbctkdtf2jqy"
 
 [sub_resource type="Curve" id="Curve_j5n4i"]
-_data = [Vector2(0, 0), 0.0, 3.568254, 0, 0, Vector2(0.6868327, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 3.2239988, 0, 0, Vector2(0.86451614, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Curve" id="Curve_634y6"]
-_data = [Vector2(0, 0), 0.0, 4.3792205, 0, 0, Vector2(0.6868327, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 3.5647938, 0, 0, Vector2(0.9064516, 1), 0.0, 0.0, 0, 0]
 point_count = 2
+
+[sub_resource type="Resource" id="Resource_634y6"]
+script = ExtResource("24_iruf7")
+name = &"DirtyShot"
+"쿨다운" = 0.85
+metadata/_custom_type_script = "uid://bikptipa3pwm6"
+
+[sub_resource type="Resource" id="Resource_dc41j"]
+script = ExtResource("20_5tmop")
+metadata/_custom_type_script = "uid://crbctkdtf2jqy"
 
 [sub_resource type="Curve" id="Curve_efrwb"]
 _data = [Vector2(0, 0), 0.0, 4.0142856, 0, 0, Vector2(0.75088966, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="Player" type="PathFollow2D" unique_id=932476401]
-progress = 248.45
+rotates = false
 loop = false
 script = ExtResource("1_dw050")
 info = SubResource("Resource_egca8")
+margin = 23.0
 metadata/_custom_type_script = "uid://dqd845y1secly"
+
+[node name="HealthState" type="Node" parent="." unique_id=849083586]
+script = ExtResource("3_efrwb")
+metadata/_custom_type_script = "uid://7wfcuimjfoeh"
 
 [node name="VisualCompanion" type="Node2D" parent="." unique_id=1271164033]
 script = ExtResource("3_j5n4i")
@@ -307,6 +332,7 @@ script = ExtResource("4_nvl01")
 metadata/_custom_type_script = "uid://dghhexdudu0xy"
 
 [node name="Hurtbox" type="Area2D" parent="VisualCompanion" unique_id=640292813]
+unique_name_in_owner = true
 collision_layer = 2
 collision_mask = 2
 monitoring = false
@@ -314,7 +340,7 @@ script = ExtResource("7_7hik5")
 
 [node name="DynamicUnitCollision" type="CollisionShape2D" parent="VisualCompanion/Hurtbox" unique_id=566378510]
 position = Vector2(0, -61.5)
-shape = SubResource("RectangleShape2D_iruf7")
+shape = SubResource("RectangleShape2D_efrwb")
 debug_color = Color(0.92879486, 0.20479572, 0.44097313, 0.41960785)
 script = ExtResource("6_urp6f")
 height = 123
@@ -326,6 +352,7 @@ script = ExtResource("7_q13i1")
 metadata/_custom_type_script = "uid://dr8n2mbhooxjo"
 
 [node name="Blading" type="Area2D" parent="VisualCompanion/HitboxComponent" unique_id=1621246573]
+visible = false
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -333,7 +360,7 @@ script = ExtResource("8_pylmc")
 metadata/_custom_type_script = "uid://0dw4edo0eshv"
 
 [node name="One" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/Blading" unique_id=576782924]
-position = Vector2(39, -61.5)
+position = Vector2(39, -63)
 shape = SubResource("RectangleShape2D_5tmop")
 disabled = true
 debug_color = Color(0.80099255, 0.27968404, 0.7855666, 0.41960785)
@@ -342,7 +369,7 @@ blade_stat = SubResource("Resource_q13i1")
 metadata/_custom_type_script = "uid://d2ox33o3w3u0r"
 
 [node name="Two" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/Blading" unique_id=655182439]
-position = Vector2(44, -61)
+position = Vector2(56.5, -70.25)
 shape = SubResource("RectangleShape2D_pbfsw")
 disabled = true
 debug_color = Color(0.7892583, 0.2631967, 0.84362614, 0.41960785)
@@ -354,96 +381,110 @@ metadata/_custom_type_script = "uid://d2ox33o3w3u0r"
 script = ExtResource("13_7hik5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/DirtyShot" unique_id=853432834]
-shape = SubResource("CircleShape2D_wqsic")
+position = Vector2(117, -82)
+shape = SubResource("RectangleShape2D_hiqhm")
 debug_color = Color(0.5568628, 0.54509807, 0.3764706, 0.09411765)
+
+[node name="Interact" type="Area2D" parent="VisualCompanion" unique_id=2059596353]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("15_634y6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualCompanion/Interact" unique_id=127648845]
+position = Vector2(45, -63)
+shape = SubResource("RectangleShape2D_634y6")
+debug_color = Color(0.7176471, 0.47843137, 0.10980392, 0.14509805)
 
 [node name="CrewAnimationPlayer" type="CrewAnimationPlayer" parent="." unique_id=2129853122]
 libraries/ = SubResource("AnimationLibrary_7ahtn")
 
-[node name="LimboHSM" type="LimboHSM" parent="." unique_id=1681972951]
+[node name="StateMachine" type="LimboHSM" parent="." unique_id=1681972951]
 update_mode = 0
 script = ExtResource("7_bwjto")
 metadata/_custom_type_script = "uid://nmmtety5yvve"
 
-[node name="Idle" type="LimboState" parent="LimboHSM" unique_id=1265420236]
+[node name="Idle" type="LimboState" parent="StateMachine" unique_id=1265420236]
 script = ExtResource("8_b26j0")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="Move" type="LimboState" parent="LimboHSM" unique_id=2077118125]
+[node name="Move" type="LimboState" parent="StateMachine" unique_id=2077118125]
 script = ExtResource("9_n7ghd")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="Jump" type="LimboState" parent="LimboHSM" unique_id=1363498806]
+[node name="Jump" type="LimboState" parent="StateMachine" unique_id=1363498806]
 script = ExtResource("10_n7ghd")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="DoubleJump" type="LimboState" parent="LimboHSM" unique_id=1997470071]
+[node name="DoubleJump" type="LimboState" parent="StateMachine" unique_id=1997470071]
 script = ExtResource("11_606se")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="Dash" type="LimboState" parent="LimboHSM" unique_id=1085087611]
+[node name="Dash" type="LimboState" parent="StateMachine" unique_id=1085087611]
 script = ExtResource("12_bwjto")
+curve = SubResource("Curve_hiqhm")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="Break" type="LimboState" parent="LimboHSM" unique_id=849529854]
+[node name="Break" type="LimboState" parent="StateMachine" unique_id=849529854]
 script = ExtResource("8_606se")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="SuddenDrop" type="LimboState" parent="LimboHSM" unique_id=1260299054]
+[node name="SuddenDrop" type="LimboState" parent="StateMachine" unique_id=1260299054]
 script = ExtResource("12_ivps1")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="Land" type="LimboState" parent="LimboHSM" unique_id=2037034777]
+[node name="Land" type="LimboState" parent="StateMachine" unique_id=2037034777]
 script = ExtResource("14_606se")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="Attack" type="LimboState" parent="LimboHSM" unique_id=1368830875]
+[node name="Attack" type="LimboState" parent="StateMachine" unique_id=1368830875]
 script = ExtResource("23_2wuci")
 blade_module = SubResource("Resource_2wuci")
+state_type = 1
 motion_info = SubResource("Resource_pbfsw")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="BladeComboOne" type="Node" parent="LimboHSM/Attack" unique_id=883671076]
+[node name="BladeComboOne" type="Node" parent="StateMachine/Attack" unique_id=883671076]
 script = ExtResource("23_dx0e4")
 full_motion_duration_frame = 22
+propel_force = 95.0
 propel_curve = SubResource("Curve_j5n4i")
 melt_point = 14
 metadata/_custom_type_script = "uid://bwqiid8n3itmw"
 
-[node name="BladeComboTwo" type="Node" parent="LimboHSM/Attack" unique_id=2050239529]
+[node name="BladeComboTwo" type="Node" parent="StateMachine/Attack" unique_id=2050239529]
 script = ExtResource("24_jm5j8")
 full_motion_duration_frame = 22
+propel_force = 125.0
 propel_curve = SubResource("Curve_634y6")
 melt_point = 17
 metadata/_custom_type_script = "uid://bwqiid8n3itmw"
 
-[node name="DirtyShot" type="Node" parent="LimboHSM/Attack" unique_id=474184088]
+[node name="FrontAttack" type="LimboState" parent="StateMachine" unique_id=2049979803]
+script = ExtResource("8_606se")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="DownAttack" type="LimboState" parent="StateMachine" unique_id=575664929]
+script = ExtResource("8_606se")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="JumpAttack" type="LimboState" parent="StateMachine" unique_id=922541758]
+script = ExtResource("8_606se")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Kick" type="LimboState" parent="StateMachine" unique_id=2140509511]
+script = ExtResource("23_2wuci")
+blade_module = SubResource("Resource_634y6")
+motion_info = SubResource("Resource_dc41j")
+metadata/_custom_type_script = "uid://pic2hw6xkgbf"
+
+[node name="DirtyShot" type="Node" parent="StateMachine/Kick" unique_id=474184088]
 script = ExtResource("26_qtqh7")
 full_motion_duration_frame = 22
-propel_force = -95.0
+propel_force = -175.0
 propel_curve = SubResource("Curve_efrwb")
 melt_point = 22
 metadata/_custom_type_script = "uid://bwqiid8n3itmw"
-
-[node name="FrontAttack" type="LimboState" parent="LimboHSM" unique_id=2049979803]
-script = ExtResource("8_606se")
-metadata/_custom_type_script = "uid://im1wyvflgwp0"
-
-[node name="DownAttack" type="LimboState" parent="LimboHSM" unique_id=575664929]
-script = ExtResource("8_606se")
-metadata/_custom_type_script = "uid://im1wyvflgwp0"
-
-[node name="JumpAttack" type="LimboState" parent="LimboHSM" unique_id=922541758]
-script = ExtResource("8_606se")
-metadata/_custom_type_script = "uid://im1wyvflgwp0"
-
-[node name="Kick" type="LimboState" parent="LimboHSM" unique_id=1848719093]
-script = ExtResource("8_606se")
-metadata/_custom_type_script = "uid://im1wyvflgwp0"
-
-[node name="DirtyShot" type="Node" parent="LimboHSM/Kick" unique_id=1771384878]
-script = ExtResource("20_pbfsw")
-metadata/_custom_type_script = "uid://0kxmhttvge4l"
 
 [node name="Control" type="Control" parent="." unique_id=699290815]
 z_index = 1
@@ -469,14 +510,15 @@ grow_horizontal = 2
 
 [node name="NameLabel" type="Label" parent="Control/VBoxContainer" unique_id=372137955]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
-text = "{Unit Name}"
+text = "Unknowned"
 horizontal_alignment = 1
 
 [node name="StateLabel" type="Label" parent="Control/VBoxContainer" unique_id=893883812]
 unique_name_in_owner = true
 layout_mode = 2
-text = "{State Name}"
+text = "Idle"
 horizontal_alignment = 1
 
 [node name="SubStateLabel" type="Label" parent="Control/VBoxContainer" unique_id=373409634]
@@ -484,3 +526,12 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "{SubState}"
 horizontal_alignment = 1
+
+[node name="PropelFrameProgress" type="ProgressBar" parent="Control/VBoxContainer" unique_id=815937589]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1855137386]
+current = true

@@ -1,4 +1,5 @@
 extends UnitState
+class_name BladeModulableState
 
 
 @export var blade_module: BladeModuleInfo

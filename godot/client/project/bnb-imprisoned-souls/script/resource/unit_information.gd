@@ -64,9 +64,10 @@ enum Gender {
 	FEMALE,
 }
 
+
 @export_group("초기 스탯")
 @export var speed_point: int = 5
-@export var hp: int = 75
+@export var hp: int = 125
 
 
 @export_group("캐릭터 정보")

@@ -2,6 +2,9 @@ extends UnitSubState
 class_name BladeModuleSubState
 
 
+
+
+
 @export var full_motion_duration_frame: int = 15
 @export var propel_force: float = 75.
 @export var propel_curve: Curve = Curve.new()
@@ -13,6 +16,7 @@ var _propel_init: float = 0.
 var _propel_duration: float = 0.:
 	set(val):
 		_propel_duration = maxf(val, 0.)
+		var _value := _propel_duration / _propel_init
 
 var _duration: float:
 	set(_val):
@@ -28,6 +32,14 @@ func clear() -> void:
 	_destination = 0.
 	_propel_init = 0.
 	_propel_duration = 0.
+
+
+func propel_state_updated() -> void:
+	if _propel_duration != 0.:
+		var _propel_offset := _propel_duration / _propel_init
+		get_state_machine().propel_dur_updated.emit(_propel_offset)
+	else:
+		get_state_machine().propel_dur_updated.emit(0.)
 
 
 func _init() -> void:
@@ -63,8 +75,14 @@ func get_propel_offset() -> float:
 	return propel_curve.sample_baked(1. - (_propel_duration / _propel_init))
 
 
-func reached_melt_point(delta: float) -> bool:
-	return _duration <= (full_motion_duration_frame * delta) - (melt_point * delta)
+func reached_melt_point(_delta: float) -> bool:
+	return _duration <= (full_motion_duration_frame * _delta) - (melt_point * _delta)
+
+
+func set_axis_smoothed(final: float, delta: float) -> void:
+	var _state := get_state()
+	_state.set_axis_smoothed(final, delta)
+
 
 
 	

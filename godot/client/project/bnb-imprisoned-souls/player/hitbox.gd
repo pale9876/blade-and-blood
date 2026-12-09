@@ -5,6 +5,8 @@ extends Area2D
 class_name Hitbox
 
 
+@export var filter_group: Array[String]
+
 
 func _init() -> void:
 	monitorable = false
@@ -14,37 +16,36 @@ func _init() -> void:
 	set_collision_mask_value(1, false)
 	
 	set_collision_mask_value(2, true)
+	
+	if !Engine.is_editor_hint():
+		visible = false
 
 
 func _enter_tree() -> void:
-	if is_editing(): return
+	if Engine.is_editor_hint():
+		return
 	
 	area_shape_entered.connect(_entered)
+	area_shape_exited.connect(_exited)
 	
 	var _unit := get_unit()
-	_unit.state.face_changed.connect(_on_face_changed)
+	_unit.face_changed.connect(_on_face_changed)
 
 
-func _on_face_changed() -> void:
-	var _unit := get_unit()
-	scale.x = _unit.get_face()
-
-
-func _exit_tree() -> void:
-	if Engine.is_editor_hint(): return
-	
-	area_shape_entered.disconnect(_entered)
-	area_shape_exited.disconnect(_exited)
+func _on_face_changed(_dir: int) -> void:
+	scale.x = float(_dir)
 
 
 func _entered(_rid: RID, area: Area2D, _area_idx: int, _local_idx: int) -> void:
 	if area is Hurtbox:
-		if area.get_owner() == get_component().get_owner(): return
+		if area.get_owner() == get_component().get_owner():
+			return
 
 
 func _exited(_rid: RID, area: Area2D, _area_idx: int, _local_idx: int) -> void:
 	if area is Hurtbox:
 		pass
+
 
 
 
@@ -59,10 +60,15 @@ func clear() -> void:
 	for node: Node in get_children():
 		if node is HitboxShape:
 			node.clear()
-	hide()
 
 
-func set_dynamic(node_path: NodePath, offset: Vector2, height: float, range: float, ratio: float) -> void:
+func set_dynamic(
+	node_path: NodePath,
+	offset: Vector2,
+	height: float,
+	range: float,
+	ratio: float
+) -> void:
 	var hit_polygon: HitPolygon = get_hitshape(node_path) as HitPolygon
 	hit_polygon.offset = offset
 	hit_polygon.height = height
@@ -75,8 +81,8 @@ func set_radius(node_path: NodePath, rad: float) -> void:
 	(hit_shape.shape as CircleShape2D).set_radius(rad)
 
 
-func is_hit(node_path: NodePath) -> bool:
-	return !(get_node(node_path) as HitboxShape).result.is_empty()
+func is_hit(node_path: NodePath, _node: Node) -> bool:
+	return !(get_node(node_path) as HitboxShape).is_hit(_node)
 
 
 func get_hitshape(node_path: NodePath) -> HitboxShape:
@@ -84,12 +90,15 @@ func get_hitshape(node_path: NodePath) -> HitboxShape:
 
 
 func get_unit() -> PathedUnit:
-	return (get_component().get_parent() as PathedUnit)
+	return (get_component().get_companion().get_parent() as PathedUnit)
 
 
 func get_component() -> HitboxComponent:
 	return get_parent() as HitboxComponent
 
 
-func is_editing() -> bool:
-	return ProjectSettings.get("global/EDITOR_MODE") as bool or Engine.is_editor_hint()
+func get_parent_hurtbox_rid() -> RID:
+	return get_unit().hurtbox.get_rid()
+
+
+	

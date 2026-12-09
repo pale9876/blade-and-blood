@@ -1,22 +1,16 @@
 # ingame.gd
 extends CanvasLayer
-
-
-# Import
-const MapKeikai: Script = preload("uid://o348jlsiq2tc")
-const World: Script = preload("uid://dpn1opeegcme2")
+class_name Ingame
 
 
 # Enum
 enum Calamity { # 재앙, 인게임 내에 고정 및 분위
-	DAILY, # 일상 ( 미구현 )
+	DAILY, # 일상 
 	# 내부 NPC 비중이 높음
 	# 외부 NPC 없음.
 	# 적 유닛이 없음.
 	
 	TRAINING, # 연습 (튜토리얼)
-	# 
-	
 	
 	
 	POSSESSION, # 집단적인 빙의
@@ -115,9 +109,12 @@ const MINDULLE := Leviathan.MINDULLE
 signal game_over (by_event: String) #
 
 
-
 var calamity: Calamity = Calamity.DAILY
 var leviathan: Leviathan = Leviathan.NONE
+
+
+@onready var minimap_ui: MinimapUI = %MinimapUI
+@onready var hud: CanvasLayer = %HUD
 
 
 func set_lev(_lev: Leviathan) -> void:
@@ -148,10 +145,28 @@ func set_lev(_lev: Leviathan) -> void:
 
 
 func _init() -> void:
+	visible = false
+	
 	process_mode = Node.PROCESS_MODE_INHERIT
 	follow_viewport_enabled = true
 	
 	calamity = Calamity.values().pick_random()
+
+
+func _ready() -> void:
+	visibility_changed.connect(
+		func() -> void:
+			minimap_ui.visible = visible
+			hud.visible = visible
+	)
+
+
+func get_hud() -> CanvasLayer:
+	return 
+
+
+func get_minimap() -> MinimapUI:
+	return get_node(^"%MinimapUI") as MinimapUI
 
 
 func puppeteer_dead() -> void:

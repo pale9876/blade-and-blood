@@ -16,37 +16,35 @@ const DialogUI: Script = preload("uid://borjea45xky04")
 #const START_MAP: PackedScene = preload("uid://ccd41t1qrjttn")
 
 @onready var ingame: Ingame = %Ingame
-@onready var hud: Hud = %HUD
 @onready var title: Title = %Title
-@onready var anim: AnimationPlayer = $AnimationPlayer
+#@onready var anim: AnimationPlayer = $AnimationPlayer
 
 
-var is_in_game: bool = false
 var _tresv: TReservation
+
 
 func _ready() -> void:
 	ingame.process_mode = Node.PROCESS_MODE_DISABLED
 	
 	ingame.hide()
-	hud.hide()
+	#hud.hide()
 	
-	anim.play("turn_on")
-
-	GSignal.start.connect(on_start)
-	Global.main_scene = self
+	Global.game_started.connect(on_start)
 	
 	title.show()
 
 
-func on_start() -> void:
-	ingame.show()
-	hud.show()
-	
+func on_start(_game_info: Dictionary) -> void:
 	title.hide()
+	
+	ingame.show()
 
 	ingame.process_mode = Node.PROCESS_MODE_INHERIT
-
-	is_in_game = true
+	
+	var _scene := _game_info["map"]["scene"] as PackedScene
+	var _map := _scene.instantiate() as Map
+	
+	ingame.get_world().push_map(_map, Vector2i())
 
 
 func transition(from: Control, to: Control) -> void:
@@ -54,7 +52,6 @@ func transition(from: Control, to: Control) -> void:
 		return
 	
 	_tresv = TReservation.new(from, to)
-	anim.play("transition")
 	
 	await blink
 	
@@ -71,16 +68,6 @@ func get_world() -> World:
 	return ingame.get_world()
 
 
-func _option_close() -> void:
-	if !is_in_game:
-		title.show()
-
-
-func _option_open() -> void:
-	if !is_in_game:
-		title.hide()
-
-
 func get_background() -> CanvasLayer:
 	return get_node(^"%Background")
 
@@ -93,9 +80,6 @@ func get_filter_layer() -> CanvasLayer:
 	return get_node(^"FilterLayer")
 
 
-func get_dialog_ui() -> DialogUI:
-	return hud.dialog_ui
-
 
 func get_anim() -> AnimationPlayer:
 	return get_node(^"AnimationPlayer")
@@ -104,7 +88,7 @@ func get_anim() -> AnimationPlayer:
 class TReservation:
 	var from: Control
 	var to: Control
-	
+
 	func _init(_from: Control, _to: Control) -> void:
 		from = _from
 		to = _to

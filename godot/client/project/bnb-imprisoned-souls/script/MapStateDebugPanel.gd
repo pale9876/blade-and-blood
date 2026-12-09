@@ -1,4 +1,5 @@
 extends MenuButton
+class_name MapStateDebugPanel
 
 
 @export var target_map: Map

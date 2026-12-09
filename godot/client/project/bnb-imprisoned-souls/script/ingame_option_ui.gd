@@ -5,6 +5,10 @@ extends Control
 @onready var close_btn: Button = $PanelContainer/MarginContainer/VBoxContainer/HFlowContainer/Close
 
 
+func _init() -> void:
+	visible = false
+
+
 func _ready() -> void:
 	close_btn.button_up.connect(
 		func () -> void:

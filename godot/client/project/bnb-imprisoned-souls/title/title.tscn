@@ -54,8 +54,8 @@ script = ExtResource("1_y7k74")
 unique_name_in_owner = true
 visible = false
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=597338014]
-libraries/ = SubResource("AnimationLibrary_3jafg")
-
 [node name="GateScreen" parent="." unique_id=1138408628 instance=ExtResource("3_nx56k")]
 unique_name_in_owner = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=597338014]
+libraries/ = SubResource("AnimationLibrary_3jafg")
