@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://ksgt68ldy02q" path="res://hud/player_ui.tscn" id="5_nnooo"]
 [ext_resource type="PackedScene" uid="uid://cepgohj2xwh2r" path="res://hud/dialog_ui.tscn" id="6_27vxy"]
 [ext_resource type="Script" uid="uid://borjea45xky04" path="res://hud/dialog_ui.gd" id="7_l18r5"]
+[ext_resource type="Script" uid="uid://cvnrhyyingfa3" path="res://script/debug_camera.gd" id="8_27vxy"]
+[ext_resource type="PackedScene" uid="uid://brbuwa5630j8s" path="res://ingame/map/map_debug_panel.tscn" id="8_nnooo"]
 
 [node name="Ingame" type="CanvasLayer" unique_id=906912944]
 follow_viewport_enabled = true
@@ -15,6 +17,11 @@ script = ExtResource("1_wnhdf")
 [node name="World" type="Node2D" parent="." unique_id=1777925288]
 unique_name_in_owner = true
 script = ExtResource("2_xvj36")
+
+[node name="DebugCamera" type="Camera2D" parent="World" unique_id=1171815944]
+unique_name_in_owner = true
+script = ExtResource("8_27vxy")
+metadata/_custom_type_script = "uid://cvnrhyyingfa3"
 
 [node name="MinimapUI" type="CanvasLayer" parent="." unique_id=2080206473]
 unique_name_in_owner = true
@@ -60,3 +67,5 @@ unique_name_in_owner = true
 [node name="DialogUI" parent="HUD" unique_id=524892930 instance=ExtResource("6_27vxy")]
 unique_name_in_owner = true
 script = ExtResource("7_l18r5")
+
+[node name="MapDebugPanel" parent="." unique_id=1772687551 instance=ExtResource("8_nnooo")]

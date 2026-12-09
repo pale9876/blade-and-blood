@@ -38,8 +38,13 @@ func _on_face_changed(_dir: int) -> void:
 
 func _entered(_rid: RID, area: Area2D, _area_idx: int, _local_idx: int) -> void:
 	if area is Hurtbox:
-		if area.get_owner() == get_component().get_owner():
-			return
+		var d_unit_collision := area.get_child(_area_idx) as DynamicUnitCollision
+		var to_point := d_unit_collision.global_position
+		var _check: bool = check_collide(to_point, area)
+		
+		if _check:
+			var _target: PathedUnit = area.get_unit()
+			print("Hit")
 
 
 func _exited(_rid: RID, area: Area2D, _area_idx: int, _local_idx: int) -> void:
@@ -47,13 +52,18 @@ func _exited(_rid: RID, area: Area2D, _area_idx: int, _local_idx: int) -> void:
 		pass
 
 
-
-
-func check_collide(to: Node2D) -> bool:
-	var _unit := get_unit()
+func check_collide(at: Vector2, _cmp: Node2D) -> bool:
+	var ray_cast: Dictionary = Cast.cast_ray(
+		self, at,
+		collision_mask,
+		[get_unit().hurtbox.get_rid()],
+		true
+	)
 	
-	return true
-
+	if ray_cast.is_empty():
+		return false
+	
+	return ray_cast["collider"] == _cmp
 
 
 func clear() -> void:

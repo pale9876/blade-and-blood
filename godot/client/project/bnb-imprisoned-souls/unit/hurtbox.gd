@@ -81,7 +81,6 @@ func damaged(hitbox_info: HitboxInformation, hit_result: HitResult) -> void:
 		set_hurt_state(hitbox_info, hit_result)
 		if hit_result.from is Player:
 			EventHorizon.hit(hitbox_info)
-		
 
 
 func set_hurt_state(hitbox_info: HitboxInformation, hit_result: HitResult) -> void:
@@ -158,25 +157,6 @@ func blocked_attack(info: HitboxInformation, result: HitResult) -> bool:
 		return true
 	
 	return false
-
-
-#func check_collide(to: Node2D) -> bool:
-	#var unit := get_parent() as Unit
-	#var param := PhysicsRayQueryParameters2D.create(
-		#unit.global_position, to.global_position
-	#)
-	#
-	#param.collision_mask = 1
-	#param.exclude = [unit.get_rid()]
-	#
-	#var result: Dictionary = get_world_2d().direct_space_state.intersect_ray(param)
-	#
-	#if !result.is_empty():
-		#var collider: Object = result["collider"]
-		#if collider is StaticBody2D:
-			#return false
-	#
-	#return true
 
 
 func get_unit() -> PathedUnit:

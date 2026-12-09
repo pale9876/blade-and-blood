@@ -8,6 +8,7 @@ const SPEED_STEP: float = 12.
 var speed: float = 375.
 var _motion: Vector2 = Vector2()
 
+
 func _process(_delta: float) -> void:
 	if is_current():
 		var _input_dir: Vector2 = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down").normalized()

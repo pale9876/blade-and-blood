@@ -9,7 +9,6 @@ func _update(_delta: float) -> void:
 	var _unit := get_unit()
 	var move_axis := _unit.get_real_axis_speed()
 	
-	
 	set_axis_smoothed(move_axis, 12.27)
 	
 	move(_unit.motion * _delta)

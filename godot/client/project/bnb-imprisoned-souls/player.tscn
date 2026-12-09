@@ -31,6 +31,8 @@
 [ext_resource type="Script" uid="uid://bikptipa3pwm6" path="res://script/resource/blade_module_info.gd" id="24_iruf7"]
 [ext_resource type="Script" uid="uid://bpm3mb0as3tug" path="res://script/blade_combo_two.gd" id="24_jm5j8"]
 [ext_resource type="Script" uid="uid://btusm6kd0pd41" path="res://script/blade_combo_dirty_shot.gd" id="26_qtqh7"]
+[ext_resource type="Script" uid="uid://c53qkn4jsq7yh" path="res://script/blade_combo_hammer.gd" id="31_efrwb"]
+[ext_resource type="Script" uid="uid://bwqiid8n3itmw" path="res://script/blade_module_sub_state.gd" id="31_hiqhm"]
 
 [sub_resource type="Resource" id="Resource_egca8"]
 script = ExtResource("2_b26j0")
@@ -170,7 +172,7 @@ tracks/0/path = NodePath("VisualCompanion/HitboxComponent/Blading/One:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.083333336, 0.11666667),
+"times": PackedFloat32Array(0, 0.18333334, 0.21666667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -182,7 +184,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.033333335),
+"times": PackedFloat32Array(0.18333334),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [10],
@@ -201,7 +203,7 @@ tracks/0/path = NodePath("VisualCompanion/HitboxComponent/Blading/Two:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.083333336, 0.13333334),
+"times": PackedFloat32Array(0.18333334, 0.21666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -213,7 +215,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.033333335),
+"times": PackedFloat32Array(0.18333334),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [10],
@@ -223,7 +225,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_iruf7"]
 resource_name = "dirty-shot"
-length = 0.7333367049131543
+length = 1.0000033854875714
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -231,7 +233,7 @@ tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.23333333),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -245,7 +247,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [10],
@@ -289,7 +291,7 @@ point_count = 2
 [sub_resource type="Resource" id="Resource_634y6"]
 script = ExtResource("24_iruf7")
 name = &"DirtyShot"
-"쿨다운" = 0.85
+"쿨다운" = 1.25
 metadata/_custom_type_script = "uid://bikptipa3pwm6"
 
 [sub_resource type="Resource" id="Resource_dc41j"]
@@ -334,7 +336,7 @@ metadata/_custom_type_script = "uid://dghhexdudu0xy"
 [node name="Hurtbox" type="Area2D" parent="VisualCompanion" unique_id=640292813]
 unique_name_in_owner = true
 collision_layer = 2
-collision_mask = 2
+collision_mask = 0
 monitoring = false
 script = ExtResource("7_7hik5")
 
@@ -380,10 +382,12 @@ metadata/_custom_type_script = "uid://d2ox33o3w3u0r"
 [node name="DirtyShot" type="Area2D" parent="VisualCompanion/HitboxComponent" unique_id=215931923]
 script = ExtResource("13_7hik5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/DirtyShot" unique_id=853432834]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/DirtyShot" unique_id=2095028645]
 position = Vector2(117, -82)
 shape = SubResource("RectangleShape2D_hiqhm")
 debug_color = Color(0.5568628, 0.54509807, 0.3764706, 0.09411765)
+script = ExtResource("9_pbfsw")
+metadata/_custom_type_script = "uid://d2ox33o3w3u0r"
 
 [node name="Interact" type="Area2D" parent="VisualCompanion" unique_id=2059596353]
 collision_layer = 0
@@ -425,10 +429,6 @@ script = ExtResource("12_bwjto")
 curve = SubResource("Curve_hiqhm")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 
-[node name="Break" type="LimboState" parent="StateMachine" unique_id=849529854]
-script = ExtResource("8_606se")
-metadata/_custom_type_script = "uid://im1wyvflgwp0"
-
 [node name="SuddenDrop" type="LimboState" parent="StateMachine" unique_id=1260299054]
 script = ExtResource("12_ivps1")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
@@ -460,13 +460,25 @@ propel_curve = SubResource("Curve_634y6")
 melt_point = 17
 metadata/_custom_type_script = "uid://bwqiid8n3itmw"
 
-[node name="FrontAttack" type="LimboState" parent="StateMachine" unique_id=2049979803]
-script = ExtResource("8_606se")
-metadata/_custom_type_script = "uid://im1wyvflgwp0"
+[node name="BladeComboHammer" type="Node" parent="StateMachine/Attack" unique_id=296977040]
+script = ExtResource("31_efrwb")
+metadata/_custom_type_script = "uid://0kxmhttvge4l"
 
-[node name="DownAttack" type="LimboState" parent="StateMachine" unique_id=575664929]
-script = ExtResource("8_606se")
-metadata/_custom_type_script = "uid://im1wyvflgwp0"
+[node name="FrontAttack" type="LimboState" parent="StateMachine" unique_id=1844803882]
+script = ExtResource("23_2wuci")
+metadata/_custom_type_script = "uid://pic2hw6xkgbf"
+
+[node name="BladePenetration" type="Node" parent="StateMachine/FrontAttack" unique_id=913688010]
+script = ExtResource("31_hiqhm")
+metadata/_custom_type_script = "uid://bwqiid8n3itmw"
+
+[node name="DownAttack" type="LimboState" parent="StateMachine" unique_id=1560188813]
+script = ExtResource("23_2wuci")
+metadata/_custom_type_script = "uid://pic2hw6xkgbf"
+
+[node name="BladeCrumble" type="Node" parent="StateMachine/DownAttack" unique_id=1986187831]
+script = ExtResource("31_hiqhm")
+metadata/_custom_type_script = "uid://bwqiid8n3itmw"
 
 [node name="JumpAttack" type="LimboState" parent="StateMachine" unique_id=922541758]
 script = ExtResource("8_606se")
@@ -480,10 +492,10 @@ metadata/_custom_type_script = "uid://pic2hw6xkgbf"
 
 [node name="DirtyShot" type="Node" parent="StateMachine/Kick" unique_id=474184088]
 script = ExtResource("26_qtqh7")
-full_motion_duration_frame = 22
+full_motion_duration_frame = 30
 propel_force = -175.0
 propel_curve = SubResource("Curve_efrwb")
-melt_point = 22
+melt_point = 19
 metadata/_custom_type_script = "uid://bwqiid8n3itmw"
 
 [node name="Control" type="Control" parent="." unique_id=699290815]

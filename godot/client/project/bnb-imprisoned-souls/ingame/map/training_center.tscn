@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://c7tysjin6341m" path="res://ingame/map/vending_machine.tscn" id="10_7dw74"]
 [ext_resource type="Texture2D" uid="uid://dbmf526qbkefb" path="res://aseprite/asso_project/blood_vert_decal.png" id="11_fb1ax"]
 [ext_resource type="Texture2D" uid="uid://deyykmobxirtq" path="res://aseprite/asso_project/blood_horz_decal.png" id="12_2fcve"]
-[ext_resource type="Script" uid="uid://devss3vthbfae" path="res://script/MapStateDebugPanel.gd" id="12_spekj"]
 [ext_resource type="PackedScene" uid="uid://dukx2jseleu5y" path="res://spawned_blood_decal.tscn" id="12_wdcym"]
 [ext_resource type="PackedScene" uid="uid://cpcwc72gv2gs1" path="res://player.tscn" id="13_spekj"]
 [ext_resource type="PackedScene" uid="uid://b44an1hsqtp23" path="res://unit_template.tscn" id="16_7dw74"]
@@ -25,12 +24,10 @@
 [ext_resource type="Texture2D" uid="uid://bphqcf58okplb" path="res://aseprite/object/speakerbox.png" id="18_7tqye"]
 [ext_resource type="Texture2D" uid="uid://hmbnkj3j20jp" path="res://aseprite/object/thorn_corpse.png" id="19_g21xf"]
 [ext_resource type="Script" uid="uid://bumkgg2yb4gex" path="res://script/field_obstacle.gd" id="21_wdcym"]
-[ext_resource type="Script" uid="uid://cvnrhyyingfa3" path="res://script/debug_camera.gd" id="23_j8vbj"]
 [ext_resource type="AudioStream" uid="uid://cpb5k4jupenut" path="res://music/Tonight_You_Belong_to_Me.mp3" id="23_rk31c"]
 [ext_resource type="Texture2D" uid="uid://cqk1xhjcbrmcn" path="res://aseprite/object/raokoon.png" id="23_spekj"]
 [ext_resource type="Script" uid="uid://ybf3sjtmb5ma" path="res://script/speaker_player.gd" id="24_egca8"]
 [ext_resource type="Texture2D" uid="uid://oqveth57obib" path="res://aseprite/asso_project/characters/opfor/opfor.png" id="24_j8vbj"]
-[ext_resource type="Script" uid="uid://dcrw788qpn2d3" path="res://script/map_debug_panel.gd" id="30_l5yd1"]
 
 [sub_resource type="Gradient" id="Gradient_utk2m"]
 offsets = PackedFloat32Array(1)
@@ -419,63 +416,3 @@ script = ExtResource("17_g21xf")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="SpeakerBox2" unique_id=1682242269]
 bus = &"SFX"
-
-[node name="DebugCamera" type="Camera2D" parent="." unique_id=73764122]
-script = ExtResource("23_j8vbj")
-
-[node name="MapDebugPanel" type="CanvasLayer" parent="." unique_id=190470928]
-script = ExtResource("30_l5yd1")
-
-[node name="PanelContainer" type="PanelContainer" parent="MapDebugPanel" unique_id=1416721952]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -731.0
-offset_bottom = -232.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MapDebugPanel/PanelContainer" unique_id=1104921756]
-layout_mode = 2
-
-[node name="StateDebugOptions" type="MenuButton" parent="MapDebugPanel/PanelContainer/VBoxContainer" unique_id=1475100214 node_paths=PackedStringArray("target_map")]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Change Map State"
-alignment = 0
-item_count = 5
-popup/item_0/text = "SAFE"
-popup/item_0/id = 0
-popup/item_1/text = "ALERT"
-popup/item_1/id = 1
-popup/item_2/text = "DANGER"
-popup/item_2/id = 2
-popup/item_3/text = "BATTLE"
-popup/item_3/id = 3
-popup/item_4/text = "EVENT"
-popup/item_4/id = 4
-script = ExtResource("12_spekj")
-target_map = NodePath("../../../..")
-
-[node name="DebugCameraState" type="HBoxContainer" parent="MapDebugPanel/PanelContainer/VBoxContainer" unique_id=1284890970]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MapDebugPanel/PanelContainer/VBoxContainer/DebugCameraState" unique_id=1149770710]
-layout_mode = 2
-text = "Debug Camera"
-
-[node name="VSeparator" type="VSeparator" parent="MapDebugPanel/PanelContainer/VBoxContainer/DebugCameraState" unique_id=306857554]
-layout_mode = 2
-
-[node name="CameraSpeed" type="Label" parent="MapDebugPanel/PanelContainer/VBoxContainer/DebugCameraState" unique_id=1575549916]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Speed : {}"
-
-[node name="VSeparator2" type="VSeparator" parent="MapDebugPanel/PanelContainer/VBoxContainer/DebugCameraState" unique_id=1093373951]
-layout_mode = 2
-
-[node name="CameraZoom" type="Label" parent="MapDebugPanel/PanelContainer/VBoxContainer/DebugCameraState" unique_id=926332245]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Zoom : {}"

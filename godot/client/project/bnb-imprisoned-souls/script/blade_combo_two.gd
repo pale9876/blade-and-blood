@@ -1,3 +1,4 @@
+# blade_combo_two.gd
 extends BladeModuleSubState
 
 
@@ -32,9 +33,10 @@ func update(_delta: float) -> void:
 	propel_state_updated()
 
 	var unit_kicked: Dictionary = get_state().unit_attacked()
-	var _kick_state := get_state().get_hsm().get_state(^"Kick")
+	var _kick_state := get_state().get_hsm().get_state(^"Kick") as BladeModulableState
+	var _is_cooldown: bool = _kick_state.has_cooldown()
 	
-	if unit_kicked["kick"] and reached_melt_point(_delta) and _kick_state:
+	if unit_kicked["kick"] and reached_melt_point(_delta) and _kick_state and _is_cooldown:
 		if _kick_state.has_substate(^"DirtyShot"):
 			get_state().change_state(_kick_state)
 			return

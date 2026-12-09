@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://7wfcuimjfoeh" path="res://script/health_state.gd" id="3_2lquw"]
 [ext_resource type="Script" uid="uid://b20bjsh1nyplj" path="res://script/sprite_group.gd" id="3_58o27"]
 [ext_resource type="Script" uid="uid://bupj3hlvtt67s" path="res://unit/hurtbox.gd" id="4_05s86"]
+[ext_resource type="Script" uid="uid://bhhy483vjefa1" path="res://collision/dynamic_unit_collision.gd" id="5_4alua"]
 [ext_resource type="Script" uid="uid://dr8n2mbhooxjo" path="res://player/hitbox_component.gd" id="5_05s86"]
 [ext_resource type="Script" uid="uid://nmmtety5yvve" path="res://player/state_machine.gd" id="5_58o27"]
 [ext_resource type="Script" uid="uid://im1wyvflgwp0" path="res://unit/state/unit_state.gd" id="6_05s86"]
@@ -38,10 +39,12 @@ monitoring = false
 script = ExtResource("4_05s86")
 metadata/_custom_type_script = "uid://bupj3hlvtt67s"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1285921439]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=469853220]
 position = Vector2(0, -63)
 shape = SubResource("RectangleShape2D_ch6w5")
-debug_color = Color(0.8393547, 0.0011772781, 0.9259168, 0.41960785)
+debug_color = Color(0.48393798, 0.46691245, 0.91872114, 0.41960785)
+script = ExtResource("5_4alua")
+metadata/_custom_type_script = "uid://bhhy483vjefa1"
 
 [node name="VisualCompanion" type="Node2D" parent="." unique_id=213671159]
 script = ExtResource("2_l6efc")
@@ -64,6 +67,18 @@ script = ExtResource("5_58o27")
 metadata/_custom_type_script = "uid://nmmtety5yvve"
 
 [node name="Idle" type="LimboState" parent="StateMachine" unique_id=1719884680]
+script = ExtResource("6_05s86")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Knockback" type="LimboState" parent="StateMachine" unique_id=536319686]
+script = ExtResource("6_05s86")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Aerial" type="LimboState" parent="StateMachine" unique_id=1251320590]
+script = ExtResource("6_05s86")
+metadata/_custom_type_script = "uid://im1wyvflgwp0"
+
+[node name="Down" type="LimboState" parent="StateMachine" unique_id=688895672]
 script = ExtResource("6_05s86")
 metadata/_custom_type_script = "uid://im1wyvflgwp0"
 

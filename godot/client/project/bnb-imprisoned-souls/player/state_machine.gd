@@ -69,16 +69,22 @@ func _ready() -> void:
 			var _axis := get_unit().input_strength
 			var atk_pressed := _attacked["attack"] as bool
 			var kick_pressed := _attacked["kick"] as bool
-			
+			var _current_state := get_active_state()
 			if _axis.x == 0:
 				if atk_pressed:
-					if on_floor_state_enable(_attack_state) and get_active_state().name in [&"Move", &"Idle"]:
+					if on_floor_state_enable(_attack_state) and _current_state.name in [&"Move", &"Idle"]:
 						current_state().change_state(_attack_state)
 						received_input()
 				if kick_pressed:
-					if on_floor_state_enable(_attack_state) and get_active_state().name in [&"Move", &"Idle"]:
+					if on_floor_state_enable(_attack_state) and _current_state.name in [&"Move", &"Idle"]:
 						current_state().change_state(_kick_state)
 						received_input()
+			
+			
+			if get_active_state().name == &"DoubleJump":
+				if _axis.y == 1 and _unit.has_jumped():
+					
+					received_input()
 	)
 
 

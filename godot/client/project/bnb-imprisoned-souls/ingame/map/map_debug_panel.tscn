@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://brbuwa5630j8s"]
+
+[ext_resource type="Script" uid="uid://dcrw788qpn2d3" path="res://script/map_debug_panel.gd" id="1_3e633"]
+[ext_resource type="Script" uid="uid://devss3vthbfae" path="res://script/MapStateDebugPanel.gd" id="2_87471"]
+
+[node name="MapDebugPanel" type="CanvasLayer" unique_id=1772687551]
+script = ExtResource("1_3e633")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1556682402]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -731.0
+offset_bottom = -232.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1985887468]
+layout_mode = 2
+
+[node name="StateDebugOptions" type="MenuButton" parent="PanelContainer/VBoxContainer" unique_id=1093435026 node_paths=PackedStringArray("target_map")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Change Map State"
+alignment = 0
+item_count = 5
+popup/item_0/text = "SAFE"
+popup/item_0/id = 0
+popup/item_1/text = "ALERT"
+popup/item_1/id = 1
+popup/item_2/text = "DANGER"
+popup/item_2/id = 2
+popup/item_3/text = "BATTLE"
+popup/item_3/id = 3
+popup/item_4/text = "EVENT"
+popup/item_4/id = 4
+script = ExtResource("2_87471")
+target_map = NodePath("")
+
+[node name="DebugCameraState" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1545566944]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/DebugCameraState" unique_id=1455951797]
+layout_mode = 2
+text = "Debug Camera"
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/VBoxContainer/DebugCameraState" unique_id=1748976035]
+layout_mode = 2
+
+[node name="CameraSpeed" type="Label" parent="PanelContainer/VBoxContainer/DebugCameraState" unique_id=752650494]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Speed : {}"
+
+[node name="VSeparator2" type="VSeparator" parent="PanelContainer/VBoxContainer/DebugCameraState" unique_id=1171597734]
+layout_mode = 2
+
+[node name="CameraZoom" type="Label" parent="PanelContainer/VBoxContainer/DebugCameraState" unique_id=881273257]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Zoom : {}"

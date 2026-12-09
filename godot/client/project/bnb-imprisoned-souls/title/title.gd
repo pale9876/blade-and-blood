@@ -21,4 +21,4 @@ func _ready() -> void:
 
 
 func get_main_title_viewport() -> SubViewport:
-	return get_node(^"%TitleViewport")
+	return get_node(^"%TitleViewport") as SubViewport
