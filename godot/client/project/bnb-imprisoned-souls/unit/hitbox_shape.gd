@@ -4,7 +4,7 @@ extends CollisionShape2D
 class_name HitboxShape
 
 
-@export var blade_stat: BladeModuleStat
+@export var hitbox_info: HitboxInformation
 @export var _타격무시프레임: int = -1
 
 

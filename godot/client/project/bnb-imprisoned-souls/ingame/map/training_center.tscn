@@ -22,7 +22,10 @@
 [ext_resource type="PackedScene" uid="uid://b44an1hsqtp23" path="res://unit_template.tscn" id="16_7dw74"]
 [ext_resource type="Script" uid="uid://dt3ip0fxdpdf3" path="res://script/speaker_box.gd" id="17_g21xf"]
 [ext_resource type="Texture2D" uid="uid://bphqcf58okplb" path="res://aseprite/object/speakerbox.png" id="18_7tqye"]
+[ext_resource type="Script" uid="uid://dtahuv4ac1sik" path="res://script/projectile.gd" id="19_fb1ax"]
 [ext_resource type="Texture2D" uid="uid://hmbnkj3j20jp" path="res://aseprite/object/thorn_corpse.png" id="19_g21xf"]
+[ext_resource type="Script" uid="uid://xw07ofvvtrxk" path="res://script/hitbox_info.gd" id="20_l5yd1"]
+[ext_resource type="Script" uid="uid://ddx7b05flbdmm" path="res://script/resource/blade_module_stat.gd" id="21_c08x0"]
 [ext_resource type="Script" uid="uid://bumkgg2yb4gex" path="res://script/field_obstacle.gd" id="21_wdcym"]
 [ext_resource type="AudioStream" uid="uid://cpb5k4jupenut" path="res://music/Tonight_You_Belong_to_Me.mp3" id="23_rk31c"]
 [ext_resource type="Texture2D" uid="uid://cqk1xhjcbrmcn" path="res://aseprite/object/raokoon.png" id="23_spekj"]
@@ -38,12 +41,12 @@ gradient = SubResource("Gradient_utk2m")
 width = 2816
 height = 512
 
-[sub_resource type="Gradient" id="Gradient_l5yd1"]
+[sub_resource type="Gradient" id="Gradient_2fcve"]
 offsets = PackedFloat32Array(0, 0.98, 1, 1, 1)
 colors = PackedColorArray(0.95, 0.06649999, 0.06649999, 0, 0.95, 0.06649999, 0.06649999, 0, 0.95, 0.06649999, 0.06649999, 0, 0.95, 0.06649999, 0.06649999, 0, 0.95, 0.06649999, 0.06649999, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_c08x0"]
-gradient = SubResource("Gradient_l5yd1")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_l5yd1"]
+gradient = SubResource("Gradient_2fcve")
 
 [sub_resource type="Curve" id="Curve_yegjs"]
 _data = [Vector2(0, 0), 0.0, 5.3871303, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -5.70637, 0.0, 0, 0]
@@ -162,6 +165,27 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="Resource" id="Resource_dc41j"]
+script = ExtResource("21_c08x0")
+
+[sub_resource type="Resource" id="Resource_y4daj"]
+script = ExtResource("21_c08x0")
+
+[sub_resource type="Resource" id="Resource_33gh2"]
+script = ExtResource("21_c08x0")
+
+[sub_resource type="Resource" id="Resource_fb1ax"]
+script = ExtResource("20_l5yd1")
+state = Dictionary[String, ExtResource("21_c08x0")]({
+"Aerial": SubResource("Resource_33gh2"),
+"Default": SubResource("Resource_dc41j"),
+"Down": SubResource("Resource_y4daj")
+})
+metadata/_custom_type_script = "uid://xw07ofvvtrxk"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fb1ax"]
+size = Vector2(412, 106)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wqsic"]
 size = Vector2(2502, 428)
 
@@ -211,7 +235,7 @@ visible = false
 position = Vector2(-1436, -48)
 points = PackedVector2Array(-4, 192, 828, 192)
 width = 25.0
-texture = SubResource("GradientTexture1D_c08x0")
+texture = SubResource("GradientTexture1D_l5yd1")
 texture_mode = 2
 script = ExtResource("2_cbop0")
 direction = 1
@@ -330,6 +354,15 @@ position = Vector2(1578.9501, 512)
 
 [node name="SpawnedProjectile" type="Node2D" parent="." unique_id=1434909190]
 unique_name_in_owner = true
+
+[node name="Projectile2" type="CharacterBody2D" parent="SpawnedProjectile" unique_id=1625956751]
+position = Vector2(1036, 435)
+script = ExtResource("19_fb1ax")
+hitbox_info = SubResource("Resource_fb1ax")
+metadata/_custom_type_script = "uid://dtahuv4ac1sik"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnedProjectile/Projectile2" unique_id=1162106081]
+shape = SubResource("RectangleShape2D_fb1ax")
 
 [node name="FlowTexture" type="Sprite2D" parent="." unique_id=999238751 node_paths=PackedStringArray("_map")]
 position = Vector2(1440.0001, 728)

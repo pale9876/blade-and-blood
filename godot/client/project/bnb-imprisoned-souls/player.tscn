@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://cbyqkkocs8bxo" path="res://script/sudden_drop.gd" id="12_ivps1"]
 [ext_resource type="Script" uid="uid://y1su2l3secu2" path="res://script/HitCaster.gd" id="13_7hik5"]
 [ext_resource type="Script" uid="uid://c1gknkvjmo25k" path="res://script/land.gd" id="14_606se"]
+[ext_resource type="Script" uid="uid://xw07ofvvtrxk" path="res://script/hitbox_info.gd" id="14_tkwlq"]
 [ext_resource type="Script" uid="uid://cogjd56vews45" path="res://player/interact_area.gd" id="15_634y6"]
 [ext_resource type="Script" uid="uid://crbctkdtf2jqy" path="res://script/resource/unit_motion_information.gd" id="20_5tmop"]
 [ext_resource type="Script" uid="uid://pic2hw6xkgbf" path="res://script/attack.gd" id="23_2wuci"]
@@ -41,22 +42,28 @@ hp = 75
 mosaiced = true
 metadata/_custom_type_script = "uid://c3ykemf4n3om1"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_efrwb"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hl5qd"]
 size = Vector2(38, 123)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5tmop"]
-size = Vector2(76, 52)
+size = Vector2(126, 62)
 
-[sub_resource type="Resource" id="Resource_q13i1"]
+[sub_resource type="Resource" id="Resource_ek41f"]
 script = ExtResource("10_pylmc")
-metadata/_custom_type_script = "uid://ddx7b05flbdmm"
+
+[sub_resource type="Resource" id="Resource_khis8"]
+script = ExtResource("10_pylmc")
+
+[sub_resource type="Resource" id="Resource_hiqhm"]
+script = ExtResource("14_tkwlq")
+state = Dictionary[StringName, ExtResource("10_pylmc")]({
+&"Aerial": SubResource("Resource_khis8"),
+&"Idle": SubResource("Resource_ek41f")
+})
+metadata/_custom_type_script = "uid://xw07ofvvtrxk"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pbfsw"]
-size = Vector2(113, 74.5)
-
-[sub_resource type="Resource" id="Resource_pylmc"]
-script = ExtResource("10_pylmc")
-metadata/_custom_type_script = "uid://ddx7b05flbdmm"
+size = Vector2(144, 77)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hiqhm"]
 size = Vector2(208, 66)
@@ -139,7 +146,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("VisualCompanion/HitboxComponent/Blading/One:disabled")
+tracks/2/path = NodePath("VisualCompanion/HitboxComponent/BladeCombo/One:disabled")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -151,7 +158,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("VisualCompanion/HitboxComponent/Blading/Two:disabled")
+tracks/3/path = NodePath("VisualCompanion/HitboxComponent/BladeCombo/Two:disabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -168,7 +175,7 @@ step = 0.016666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VisualCompanion/HitboxComponent/Blading/One:disabled")
+tracks/0/path = NodePath("VisualCompanion/HitboxComponent/BladeCombo/One:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -199,7 +206,7 @@ step = 0.016666668
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VisualCompanion/HitboxComponent/Blading/Two:disabled")
+tracks/0/path = NodePath("VisualCompanion/HitboxComponent/BladeCombo/Two:disabled")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -342,7 +349,7 @@ script = ExtResource("7_7hik5")
 
 [node name="DynamicUnitCollision" type="CollisionShape2D" parent="VisualCompanion/Hurtbox" unique_id=566378510]
 position = Vector2(0, -61.5)
-shape = SubResource("RectangleShape2D_efrwb")
+shape = SubResource("RectangleShape2D_hl5qd")
 debug_color = Color(0.92879486, 0.20479572, 0.44097313, 0.41960785)
 script = ExtResource("6_urp6f")
 height = 123
@@ -353,33 +360,32 @@ unique_name_in_owner = true
 script = ExtResource("7_q13i1")
 metadata/_custom_type_script = "uid://dr8n2mbhooxjo"
 
-[node name="Blading" type="Area2D" parent="VisualCompanion/HitboxComponent" unique_id=1621246573]
-visible = false
+[node name="BladeCombo" type="Area2D" parent="VisualCompanion/HitboxComponent" unique_id=1621246573]
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("8_pylmc")
 metadata/_custom_type_script = "uid://0dw4edo0eshv"
 
-[node name="One" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/Blading" unique_id=576782924]
-position = Vector2(39, -63)
+[node name="One" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/BladeCombo" unique_id=576782924]
+position = Vector2(64, -67)
 shape = SubResource("RectangleShape2D_5tmop")
 disabled = true
 debug_color = Color(0.80099255, 0.27968404, 0.7855666, 0.41960785)
 script = ExtResource("9_pbfsw")
-blade_stat = SubResource("Resource_q13i1")
+hitbox_info = SubResource("Resource_hiqhm")
 metadata/_custom_type_script = "uid://d2ox33o3w3u0r"
 
-[node name="Two" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/Blading" unique_id=655182439]
-position = Vector2(56.5, -70.25)
+[node name="Two" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/BladeCombo" unique_id=655182439]
+position = Vector2(72, -72.5)
 shape = SubResource("RectangleShape2D_pbfsw")
 disabled = true
 debug_color = Color(0.7892583, 0.2631967, 0.84362614, 0.41960785)
 script = ExtResource("9_pbfsw")
-blade_stat = SubResource("Resource_pylmc")
 metadata/_custom_type_script = "uid://d2ox33o3w3u0r"
 
 [node name="DirtyShot" type="Area2D" parent="VisualCompanion/HitboxComponent" unique_id=215931923]
+visible = false
 script = ExtResource("13_7hik5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VisualCompanion/HitboxComponent/DirtyShot" unique_id=2095028645]
