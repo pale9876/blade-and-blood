@@ -85,7 +85,7 @@ if ($lang -eq "cpp")
     Pop-Location
 }
 elseif ($lang -eq "rust") {
-    & ./build.bat
+    & ./build.ps1
 
     Pop-Location
 } 
