@@ -22,3 +22,6 @@ godot/client/.sconsign.dblite
 godot/client/cppeasylib/.sconsign.dblite
 /godot/client/rust-module/rusteasylib/target
 godot/client/project/bnb-imprisoned-souls/addons/godot_gif/bin/~godot_gif.windows.template_debug.x86_64.dll
+/godot/client/cpp-module/cppeasylib/godot-cpp
+godot/client/cpp-module/cppeasylib/.sconsign.dblite
+godot/client/project/bnb-imprisoned-souls/project.godot
