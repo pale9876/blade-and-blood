@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dukx2jseleu5y"]
+
+[ext_resource type="Texture2D" uid="uid://c4a57uo2o6dkc" path="res://aseprite/asso_project/blood_decal.png" id="1_6a8dt"]
+[ext_resource type="Script" uid="uid://dpugpdkm1kamc" path="res://script/spawned_blood_decal.gd" id="2_ulhew"]
+
+[node name="SpawnedBloodDecal" type="Line2D" unique_id=997421417]
+points = PackedVector2Array(-129, 0, 225, 0)
+width = 57.0
+texture = ExtResource("1_6a8dt")
+texture_mode = 2
+script = ExtResource("2_ulhew")

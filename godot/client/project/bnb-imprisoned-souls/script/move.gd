@@ -7,15 +7,12 @@ func _enter() -> void:
 
 func _update(_delta: float) -> void:
 	var _unit := get_unit()
-	var axis_strength := _unit.input_strength.x
+	var move_axis := _unit.get_real_axis_speed()
 	
-	set_axis_smoothed(
-		_unit.get_real_axis_speed() * axis_strength,
-		12.27
-	)
+	set_axis_smoothed(move_axis, 12.27)
 	
 	move(_unit.motion * _delta)
-	unit_change_face(axis_strength)
+	unit_change_face(move_axis)
 	
 	if unit_has_jumped():
 		jump()

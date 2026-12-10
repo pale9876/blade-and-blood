@@ -23,6 +23,8 @@ func clear() -> void:
 
 
 func _init() -> void:
+	if Engine.is_editor_hint(): return
+
 	area_entered.connect(
 		func(_area: Area2D) -> void:
 			if _area is Hurtbox:
@@ -39,13 +41,16 @@ func _init() -> void:
 	)
 
 
+func _enter_tree() -> void:
+	if Engine.is_editor_hint():
+		return
+	
+	var _unit := get_unit()
+	_unit.face_changed.connect(
+		func(_dir: int) -> void:
+			scale.x = float(_dir)
+	)
 
-func get_mask() -> int:
-	return (get_parent() as Hitbox).collision_mask
-
-
-func get_parent_hurtbox_rid() -> RID:
-	return (get_parent() as Hitbox).get_component().get_unit().hurtbox.get_rid()
 
 
 func cast() -> Dictionary:
@@ -74,4 +79,24 @@ func cast() -> Dictionary:
 				}
 
 	return _state
+
+
+func get_mask() -> int:
+	return (get_parent() as Hitbox).collision_mask
+
+
+func get_component() -> Node2D:
+	return get_parent() as Node2D
+
+
+func get_unit() -> PathedUnit:
+	return (get_component().get_parent() as VisualCompanion).get_parent() as PathedUnit
+
+
+func get_parent_hurtbox_rid() -> RID:
+	return get_unit().hurtbox.get_rid()
+
+
+
+
 	

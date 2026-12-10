@@ -3,12 +3,11 @@ extends Path2D
 class_name NPCPath
 
 
-const NPC_TEMPLETE_SCENE: PackedScene = preload("uid://b7ya2gtphhn00")
-const PathedUnit: Script = preload("uid://dqd845y1secly")
+const UNIT_TEMPLETE_SCENE: PackedScene = preload("uid://b44an1hsqtp23")
 
 
 func add_unit(info: UnitInformation, progress: float = 0.) -> void:
-	var npc: PathedUnit = NPC_TEMPLETE_SCENE.instantiate()
+	var npc: PathedUnit = UNIT_TEMPLETE_SCENE.instantiate()
 	npc.info = info
 	add_child(npc)
 	npc.progress = progress

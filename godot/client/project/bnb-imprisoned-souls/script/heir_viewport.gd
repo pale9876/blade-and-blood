@@ -3,12 +3,27 @@ extends SubViewport
 class_name MainHeirViewport
 
 
+@export var filters: Array[Shader] = []
 
-@export_tool_button("하위 필터 생성", "ColorRect")
-var _create_filter: Callable = func() -> void:
-	if !Engine.is_editor_hint() and !has_party():
-		return
-	
+
+func _init() -> void:
+	if Engine.is_editor_hint():
+		size = get_project_viewport_size()
+
+
+func _enter_tree() -> void:
+	for _shader: Shader in filters:
+		pass
+
+
+func get_project_viewport_size() -> Vector2:
+	return Vector2(
+		ProjectSettings.get("display/window/size/viewport_width"),
+		ProjectSettings.get("display/window/size/viewport_height")
+	)
+
+
+func create_filter(shader: Shader) -> void:
 	var container := SubViewportContainer.new()
 	container.name = &"SubViewportContainer"
 	var viewport := MainHeirViewport.new()
@@ -33,10 +48,7 @@ var _create_filter: Callable = func() -> void:
 	move_party(viewport)
 
 
-@export_tool_button("이 뷰포트 필터 삭제", "ActionCut")
-var _del_filter: Callable = func() -> void:
-	if !Engine.is_editor_hint(): return
-	
+func delete_filter(path: NodePath) -> void:
 	if name == &"GameViewport":
 		printerr("게임 뷰포트는 이 기능으로 삭제할 수 없습니다.")
 		return
@@ -55,18 +67,6 @@ var _del_filter: Callable = func() -> void:
 	container.queue_free()
 	filter.queue_free()
 	queue_free()
-
-
-func _init() -> void:
-	if Engine.is_editor_hint():
-		size = get_project_viewport_size()
-
-
-func get_project_viewport_size() -> Vector2:
-	return Vector2(
-		ProjectSettings.get("display/window/size/viewport_width"),
-		ProjectSettings.get("display/window/size/viewport_height")
-	)
 
 
 func has_party() -> bool:

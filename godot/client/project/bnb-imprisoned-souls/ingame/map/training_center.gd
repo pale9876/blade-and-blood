@@ -5,7 +5,6 @@ class_name Region
 
 
 # Import
-const World: Script = preload("uid://dpn1opeegcme2")
 const Keikai: Script = preload("uid://o348jlsiq2tc")
 
 

@@ -1,6 +1,11 @@
 extends Node
 
 
+
+# Scene
+
+
+
 # Save Path
 const DEFAULT_SAVE_PATH: String = "res://savedata/autosave.res"
 
@@ -16,25 +21,25 @@ const Hud: Script = preload("uid://dgntyiu05self")
 const Ingame: Script = preload("uid://lf1g8r7wbov3")
 
 
-# Scene
-#const PLAYER_SCENE: PackedScene = preload("uid://br4srsyh160du")
-
+signal title_entered()
 
 signal debug_toggled()
 signal save_complete()
+signal game_started(game_info: Dictionary)
 
 
 var player: Player
 var player_camera: PlayerCamera
 var current_data_name: String
-var main_scene: MainScene
+var ingame_setting_ui: Control
 
 var debug_mode: bool = false
 
 
 func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	#player = PLAYER_SCENE.instantiate() as Player
+	player_camera = PlayerCamera.new()
+	player_camera.name = &"PlayerCamera"
 
 
 func _enter_tree() -> void:
@@ -50,8 +55,8 @@ func _notification(what: int) -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_debug"):
-		debug_mode = true
-		debug_toggled.emit()
+		debug_mode = !debug_mode
+		debug_toggled.emit(debug_mode)
 
 
 func save_data(_path: String, _data: Dictionary) -> GlobalClassified.Result:
@@ -61,14 +66,6 @@ func save_data(_path: String, _data: Dictionary) -> GlobalClassified.Result:
 		save_complete.emit()
 
 	return _result
-
-
-func get_ingame_scene() -> Ingame:
-	return main_scene.ingame
-
-
-func get_hud() -> Hud:
-	return main_scene.hud
 
 
 class Data extends RefCounted:

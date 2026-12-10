@@ -19,18 +19,16 @@ func _exit() -> void:
 func _update(_delta: float) -> void:
 	var _unit := get_unit()
 	
-	var _axis_strength: float = _unit.input_strength.x
-
-	set_axis_smoothed(
-		_unit.get_real_axis_speed() * _axis_strength,
-		9.76
-	)
+	set_axis_smoothed(_unit.get_real_axis_speed(),9.76)
 	apply_gravity_smooth(17.25)
 	move_smooth(_unit.motion, _delta)
 	
 	if unit_is_on_floor():
 		transit_to_idle()
 		return
+	else:
+		pass
+	
 	
 	_time += _delta
 

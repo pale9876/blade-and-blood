@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://c7tysjin6341m"]
+
+[ext_resource type="Script" uid="uid://bo0v12sknvdyw" path="res://script/vending_machine.gd" id="1_gds68"]
+[ext_resource type="Texture2D" uid="uid://4bm8oj338doj" path="res://aseprite/object/vending_machine.png" id="1_q5nxn"]
+
+[sub_resource type="Gradient" id="Gradient_7dw74"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_greoi"]
+gradient = SubResource("Gradient_7dw74")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_21i8w"]
+offsets = PackedFloat32Array(0, 0.6626506)
+colors = PackedColorArray(1, 1, 1, 0.627451, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wqsic"]
+gradient = SubResource("Gradient_21i8w")
+width = 16
+height = 16
+use_hdr = true
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7jywp"]
+size = Vector2(70, 115)
+
+[sub_resource type="Animation" id="Animation_8hev3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Texture/ButtonLight:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.2784314, 1, 0.2627451, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Texture/ButtonLight:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Texture/ScreenLight:energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Texture:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_s72kf"]
+resource_name = "empty"
+length = 0.267201663133502
+step = 0.0167
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Texture/ScreenLight:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.18333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Texture/ButtonLight:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Texture/ButtonLight:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.18333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.2784314, 1, 0.2627451, 1), Color(1, 0, 0, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Texture:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.18333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.427493, 0.42749307, 0.42749307, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gds68"]
+resource_name = "pressed"
+length = 0.30060166227519514
+step = 0.0167
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Texture/ButtonLight:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.2784314, 1, 0.2627451, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Texture/ButtonLight:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [2.0, 0.0, 2.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8hev3"]
+_data = {
+&"RESET": SubResource("Animation_8hev3"),
+&"empty": SubResource("Animation_s72kf"),
+&"pressed": SubResource("Animation_gds68")
+}
+
+[node name="VendingMachine" type="Area2D" unique_id=1986886277]
+collision_layer = 33
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_gds68")
+metadata/_custom_type_script = "uid://degyvdfv4edje"
+
+[node name="Texture" type="Sprite2D" parent="." unique_id=332936627]
+clip_children = 2
+position = Vector2(0, -64)
+texture = ExtResource("1_q5nxn")
+
+[node name="ScreenLight" type="PointLight2D" parent="Texture" unique_id=309508557]
+position = Vector2(18, -46)
+scale = Vector2(0.84375, 0.625)
+color = Color(0.8901961, 1, 1, 0.70980394)
+texture = SubResource("GradientTexture2D_greoi")
+
+[node name="ButtonLight" type="PointLight2D" parent="Texture" unique_id=856642832]
+position = Vector2(7, -22)
+color = Color(0.2784314, 1, 0.2627451, 1)
+texture = SubResource("GradientTexture2D_wqsic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=169124422]
+visible = false
+position = Vector2(0, -57.5)
+shape = SubResource("RectangleShape2D_7jywp")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=604537454]
+libraries/ = SubResource("AnimationLibrary_8hev3")

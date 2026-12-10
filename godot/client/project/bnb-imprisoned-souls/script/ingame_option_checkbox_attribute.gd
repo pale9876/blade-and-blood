@@ -41,11 +41,7 @@ func _ready() -> void:
 
 
 func get_description_label() -> RichTextLabel:
-	var result := get_node_or_null(^"%OptionDescription")
-	if result:
-		return get_node_or_null(^"%OptionDescription") as RichTextLabel
-	else:
-		return null
+	return get_node_or_null(^"%OptionDescription") as RichTextLabel
 
 
 func is_active(toggle: bool) -> bool:

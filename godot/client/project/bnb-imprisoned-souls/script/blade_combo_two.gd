@@ -1,3 +1,4 @@
+# blade_combo_two.gd
 extends BladeModuleSubState
 
 
@@ -19,16 +20,26 @@ func update(_delta: float) -> void:
 	
 	if _propel_duration > 0.:
 		var _offset: float = get_propel_offset()
-		_unit.dash_to(_start_point, _destination, _offset)
-	
+		var _move_speed: float = _unit.dash_to(_start_point, _destination, _offset)
+		_unit.motion.x = _move_speed
+	else:
+		var _motion := _unit.motion.x
+		_unit.move(_unit.motion * _delta)
+		set_axis_smoothed(0., 6.25)
+
 	_duration -= _delta
 	_propel_duration -= _delta
 
-	var unit_kicked: Dictionary = get_state().unit_kicked()
-	if unit_kicked["pressed"] and reached_melt_point(_delta):
-		change_substate(^"DirtyShot")
-		return
+	propel_state_updated()
 
+	var unit_kicked: Dictionary = get_state().unit_attacked()
+	var _kick_state := get_state().get_hsm().get_state(^"Kick") as BladeModulableState
+	var _is_cooldown: bool = _kick_state.has_cooldown()
+	
+	if unit_kicked["kick"] and reached_melt_point(_delta) and _kick_state and _is_cooldown:
+		if _kick_state.has_substate(^"DirtyShot"):
+			get_state().change_state(_kick_state)
+			return
 
 	if _duration == 0.:
 		get_state().transit_to_idle()

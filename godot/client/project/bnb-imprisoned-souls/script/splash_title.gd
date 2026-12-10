@@ -25,8 +25,8 @@ var status: ResourceLoader.ThreadLoadStatus
 
 func _ready() -> void:
 	animation_player.animation_finished.connect(
-		func(anim_name: StringName) -> void:
-			if anim_name == &"fade_out":
+		func(_anim_name: StringName) -> void:
+			if _anim_name == &"fade_out":
 				var scene := ResourceLoader.load_threaded_get(main_scene) as PackedScene
 				get_tree().change_scene_to_packed(scene)
 	)
@@ -50,9 +50,12 @@ func _process(_delta: float) -> void:
 
 func _on_loaded() -> void:
 	load_finished.emit()
-	animation_player.play("fade_out")
 	load_progress.hide()
 	_loading = false
+	
+	animation_player.play("fade_out")
+	
+
 
 
 func get_splash_img() -> Image:

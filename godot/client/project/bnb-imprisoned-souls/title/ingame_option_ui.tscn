@@ -34,107 +34,15 @@ layout_mode = 2
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="DolaOption" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1501648421]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="UseDoLA" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption" unique_id=1140616773]
-layout_mode = 2
-button_pressed = true
-text = "신체 훼손 표현"
-script = ExtResource("2_244lt")
-description = "[Use Depictions of Limb Amputation]
-
-모든 유닛, 스토리, 캐릭터에게 신체 훼손 표현이 적용됩니다. 해제시, 모든 종류의 신체훼손이 출현하지 않습니다.
-
-이 옵션은 게임에 기본적으로 적용됩니다. 비활성화할 수 있습니다.
-
-적용이 되지 않는 캐릭터 또한 존재합니다."
-sub_option_container = NodePath("../HBoxContainer/DoLACheckBoxGroup")
-metadata/_custom_type_script = "uid://v0lifxo8wby"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption" unique_id=1585592774]
+[node name="OptionContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1501648421]
 layout_mode = 2
 
-[node name="Blank" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer" unique_id=272343440]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.23
-
-[node name="DoLACheckBoxGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer" unique_id=1742902582]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer/DoLACheckBoxGroup" unique_id=698907992]
-layout_mode = 2
-
-[node name="KidsFree" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer/DoLACheckBoxGroup" unique_id=1840627727]
+[node name="저사양모드" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/OptionContainer" unique_id=1140616773]
 layout_mode = 2
 button_pressed = true
-text = "미성년자 출입금지"
+text = "저사양 모드"
 script = ExtResource("2_244lt")
-invert = true
-description = "[미취학 아동 출입금지]
-
- 16세 이하로 설정된 유닛을 절대 소환하지 않습니다.
-
- 스토리에서 또한 16세 이하 캐릭터들과 태아에 대한 묘사가 삭제됩니다.
-
- 게임 내 몇몇 스토리 요소가 삭제됩니다.
-
- 기본적으로 활성화되어 있습니다."
-sub_option_container = NodePath("../HBoxContainer/DoLAChildrenCheckboxGroup")
-metadata/_custom_type_script = "uid://v0lifxo8wby"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer/DoLACheckBoxGroup" unique_id=1760606122]
-layout_mode = 2
-alignment = 2
-
-[node name="Blank" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer/DoLACheckBoxGroup/HBoxContainer" unique_id=1623353473]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="DoLAChildrenCheckboxGroup" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer/DoLACheckBoxGroup/HBoxContainer" unique_id=570756130]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer/DoLACheckBoxGroup/HBoxContainer/DoLAChildrenCheckboxGroup" unique_id=1557726676]
-layout_mode = 2
-
-[node name="DoNotChildAbuse" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer/DoLACheckBoxGroup/HBoxContainer/DoLAChildrenCheckboxGroup" unique_id=551144664]
-layout_mode = 2
-text = "아동학대 반대"
-script = ExtResource("2_244lt")
-description = "[아동학대 반대]
-
-16세 이하 유닛은 공격대상에서 제외됩니다. 플레이어의 모든 공격은 해당 유닛들에게 맞지 않고, 타격 가능한 대상에서 제외됩니다.
-
-관련 요소 출현, 묘사가 삭제됩니다."
-metadata/_custom_type_script = "uid://v0lifxo8wby"
-
-[node name="DoNotUseDoLAtoChildren" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer/DoLACheckBoxGroup/HBoxContainer/DoLAChildrenCheckboxGroup" unique_id=96393603]
-layout_mode = 2
-text = "Do not Use DoLA to children"
-script = ExtResource("2_244lt")
-description = "[Do not Use DoLA to children]
-
- 16세 이하로 설정된 유닛은 신체 훼손 효과가 사용되지 않습니다.
-
- 스토리 상 아동의 신체 훼손 묘사가 포함된 모든 묘사를 생략합니다.
-
- "
-metadata/_custom_type_script = "uid://v0lifxo8wby"
-
-[node name="DoNotKillCivilian" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DolaOption/HBoxContainer/DoLACheckBoxGroup" unique_id=350319097]
-layout_mode = 2
-text = "민간인 학살금지"
-script = ExtResource("2_244lt")
-description = "[Do Not Kill Civilian]
-
- 플레이어는 복제인간이 아닌 비무장 일반인으로 설정된 NPC를 공격할 수 없습니다.
-
- 무장한 인간 또는 NPC들 간의 공격은 정상적으로 이루어집니다."
+description = "유혈표현과 파티클 표현이 비활성화됩니다."
 metadata/_custom_type_script = "uid://v0lifxo8wby"
 
 [node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1112054805]

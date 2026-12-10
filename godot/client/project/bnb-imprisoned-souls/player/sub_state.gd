@@ -17,6 +17,19 @@ func _init() -> void:
 	set_physics_process(false)
 
 
+func _enter() -> void:
+	entered.emit()
+	enter()
+
+func _update(_delta: float) -> void:
+	updated.emit(_delta)
+	update(_delta)
+
+func _exit() -> void:
+	exited.emit()
+	exit()
+
+
 # OVERRIDE:
 func enter() -> void:
 	pass
@@ -61,8 +74,8 @@ func get_state() -> UnitState:
 	return get_parent() as UnitState
 
 
-func get_state_machine() -> LimboHSM:
-	return get_state().get_parent() as LimboHSM
+func get_state_machine() -> StateMachine:
+	return get_state().get_parent() as StateMachine
 
 
 

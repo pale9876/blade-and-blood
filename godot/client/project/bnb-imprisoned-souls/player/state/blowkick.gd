@@ -1,4 +1,4 @@
-extends PlayerActive
+extends UnitSubState
 
 
 var idle: PlayerState
@@ -8,18 +8,18 @@ var idle: PlayerState
 	#idle = get_state(^"Idle")
 
 
-func _ready() -> void:
-	get_anim().animation_finished.connect(_animation_finished)
+#func _ready() -> void:
+	#get_anim().animation_finished.connect(_animation_finished)
 
 
 func _enter() -> void:
 	play(&"blowkick")
 
 
-func _update(_delta: float) -> void:
-	execute_move()
-
-
-func _animation_finished(_anim_name: StringName) -> void:
-	if _anim_name == anim_name(&"blowkick"):
-		get_hsm().revert()
+#func _update(_delta: float) -> void:
+	#execute_move()
+#
+#
+#func _animation_finished(_anim_name: StringName) -> void:
+	#if _anim_name == anim_name(&"blowkick"):
+		#get_hsm().revert()

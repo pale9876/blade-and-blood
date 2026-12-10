@@ -1,6 +1,9 @@
 extends UnitState
 
 
+@export var curve: Curve
+
+
 var move_dir: float = 0.
 var _duration: float = 0
 var _start_point: float
@@ -16,7 +19,6 @@ func _enter() -> void:
 func _exit() -> void:
 	_duration = 0.
 	
-	
 	create_cooldown(.75)
 	
 	var _unit := get_unit()
@@ -28,7 +30,7 @@ func _update(_delta: float) -> void:
 	var _unit := get_unit()
 	var axis_strength := _unit.input_strength.x
 	var dash_duration: float = float(PathedUnit.DASH_DURATION) * 0.016
-	var _offset := _duration / dash_duration
+	var _offset := curve.sample_baked(_duration / dash_duration)
 	
 	_unit.dash_to(_start_point, _destination, _offset)
 	

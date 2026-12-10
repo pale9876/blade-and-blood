@@ -4,6 +4,13 @@ extends LimboState
 class_name DefaultUnitFormState
 
 
+enum StateType {
+	IDLE,
+	ATTACK,
+}
+
+
+@export var state_type: StateType = StateType.IDLE
 @export var motion_info: UnitMotionInformation
 
 
@@ -29,28 +36,26 @@ func _ready() -> void:
 
 func _enter() -> void:
 	if _substate:
-		_substate.enter()
+		_substate._enter()
 
 
 func _update(delta: float) -> void:
 	if _substate:
-		_substate.update(delta)
+		_substate._update(delta)
 
 
 func _exit() -> void:
 	if _substate:
-		_substate.exit()
+		_substate._exit()
 		_substate = get_first_substate()
 
 
 func change_substate(sub_state: UnitSubState) -> void:
-	assert(sub_state, "%s => sub_state 값이 null입니다." % name)
-	
 	if _substate != null:
-		_substate.exit()
+		_substate._exit()
 	
 	_substate = sub_state
-	sub_state.enter()
+	sub_state._enter()
 	
 	get_hsm().active_substate_changed.emit(String(_substate.name))
 

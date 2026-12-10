@@ -2,7 +2,7 @@
 extends Node2D
 class_name KeikaiSen
 
-@export var map: Map
+
 @export var color: Color = Color.WHITE:
 	set(_color):
 		color = _color
@@ -33,6 +33,7 @@ class_name KeikaiSen
 var _line: Line2D
 var _tween: Tween
 
+
 func _init() -> void:
 	_line = Line2D.new()
 	_line.closed = false
@@ -48,9 +49,11 @@ func _init() -> void:
 func _enter_tree() -> void:
 	if Engine.is_editor_hint(): return
 	
-	map.state_changed.connect(
+	var _map := get_map()
+	
+	_map.state_changed.connect(
 		func() -> void:
-			var _color := map.get_state_color()
+			var _color := _map.get_state_color()
 			_tween = create_tween()
 			_tween.tween_property(
 				self, "color", _color, 1.
@@ -79,5 +82,7 @@ func get_points() -> Array[Vector2]:
 	return [_bl, _tl, _tr, _br]
 
 
+func get_map() -> Map:
+	return get_parent().get_parent() as Map
 
 	

@@ -28,8 +28,8 @@ func _init() -> void:
 func _enter_tree() -> void:
 	if Engine.is_editor_hint(): return
 	
-	GSignal.soft_pause.connect(soft_pause)
-	GSignal.resume.connect(resume)
+	#GSignal.soft_pause.connect(soft_pause)
+	#GSignal.resume.connect(resume)
 
 
 func _ready() -> void:

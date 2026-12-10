@@ -12,6 +12,7 @@ const TILE_SIZE: Vector2i = Vector2i(256, 256)
 	set(type):
 		state = type
 
+
 @export var color_variant: Dictionary[GlobalClassified.MapState, Color] = {
 	GlobalClassified.MapState.SAFE : Color(0.766, 0.929, 0.97, 1.0),
 	GlobalClassified.MapState.ALERT : Color(1.0, 0.744, 0.27, 1.0),
@@ -20,10 +21,12 @@ const TILE_SIZE: Vector2i = Vector2i(256, 256)
 	GlobalClassified.MapState.EVENT : Color(0.36, 0.296, 0.4, 1.0),
 }
 
+
 @export var region: Rect2i = Rect2i(Vector2i(0, 0), Vector2i(11, 2)):
 	set(rect):
 		region = rect
 		queue_redraw()
+
 
 @export_category("DEBUG")
 @export var debug_color: Color = Color(0.0, 0.91, 0.878, 0.0):
@@ -36,12 +39,33 @@ const TILE_SIZE: Vector2i = Vector2i(256, 256)
 		queue_redraw()
 
 
+@onready var spawned_projectile: Node2D = %SpawnedProjectile
+
+
+func add_projectile(_node: Node2D) -> void:
+	spawned_projectile.add_child.call_deferred(_node)
+
+
+func is_current_stage() -> bool:
+	return get_stage().is_player()
+
+
 func _draw() -> void:
+	if Engine.is_editor_hint(): return
+	
 	if draw_region:
 		draw_rect(
 			get_region_size(),
 			debug_color, false, 3.
 		)
+
+
+func get_player_camera() -> PlayerCamera:
+	return get_stage().get_node("PlayerCamera") as PlayerCamera
+
+
+func get_debug_camera() -> DebugCamera:
+	return get_node("DebugCamera") as DebugCamera
 
 
 func get_region_size() -> Rect2:

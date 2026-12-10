@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://c1dlbsfb66xld"]
+
+[ext_resource type="Script" uid="uid://dpmqn0prewisp" path="res://script/game_mode_settings_ui.gd" id="1_daok7"]
+[ext_resource type="Script" uid="uid://dh52p8eww8vfl" path="res://script/map_select_container.gd" id="2_3rn7y"]
+[ext_resource type="Script" uid="uid://bhq1ulkuxhxme" path="res://script/map_select_button.gd" id="2_b43qw"]
+[ext_resource type="PackedScene" uid="uid://ccd41t1qrjttn" path="res://ingame/map/training_center.tscn" id="3_o7u7g"]
+
+[sub_resource type="Gradient" id="Gradient_ua4pg"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ua4pg"]
+gradient = SubResource("Gradient_ua4pg")
+width = 256
+height = 256
+
+[sub_resource type="LabelSettings" id="LabelSettings_ua4pg"]
+font_color = Color(1, 0, 0, 1)
+
+[node name="BeforeGameStart" type="PanelContainer" unique_id=129898478]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_daok7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1007005943]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1435018859]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=614679917]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StageContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1011491809]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer" unique_id=1988266573]
+layout_mode = 2
+
+[node name="SelectStage" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2" unique_id=164175704]
+layout_mode = 2
+text = "Select Stage"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2" unique_id=801125913]
+layout_mode = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2" unique_id=2085915247]
+layout_mode = 2
+
+[node name="MapPreview" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2/VBoxContainer" unique_id=1750420756]
+unique_name_in_owner = true
+layout_mode = 2
+texture = SubResource("GradientTexture2D_ua4pg")
+stretch_mode = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2/VBoxContainer/MapPreview" unique_id=1855131135]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MapTitleName" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2/VBoxContainer/MapPreview/CenterContainer" unique_id=2047701621]
+unique_name_in_owner = true
+layout_mode = 2
+text = "TrainingCenter"
+label_settings = SubResource("LabelSettings_ua4pg")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2/VBoxContainer" unique_id=176954140]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MapSelectContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2/VBoxContainer/ScrollContainer" unique_id=870746669]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+script = ExtResource("2_3rn7y")
+
+[node name="TrainingCenter" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2/VBoxContainer/ScrollContainer/MapSelectContainer" unique_id=1127172024]
+layout_mode = 2
+text = "TrainingCenter
+"
+script = ExtResource("2_b43qw")
+scene = ExtResource("3_o7u7g")
+metadata/_custom_type_script = "uid://bhq1ulkuxhxme"
+
+[node name="Jashiki" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/StageContainer/VBoxContainer2/VBoxContainer/ScrollContainer/MapSelectContainer" unique_id=376098728]
+layout_mode = 2
+text = "Jashiki"
+script = ExtResource("2_b43qw")
+metadata/_custom_type_script = "uid://bhq1ulkuxhxme"
+
+[node name="CharacterContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1900520335]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SelectOverload" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1432139296]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1019784657]
+layout_mode = 2
+alignment = 1
+
+[node name="Play" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=894403553]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Play"
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1352448021]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Back"

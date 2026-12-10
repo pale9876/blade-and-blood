@@ -1,23 +1,71 @@
 [gd_scene format=3 uid="uid://dv5bn46oy0fst"]
 
 [ext_resource type="Script" uid="uid://lf1g8r7wbov3" path="res://ingame/ingame.gd" id="1_wnhdf"]
-[ext_resource type="PackedScene" uid="uid://cf7q8iua00ikf" path="res://ingame/world.tscn" id="2_xvj36"]
+[ext_resource type="Script" uid="uid://dpn1opeegcme2" path="res://ingame/world.gd" id="2_xvj36"]
+[ext_resource type="Script" uid="uid://3t1nclpv6opi" path="res://script/minimap_ui.gd" id="3_jfy4a"]
+[ext_resource type="Script" uid="uid://dgntyiu05self" path="res://hud/hud.gd" id="4_mm3qa"]
+[ext_resource type="PackedScene" uid="uid://ksgt68ldy02q" path="res://hud/player_ui.tscn" id="5_nnooo"]
+[ext_resource type="PackedScene" uid="uid://cepgohj2xwh2r" path="res://hud/dialog_ui.tscn" id="6_27vxy"]
+[ext_resource type="Script" uid="uid://borjea45xky04" path="res://hud/dialog_ui.gd" id="7_l18r5"]
+[ext_resource type="Script" uid="uid://cvnrhyyingfa3" path="res://script/debug_camera.gd" id="8_27vxy"]
+[ext_resource type="PackedScene" uid="uid://brbuwa5630j8s" path="res://ingame/map/map_debug_panel.tscn" id="8_nnooo"]
 
-[node name="IngameCanvas" type="CanvasLayer" unique_id=906912944]
+[node name="Ingame" type="CanvasLayer" unique_id=906912944]
 follow_viewport_enabled = true
 script = ExtResource("1_wnhdf")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1430906595]
+[node name="World" type="Node2D" parent="." unique_id=1777925288]
+unique_name_in_owner = true
+script = ExtResource("2_xvj36")
+
+[node name="DebugCamera" type="Camera2D" parent="World" unique_id=1171815944]
+unique_name_in_owner = true
+script = ExtResource("8_27vxy")
+metadata/_custom_type_script = "uid://cvnrhyyingfa3"
+
+[node name="MinimapUI" type="CanvasLayer" parent="." unique_id=2080206473]
+unique_name_in_owner = true
+visible = false
+script = ExtResource("3_jfy4a")
+
+[node name="Control" type="Control" parent="MinimapUI" unique_id=646049319]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="IngameSubviewport" type="SubViewport" parent="SubViewportContainer" unique_id=1733976081]
-handle_input_locally = false
-size = Vector2i(1280, 360)
-render_target_update_mode = 4
+[node name="PanelContainer" type="PanelContainer" parent="MinimapUI/Control" unique_id=868168822]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_bottom = 100.0
+grow_horizontal = 0
 
-[node name="World" parent="SubViewportContainer/IngameSubviewport" unique_id=1777925288 instance=ExtResource("2_xvj36")]
+[node name="MarginContainer" type="MarginContainer" parent="MinimapUI/Control/PanelContainer" unique_id=1232070464]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="GridContainer" type="GridContainer" parent="MinimapUI/Control/PanelContainer/MarginContainer" unique_id=1092602499]
+layout_mode = 2
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=765911860]
 unique_name_in_owner = true
+visible = false
+script = ExtResource("4_mm3qa")
+
+[node name="PlayerUI" parent="HUD" unique_id=1091700829 instance=ExtResource("5_nnooo")]
+unique_name_in_owner = true
+
+[node name="DialogUI" parent="HUD" unique_id=524892930 instance=ExtResource("6_27vxy")]
+unique_name_in_owner = true
+script = ExtResource("7_l18r5")
+
+[node name="MapDebugPanel" parent="." unique_id=1772687551 instance=ExtResource("8_nnooo")]

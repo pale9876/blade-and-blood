@@ -19,8 +19,8 @@ func _on_face_changed() -> void:
 
 
 func _enter_tree() -> void:
-	GSignal.soft_pause.connect(soft_pause)
-	GSignal.resume.connect(resume)
+	#GSignal.soft_pause.connect(soft_pause)
+	#GSignal.resume.connect(resume)
 	
 	# init unit infos
 	stat.name = info.get_full_name()

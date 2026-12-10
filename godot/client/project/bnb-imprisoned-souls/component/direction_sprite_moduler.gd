@@ -8,12 +8,10 @@ class_name DirectionSpriteModuler
 		right = _texture
 		_right.texture = _texture
 
-
 @export var left: Texture2D:
 	set(_texture):
 		left = _texture
 		_left.texture = _texture
-
 
 @export var flip_by_direction: bool = false:
 	set(_toggle):
@@ -92,8 +90,6 @@ func _update() -> void:
 		if node is Sprite2D:
 			var sprite := node as Sprite2D
 			sprite.visible = current_sprite == node
-			
-			
 
 
 func _import_texture(tex: Texture) -> void:

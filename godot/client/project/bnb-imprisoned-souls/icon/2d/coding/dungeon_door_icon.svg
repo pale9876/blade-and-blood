@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Dungeon entrance: compact, flat editor icon -->
+  <g stroke="#252B3B" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Stone arch -->
+    <path d="M8 53V27a24 24 0 0 1 48 0v26H8Z" fill="#78849F"/>
+    <!-- Arch inner opening -->
+    <path d="M15 53V28a17 17 0 0 1 34 0v25H15Z" fill="#342B31"/>
+    <!-- Wooden door -->
+    <path d="M19 53V29a13 13 0 0 1 26 0v24H19Z" fill="#985B43"/>
+    <path d="M27.7 17.7V53M36.3 17.7V53" fill="none" stroke="#633E38" stroke-width="1.8"/>
+    <path d="M22 31v22M42 31v22" fill="none" stroke="#B87958" stroke-width="1"/>
+    <!-- Stone blocks -->
+    <path d="M8 34h7M49 34h7M8 43h7M49 43h7" fill="none" stroke="#AAB4CC" stroke-width="1.5"/>
+    <path d="M17 15l5 7M47 15l-5 7" fill="none" stroke="#AAB4CC" stroke-width="1.4"/>
+    <!-- Door knocker -->
+    <circle cx="32" cy="39" r="5.2" fill="none" stroke="#252B3B" stroke-width="3.2"/>
+    <circle cx="32" cy="39" r="3.6" fill="none" stroke="#D5DCEB" stroke-width="2.2"/>
+    <path d="M30.4 32.7h3.2v3.2h-3.2z" fill="#D5DCEB" stroke="#252B3B" stroke-width="1.5"/>
+    <!-- Threshold -->
+    <path d="M5 53h54v6H5z" fill="#A0ABC4"/>
+    <path d="M8 55.2h48" fill="none" stroke="#D0D7E7" stroke-width="1"/>
+  </g>
+</svg>

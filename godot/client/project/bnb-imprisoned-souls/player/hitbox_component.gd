@@ -3,10 +3,15 @@ extends Node2D
 class_name HitboxComponent
 
 
+func get_companion() -> Node2D:
+	return get_parent() as Node2D
+
+
 func _init() -> void:
-	for _node: Node in get_children():
-		if _node is Node2D:
-			_node.visible = false
+	if !Engine.is_editor_hint():
+		for _node: Node in get_children():
+			if _node is Node2D:
+				_node.visible = false
 
 
 func clear() -> void:
@@ -40,16 +45,18 @@ func active(path: NodePath) -> void:
 	var hit_area := get_node(path)
 	if hit_area is Hitbox:
 		hit_area.visible = true
-		
 
 
-func is_hit(hitbox_name: StringName, hitbox_shape_name: StringName) -> bool:
-	var hitbox_path: NodePath = NodePath(hitbox_name)
-	var hitbox_shape_path: NodePath = NodePath(hitbox_shape_name)
+func is_hit(path: NodePath, shape_idx: int, _node: Node) -> bool:
+	var _hitbox := get_hitbox(path)
 	
-	if has_hitbox(hitbox_path):
-		var hitbox := get_node(hitbox_path) as Area2D
-		var hitbox_shape := hitbox.get_node(hitbox_shape_path) as CollisionObject2D
+	if _hitbox:
+		if _hitbox is Hitbox:
+			var _shape := _hitbox.get_child(shape_idx) as HitboxShape
+			return _shape.is_hit(_node)
+		if _hitbox is HitCaster:
+			pass
+
 
 	return false
 
@@ -58,9 +65,4 @@ func add_hitbox(hitbox: Node2D) -> void:
 	add_child(hitbox)
 
 
-func get_player_hitbox(node_path: NodePath) -> Hitbox:
-	return get_node(node_path) as Hitbox
-
-
-func get_unit_hitbox(node_path: NodePath) -> Area2D:
-	return get_node(node_path) as Area2D
+	

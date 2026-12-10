@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cx4rv6pkatvx8" path="res://title/class_settings_ui.tscn" id="4_ekv4d"]
 [ext_resource type="PackedScene" uid="uid://dpbtrl44smgl0" path="res://title/player_achievements.tscn" id="5_hbro7"]
 [ext_resource type="Script" uid="uid://tmumxa0lec7e" path="res://script/ui/sound_button.gd" id="5_jjius"]
+[ext_resource type="PackedScene" uid="uid://c1dlbsfb66xld" path="res://title/before_game_start.tscn" id="11_ua4pg"]
 [ext_resource type="PackedScene" uid="uid://cy3jqego7pk8c" path="res://title/ingame_option_ui.tscn" id="14_2segn"]
 [ext_resource type="PackedScene" uid="uid://be5es7kj8my7a" path="res://title/character_list.tscn" id="19_t4lib"]
 [ext_resource type="Script" uid="uid://dq6jdkets46eg" path="res://title/character_list.gd" id="20_wif7g"]
@@ -69,23 +70,16 @@ size_flags_vertical = 4
 script = ExtResource("3_c0yak")
 
 [node name="FirstPage" type="VBoxContainer" parent="MainUI/SelectMenu/OptionPageContainer" unique_id=1442055490]
-visible = false
 custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="Start" parent="MainUI/SelectMenu/OptionPageContainer/FirstPage" unique_id=938715085 instance=ExtResource("3_x1875")]
+[node name="EnterGame" parent="MainUI/SelectMenu/OptionPageContainer/FirstPage" unique_id=938715085 instance=ExtResource("3_x1875")]
 unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../Option")
 shortcut = SubResource("Shortcut_ibxtg")
-
-[node name="Option" parent="MainUI/SelectMenu/OptionPageContainer/FirstPage" unique_id=1081531110 instance=ExtResource("3_x1875")]
-unique_name_in_owner = true
-layout_mode = 2
-focus_neighbor_bottom = NodePath("../Profile")
-text = "Option"
 
 [node name="Profile" parent="MainUI/SelectMenu/OptionPageContainer/FirstPage" unique_id=1816342281 instance=ExtResource("3_x1875")]
 unique_name_in_owner = true
@@ -100,13 +94,21 @@ focus_neighbor_bottom = NodePath("../MapEditor")
 text = "Achievements
 "
 
+[node name="Option" parent="MainUI/SelectMenu/OptionPageContainer/FirstPage" unique_id=1081531110 instance=ExtResource("3_x1875")]
+unique_name_in_owner = true
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Profile")
+text = "Option"
+
 [node name="MapEditor" parent="MainUI/SelectMenu/OptionPageContainer/FirstPage" unique_id=1506696403 instance=ExtResource("3_x1875")]
 unique_name_in_owner = true
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../Start")
+focus_neighbor_bottom = NodePath("../EnterGame")
+disabled = true
 text = "Map Editor"
 
 [node name="SecondPage" type="VBoxContainer" parent="MainUI/SelectMenu/OptionPageContainer" unique_id=271771578]
+visible = false
 custom_minimum_size = Vector2(125, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -203,4 +205,8 @@ size_flags_horizontal = 3
 [node name="IngameOptionUI" parent="." unique_id=1200181442 instance=ExtResource("14_2segn")]
 unique_name_in_owner = true
 visible = false
+layout_mode = 1
+
+[node name="BeforeGameStart" parent="." unique_id=129898478 instance=ExtResource("11_ua4pg")]
+unique_name_in_owner = true
 layout_mode = 1
