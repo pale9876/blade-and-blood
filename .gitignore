@@ -7,7 +7,6 @@
 /.vscode
 /godot/project/alarm-program/.godot/mono
 /godot/project/project_revenant/.godot
-*.uid
 /godot/client/godot_wry/rust/target
 /godot/client/rusteasylib/target
 /target
